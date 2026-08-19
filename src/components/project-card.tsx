@@ -1,0 +1,72 @@
+import { ArrowUpRight } from "lucide-react";
+
+import type { Project } from "@/lib/data";
+import { Badge } from "@/components/ui/badge";
+import { Reveal } from "@/components/reveal";
+
+export function ProjectCard({
+  project,
+  delay = 0,
+}: {
+  project: Project;
+  delay?: number;
+}) {
+  return (
+    <Reveal delay={delay} className="h-full">
+      <div className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-border-strong">
+        <div className="flex items-start justify-between gap-3">
+          <h3 className="font-heading text-lg font-semibold">
+            {project.name}
+          </h3>
+          {project.status === "in-progress" ? (
+            <Badge variant="secondary">In Progress</Badge>
+          ) : (
+            <span className="shrink-0 font-mono text-xs text-muted-foreground">
+              {project.year}
+            </span>
+          )}
+        </div>
+
+        <p className="mt-2 text-sm text-muted-foreground">
+          {project.tagline}
+        </p>
+
+        <ul className="mt-4 space-y-2">
+          {project.features.slice(0, 3).map((f) => (
+            <li
+              key={f}
+              className="flex gap-2.5 text-sm leading-relaxed text-foreground/80"
+            >
+              <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" />
+              {f}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {project.tech.slice(0, 5).map((t) => (
+            <Badge key={t}>{t}</Badge>
+          ))}
+        </div>
+
+        <div className="mt-6 flex-1" />
+
+        {project.liveUrl ? (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+          >
+            View live
+            <ArrowUpRight size={15} />
+          </a>
+        ) : (
+          <span className="font-mono text-xs text-muted-foreground">
+            {project.status === "in-progress" ? "Building" : "Case study only"}
+          </span>
+        )}
+      </div>
+    </Reveal>
+  );
+}
