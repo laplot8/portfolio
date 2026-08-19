@@ -94,17 +94,19 @@ export function Hero() {
           <motion.div variants={item} className="lg:col-span-5">
             <TiltCard
               maxTilt={10}
-              className="mx-auto aspect-4/5 w-full max-w-sm overflow-hidden rounded-3xl border border-border-strong"
+              className="mx-auto aspect-4/5 w-full max-w-sm rounded-3xl"
             >
-              <Image
-                src="/profile.png"
-                alt={personal.name}
-                fill
-                sizes="(min-width: 1024px) 24rem, 90vw"
-                priority
-                className="object-cover"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/60 via-transparent to-transparent" />
+              <div className="absolute inset-0 overflow-hidden rounded-3xl border border-border-strong">
+                <Image
+                  src="/profile.png"
+                  alt={personal.name}
+                  fill
+                  sizes="(min-width: 1024px) 24rem, 90vw"
+                  priority
+                  className="object-cover"
+                />
+                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/60 via-transparent to-transparent" />
+              </div>
               <div className="glass absolute -bottom-4 -left-4 rounded-xl px-4 py-2 font-mono text-xs text-primary shadow-lg">
                 {personal.location}
               </div>
