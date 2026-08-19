@@ -7,7 +7,6 @@ import { Projects } from "@/components/sections/projects";
 import { Experience } from "@/components/sections/experience";
 import { Services } from "@/components/sections/services";
 import { Education } from "@/components/sections/education";
-import { GithubActivity } from "@/components/sections/github-activity";
 import { Contact } from "@/components/sections/contact";
 
 export default function Home() {
@@ -22,7 +21,6 @@ export default function Home() {
         <Experience />
         <Services />
         <Education />
-        <GithubActivity />
         <Contact />
       </main>
       <Footer />

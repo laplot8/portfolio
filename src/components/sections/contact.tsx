@@ -29,7 +29,7 @@ export function Contact() {
     >
       <div className="container-px mx-auto max-w-6xl">
         <SectionHeading
-          index="08 — Contact"
+          index="07 — Contact"
           title="Let&apos;s build something"
           description="Open to junior full-time roles and freelance/contract work — reach out directly or send a message."
         />

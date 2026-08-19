@@ -4,10 +4,12 @@ import type { Project } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
+import { TiltCard } from "@/components/tilt-card";
 
 export function ProjectFeatured({ project }: { project: Project }) {
   return (
     <Reveal>
+      <TiltCard maxTilt={2.5} className="rounded-3xl">
       <div className="overflow-hidden rounded-3xl border border-border-strong bg-surface">
         <div className="border-b border-border bg-surface-2/60 px-6 py-4 sm:px-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -123,6 +125,7 @@ export function ProjectFeatured({ project }: { project: Project }) {
           </div>
         </div>
       </div>
+      </TiltCard>
     </Reveal>
   );
 }

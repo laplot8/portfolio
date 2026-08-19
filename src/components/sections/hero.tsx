@@ -1,10 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Download, User } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 
 import { personal, skillGroups } from "@/lib/data";
 import { Button } from "@/components/ui/button";
+import { TiltCard } from "@/components/tilt-card";
 
 const techStrip = Array.from(
   new Set(skillGroups.flatMap((g) => g.items))
@@ -32,7 +34,7 @@ export function Hero() {
       id="top"
       className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28"
     >
-      <div className="bg-grid pointer-events-none absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,black_10%,transparent_70%)]" />
+      <div className="bg-grid pointer-events-none absolute inset-0 -z-10 mask-[radial-gradient(ellipse_60%_50%_at_50%_0%,black_10%,transparent_70%)]" />
       <div
         className="pointer-events-none absolute -top-32 right-[-10%] -z-10 h-96 w-96 rounded-full opacity-20 blur-3xl"
         style={{ background: "var(--primary)" }}
@@ -90,20 +92,23 @@ export function Hero() {
           </div>
 
           <motion.div variants={item} className="lg:col-span-5">
-            <div className="relative mx-auto aspect-[4/5] w-full max-w-sm">
-              <div className="absolute inset-0 rounded-3xl border border-border-strong bg-surface" />
-              <div className="absolute inset-4 flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-border-strong text-center">
-                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-surface-2 text-muted-foreground">
-                  <User size={28} />
-                </div>
-                <p className="px-6 font-mono text-xs text-muted-foreground">
-                  Photo placeholder — {personal.name}
-                </p>
-              </div>
-              <div className="absolute -bottom-4 -left-4 rounded-xl border border-border-strong bg-surface px-4 py-2 font-mono text-xs text-primary shadow-lg">
+            <TiltCard
+              maxTilt={10}
+              className="mx-auto aspect-4/5 w-full max-w-sm overflow-hidden rounded-3xl border border-border-strong"
+            >
+              <Image
+                src="/profile.png"
+                alt={personal.name}
+                fill
+                sizes="(min-width: 1024px) 24rem, 90vw"
+                priority
+                className="object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/60 via-transparent to-transparent" />
+              <div className="glass absolute -bottom-4 -left-4 rounded-xl px-4 py-2 font-mono text-xs text-primary shadow-lg">
                 {personal.location}
               </div>
-            </div>
+            </TiltCard>
           </motion.div>
         </motion.div>
       </div>

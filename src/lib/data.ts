@@ -1,3 +1,5 @@
+export const siteUrl = "https://umarazam.dev";
+
 export const personal = {
   name: "Umar Azam",
   role: "Full-Stack & Mobile Developer",
@@ -7,7 +9,7 @@ export const personal = {
   location: "Gujranwala, Pakistan",
   email: "umaarazaam@gmail.com",
   phone: "+92-300-2693693",
-  linkedin: "https://linkedin.com/in/umar-azam",
+  linkedin: "https://www.linkedin.com/in/umar-azam-52384031a/",
   github: "https://github.com/laplot8",
   githubUsername: "laplot8",
   resumeUrl: "/resume.pdf",

@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState<string>(nav[0]?.href ?? "");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -20,10 +21,41 @@ export function Navbar() {
   }, []);
 
   useEffect(() => {
+    const sections = nav
+      .map((item) => document.querySelector(item.href))
+      .filter((el): el is Element => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+
+        if (visible[0]) {
+          setActiveHref(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") setOpen(false);
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
   return (
@@ -31,7 +63,7 @@ export function Navbar() {
       className={cn(
         "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
         scrolled
-          ? "border-b border-border bg-background/85 backdrop-blur-md"
+          ? "glass border-b border-white/10"
           : "border-b border-transparent"
       )}
     >
@@ -40,24 +72,37 @@ export function Navbar() {
           href="#top"
           className="font-heading text-lg font-semibold tracking-tight"
         >
-          UA<span className="text-primary">.</span>
+          Umar Azam<span className="text-primary">.</span>
         </a>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-8 lg:flex">
           {nav.map((item) => (
-            <li key={item.href}>
+            <li key={item.href} className="relative">
               <a
                 href={item.href}
-                className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                aria-current={activeHref === item.href ? "location" : undefined}
+                className={cn(
+                  "text-sm transition-colors hover:text-foreground",
+                  activeHref === item.href
+                    ? "text-foreground"
+                    : "text-muted-foreground"
+                )}
               >
                 {item.label}
               </a>
+              {activeHref === item.href && (
+                <motion.div
+                  layoutId="nav-active-indicator"
+                  className="absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full bg-primary"
+                  transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                />
+              )}
             </li>
           ))}
         </ul>
 
-        <div className="hidden md:block">
-          <Button asChild size="sm" variant="outline">
+        <div className="hidden lg:block">
+          <Button asChild size="sm">
             <a href={`mailto:${personal.email}`}>Get in touch</a>
           </Button>
         </div>
@@ -67,7 +112,7 @@ export function Navbar() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-11 w-11 items-center justify-center rounded-full text-foreground md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-foreground lg:hidden"
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
@@ -80,7 +125,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="border-b border-border bg-background md:hidden"
+            className="border-b border-border bg-background lg:hidden"
           >
             <ul className="container-px flex flex-col gap-1 py-4">
               {nav.map((item) => (

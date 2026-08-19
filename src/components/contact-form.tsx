@@ -20,6 +20,9 @@ export function ContactForm() {
       name: String(formData.get("name") ?? ""),
       email: String(formData.get("email") ?? ""),
       message: String(formData.get("message") ?? ""),
+      portfolio_topic_confirm: String(
+        formData.get("portfolio_topic_confirm") ?? ""
+      ),
     };
 
     setStatus("loading");
@@ -49,7 +52,7 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="flex h-full min-h-[320px] flex-col items-center justify-center gap-3 rounded-2xl border border-border bg-surface p-8 text-center">
+      <div className="glass flex h-full min-h-80 flex-col items-center justify-center gap-3 rounded-2xl p-8 text-center">
         <CheckCircle2 size={32} className="text-success" aria-hidden="true" />
         <p className="font-heading text-lg font-semibold">Message sent</p>
         <p className="max-w-xs text-sm text-muted-foreground">
@@ -63,9 +66,25 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-border bg-surface p-6 sm:p-8"
+      className="glass rounded-2xl p-6 sm:p-8"
     >
       <div className="space-y-5">
+        <div
+          className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0"
+          aria-hidden="true"
+        >
+          <label htmlFor="portfolio_topic_confirm">
+            Leave this field blank
+          </label>
+          <input
+            id="portfolio_topic_confirm"
+            name="portfolio_topic_confirm"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
+
         <div>
           <label htmlFor="name" className="text-sm font-medium text-foreground">
             Name
@@ -76,7 +95,7 @@ export function ContactForm() {
             type="text"
             required
             autoComplete="name"
-            className="mt-2 h-11 w-full rounded-lg border border-border-strong bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-2 h-11 w-full rounded-lg border border-border-strong bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="Your name"
           />
         </div>
@@ -91,7 +110,7 @@ export function ContactForm() {
             type="email"
             required
             autoComplete="email"
-            className="mt-2 h-11 w-full rounded-lg border border-border-strong bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-2 h-11 w-full rounded-lg border border-border-strong bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="you@example.com"
           />
         </div>
@@ -105,7 +124,7 @@ export function ContactForm() {
             name="message"
             required
             rows={5}
-            className="mt-2 w-full resize-none rounded-lg border border-border-strong bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-2 w-full resize-none rounded-lg border border-border-strong bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             placeholder="What are you looking to build?"
           />
         </div>

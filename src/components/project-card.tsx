@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/reveal";
+import { TiltCard } from "@/components/tilt-card";
 
 export function ProjectCard({
   project,
@@ -13,6 +14,7 @@ export function ProjectCard({
 }) {
   return (
     <Reveal delay={delay} className="h-full">
+      <TiltCard maxTilt={7} className="h-full rounded-2xl">
       <div className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-border-strong">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-heading text-lg font-semibold">
@@ -67,6 +69,7 @@ export function ProjectCard({
           </span>
         )}
       </div>
+      </TiltCard>
     </Reveal>
   );
 }
