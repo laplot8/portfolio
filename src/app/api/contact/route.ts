@@ -7,8 +7,6 @@ const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
 const requestLog = new Map<string, number[]>();
 
-// Best-effort spam throttle, not a security boundary: relies on the host's
-// proxy setting x-forwarded-for honestly, and state is per-instance only.
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
   const timestamps = (requestLog.get(ip) ?? []).filter(
@@ -21,6 +19,145 @@ function isRateLimited(ip: string): boolean {
   requestLog.set(ip, timestamps);
   if (requestLog.size > 5000) requestLog.clear();
   return false;
+}
+
+function buildEmailHtml({
+  name,
+  email,
+  message,
+  timestamp,
+}: {
+  name: string;
+  email: string;
+  message: string;
+  timestamp: string;
+}) {
+  const replyTo = `mailto:${email}?subject=Re:%20Your%20portfolio%20message&body=Hi%20${encodeURIComponent(name)},%0A%0A`;
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Portfolio Message</title>
+</head>
+<body style="margin:0;padding:0;background:#08080c;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#08080c;padding:40px 20px;">
+    <tr>
+      <td align="center">
+        <!-- Main Card -->
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#101016;border-radius:16px;border:1px solid rgba(255,255,255,0.08);overflow:hidden;">
+
+          <!-- Header -->
+          <tr>
+            <td style="padding:32px 40px 24px;border-bottom:1px solid rgba(255,255,255,0.08);">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td>
+                    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f5a524;"></span>
+                    <span style="font-size:16px;font-weight:700;color:#f3f3f6;margin-left:8px;letter-spacing:-0.5px;">Umar Azam</span>
+                    <span style="font-size:12px;color:#9494a3;margin-left:4px;">&middot; Portfolio</span>
+                  </td>
+                  <td align="right">
+                    <span style="display:inline-block;padding:4px 12px;border-radius:20px;background:rgba(245,165,36,0.1);border:1px solid rgba(245,165,36,0.3);font-size:11px;color:#f5a524;font-weight:600;">NEW MESSAGE</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Sender Info -->
+          <tr>
+            <td style="padding:32px 40px 0;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <!-- Avatar -->
+                  <td width="56" valign="top">
+                    <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#f5a524,#2dd4bf);display:flex;align-items:center;justify-content:center;">
+                      <span style="font-size:20px;font-weight:700;color:#08080c;line-height:48px;text-align:center;width:48px;">${name.charAt(0).toUpperCase()}</span>
+                    </div>
+                  </td>
+                  <!-- Name & Email -->
+                  <td valign="top" style="padding-left:16px;">
+                    <p style="margin:0;font-size:18px;font-weight:700;color:#f3f3f6;letter-spacing:-0.3px;">${escapeHtml(name)}</p>
+                    <p style="margin:4px 0 0;font-size:13px;color:#9494a3;">
+                      <a href="mailto:${escapeHtml(email)}" style="color:#f5a524;text-decoration:none;">${escapeHtml(email)}</a>
+                    </p>
+                  </td>
+                  <!-- Timestamp -->
+                  <td valign="top" align="right">
+                    <p style="margin:0;font-size:11px;color:#9494a3;font-family:monospace;">${timestamp}</p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Divider -->
+          <tr>
+            <td style="padding:24px 40px 0;">
+              <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12) 30%,rgba(245,165,36,0.4) 50%,rgba(255,255,255,0.12) 70%,transparent);"></div>
+            </td>
+          </tr>
+
+          <!-- Message -->
+          <tr>
+            <td style="padding:24px 40px;">
+              <p style="margin:0 0 8px;font-size:11px;color:#f5a524;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;font-family:monospace;">MESSAGE</p>
+              <div style="padding:20px 24px;background:#08080c;border-radius:12px;border:1px solid rgba(255,255,255,0.06);">
+                <p style="margin:0;font-size:15px;color:#f3f3f6;line-height:1.7;white-space:pre-wrap;">${escapeHtml(message)}</p>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Reply Button -->
+          <tr>
+            <td style="padding:0 40px 32px;" align="center">
+              <a href="${replyTo}" target="_blank" style="display:inline-block;padding:14px 40px;background:#f5a524;color:#08080c;font-size:14px;font-weight:700;text-decoration:none;border-radius:50px;letter-spacing:-0.2px;">
+                Reply via Email &rarr;
+              </a>
+              <p style="margin:16px 0 0;font-size:12px;color:#9494a3;">
+                Or reply directly to
+                <a href="mailto:${escapeHtml(email)}" style="color:#f5a524;text-decoration:none;">${escapeHtml(email)}</a>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td style="padding:20px 40px;border-top:1px solid rgba(255,255,255,0.08);background:#0c0c10;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
+                <tr>
+                  <td>
+                    <p style="margin:0;font-size:11px;color:#9494a3;font-family:monospace;">
+                      Sent via umarazam.dev &middot; Portfolio Contact Form
+                    </p>
+                  </td>
+                  <td align="right">
+                    <p style="margin:0;font-size:11px;color:#9494a3;font-family:monospace;">
+                      Gujranwala, PK &middot; PKT (UTC+5)
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
 export async function POST(request: Request) {
@@ -73,14 +210,20 @@ export async function POST(request: Request) {
     );
   }
 
+  const timestamp = new Date().toLocaleString("en-PK", {
+    timeZone: "Asia/Karachi",
+    dateStyle: "medium",
+    timeStyle: "short",
+  });
+
   try {
     const resend = new Resend(apiKey);
     const { error } = await resend.emails.send({
-      from: "Portfolio Contact <onboarding@resend.dev>",
+      from: "Umar Azam Portfolio <onboarding@resend.dev>",
       to: TO_EMAIL,
       replyTo: email,
-      subject: `New portfolio message from ${name}`,
-      text: `From: ${name} <${email}>\n\n${message}`,
+      subject: `\u{1F4AC} New message from ${name} — Portfolio Contact`,
+      html: buildEmailHtml({ name, email, message, timestamp }),
     });
 
     if (error) {
