@@ -61,13 +61,13 @@ export function Education() {
                   {certifications.map((cert) => (
                     <li
                       key={cert.name}
-                      className="flex flex-wrap items-center justify-between gap-2 py-3.5 text-sm"
+                      className="flex items-center justify-between gap-4 py-3.5 text-sm"
                     >
-                      <span className="flex items-center gap-2 text-foreground/85">
+                      <span className="flex min-w-0 items-center gap-2 text-foreground/85">
                         <Award size={13} className="shrink-0 text-primary/50" />
-                        {cert.name}
+                        <span className="truncate">{cert.name}</span>
                       </span>
-                      <span className="whitespace-nowrap rounded-full border border-border-strong px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
+                      <span className="shrink-0 whitespace-nowrap rounded-full border border-border-strong px-2.5 py-0.5 font-mono text-xs text-muted-foreground">
                         {cert.issuer} · {cert.year}
                       </span>
                     </li>
