@@ -12,6 +12,7 @@ type CatState =
   | "sit"
   | "stretch"
   | "jump"
+  | "pounce"
   | "play"
   | "sleep"
   | "investigate"
@@ -40,7 +41,7 @@ interface SpeechMessage {
 const ROAMING_MESSAGES: SpeechMessage[] = [
   { text: "Meow! I'm Umar's AI pet character! 🐾", action: null },
   { text: "Looking for a top React Native app developer?", action: "#contact", label: "Hire Umar" },
-  { text: "Check out the SmartMart 32-screen flagship project!", action: "#projects", label: "View Projects" },
+  { text: "Explore the SmartMart 32-screen flagship project!", action: "#projects", label: "View Projects" },
   { text: "Umar specializes in Full-Stack & Mobile engineering!", action: "#skills", label: "Explore Stack" },
   { text: "Need a high-performance modern web or mobile app?", action: "#contact", label: "Contact Umar" },
 ];
@@ -55,9 +56,9 @@ const CURSOR_MESSAGES = [
 const BALL_MESSAGES = [
   "Ooh! A yarn ball! 🧶",
   "Chasing it down! 💨",
-  "Gotcha! Paw kick! 🐾",
-  "Almost caught it! ⚽",
-  "Purr... that was fun! ❤️",
+  "Pounce! Paw kick! 🐾",
+  "Boing! What a bounce! ⚽",
+  "Purr... caught it! ❤️",
 ];
 
 const SECTION_MESSAGES: Record<string, string> = {
@@ -68,16 +69,37 @@ const SECTION_MESSAGES: Record<string, string> = {
 };
 
 export function CatMascot() {
-  // --- Core States ---
+  // --- Cat Position & Motion Physics ---
   const [posX, setPosX] = useState(80);
+  const [posY, setPosY] = useState(0); // Height above ground (px)
+  const [catScaleX, setCatScaleX] = useState(1); // Squash & Stretch
+  const [catScaleY, setCatScaleY] = useState(1);
   const [direction, setDirection] = useState<Direction>("right");
   const [catState, setCatState] = useState<CatState>("walk");
   const [walkStep, setWalkStep] = useState(0);
 
-  // Ball State
+  // --- Ball Physics Engine ---
   const [ballState, setBallState] = useState<BallState>("hidden");
   const [ballX, setBallX] = useState(0);
+  const [ballY, setBallY] = useState(0); // Height above ground (px)
+  const [ballRotation, setBallRotation] = useState(0);
   const [ballKicks, setBallKicks] = useState(0);
+
+  // Physics Velocity Vectors (Ref-driven for 60FPS precision)
+  const ballPhysicsRef = useRef({
+    vx: 0,
+    vy: 0,
+    x: 0,
+    y: 0,
+    rotation: 0,
+  });
+
+  const catPhysicsRef = useRef({
+    vx: 0,
+    vy: 0,
+    x: 80,
+    y: 0,
+  });
 
   // UI & Interaction States
   const [message, setMessage] = useState<SpeechMessage>(ROAMING_MESSAGES[0]);
@@ -209,59 +231,153 @@ export function CatMascot() {
     return () => observer.disconnect();
   }, [catState, ballState, triggerParticle]);
 
-  // --- 3. Autonomous Yarn Ball Spawner ---
-  const spawnYarnBall = useCallback((customX?: number) => {
+  // --- 3. Physics Impulse Launcher for Yarn Ball ---
+  const launchYarnBall = useCallback((targetX?: number, impulseX?: number, impulseY?: number) => {
     const screenWidth = typeof window !== "undefined" ? window.innerWidth : 1000;
     const minX = 40;
     const maxX = Math.max(minX + 200, screenWidth - 140);
 
-    // Calculate spawn position
-    let targetX = customX;
-    if (targetX === undefined) {
+    const currentCatX = catPhysicsRef.current.x;
+
+    let finalTargetX = targetX;
+    if (finalTargetX === undefined) {
       const offset = direction === "right" ? 220 : -220;
-      targetX = Math.min(Math.max(posX + offset, minX), maxX);
+      finalTargetX = Math.min(Math.max(currentCatX + offset, minX), maxX);
     }
 
-    setBallX(targetX);
-    setBallState("appearing");
+    // Set Initial Ball Physics State
+    const initVx = impulseX ?? (finalTargetX > currentCatX ? 8 : -8);
+    const initVy = impulseY ?? (Math.random() * 4 + 10); // Parabolic launch height
+
+    ballPhysicsRef.current = {
+      x: finalTargetX,
+      y: 15,
+      vx: initVx,
+      vy: initVy,
+      rotation: 0,
+    };
+
+    setBallX(finalTargetX);
+    setBallY(15);
+    setBallState("bouncing");
     setBallKicks(0);
 
-    // Cat notices the ball
+    // Cat reacts to launching ball
     setCatState("surprised");
     triggerParticle("question");
     setMessage({ text: BALL_MESSAGES[0] });
     setIsBubbleOpen(true);
 
     setTimeout(() => {
-      const newDir = targetX! > posX ? "right" : "left";
+      const newDir = finalTargetX! > currentCatX ? "right" : "left";
       setDirection(newDir);
       setCatState("run");
-      setBallState("rolling");
-    }, 600);
-  }, [direction, posX, triggerParticle]);
+    }, 450);
+  }, [direction, triggerParticle]);
 
-  // Random autonomous ball spawn interval (every 40s if inactive)
+  // Random autonomous ball spawn interval
   useEffect(() => {
     if (isMinimized) return;
     const timer = setInterval(() => {
       if (ballState === "hidden" && catState === "walk" && Math.random() < 0.35) {
-        spawnYarnBall();
+        launchYarnBall();
       }
     }, 35000);
     return () => clearInterval(timer);
-  }, [ballState, catState, isMinimized, spawnYarnBall]);
+  }, [ballState, catState, isMinimized, launchYarnBall]);
 
-  // --- 4. Main Movement Engine & State Machine ---
+  // Trigger Cat Jump Physics with Squash & Stretch
+  const triggerCatJump = useCallback((jumpHeight = 12) => {
+    catPhysicsRef.current.vy = jumpHeight;
+    setCatState("jump");
+
+    // Stretch during leap
+    setCatScaleX(0.85);
+    setCatScaleY(1.2);
+    setTimeout(() => {
+      setCatScaleX(1);
+      setCatScaleY(1);
+    }, 200);
+  }, []);
+
+  // --- 4. Real-Time 60FPS Physics Engine Loop ---
   useEffect(() => {
     if (isMinimized) return;
 
-    const interval = setInterval(() => {
+    const physicsInterval = setInterval(() => {
       const now = Date.now();
       const screenWidth = typeof window !== "undefined" ? window.innerWidth : 1200;
       const minX = 30;
       const maxX = Math.max(minX + 200, screenWidth - 140);
 
-      // Check AFK sleep trigger (18s inactivity)
+      const bRef = ballPhysicsRef.current;
+      const cRef = catPhysicsRef.current;
+
+      // --- A. Ball Gravity & Friction Physics ---
+      if (ballState !== "hidden" && ballState !== "disappearing") {
+        // Vertical Gravity & Bounce
+        if (bRef.y > 0 || bRef.vy !== 0) {
+          bRef.vy -= 1.1; // Gravity acceleration
+          bRef.y += bRef.vy;
+
+          if (bRef.y <= 0) {
+            bRef.y = 0;
+            // Bounce damping
+            if (Math.abs(bRef.vy) > 2) {
+              bRef.vy = -bRef.vy * 0.65; // 65% restitution energy
+              bRef.vx *= 0.88; // Ground friction drop
+            } else {
+              bRef.vy = 0;
+            }
+          }
+        }
+
+        // Horizontal Friction Drag & Rolling Spin
+        if (bRef.y === 0) {
+          bRef.vx *= 0.94; // Friction damping
+        } else {
+          bRef.vx *= 0.98; // Air resistance
+        }
+
+        bRef.x += bRef.vx;
+        bRef.rotation += bRef.vx * 12; // Angular velocity spin proportional to roll speed
+
+        // Screen Edge Bouncing
+        if (bRef.x >= maxX) {
+          bRef.x = maxX;
+          bRef.vx = -bRef.vx * 0.7; // Bounce off right wall
+        } else if (bRef.x <= minX) {
+          bRef.x = minX;
+          bRef.vx = -bRef.vx * 0.7; // Bounce off left wall
+        }
+
+        // Sync React State for Ball Rendering
+        setBallX(bRef.x);
+        setBallY(Math.max(0, bRef.y));
+        setBallRotation(bRef.rotation);
+      }
+
+      // --- B. Cat Gravity & Jump Physics ---
+      if (cRef.y > 0 || cRef.vy !== 0) {
+        cRef.vy -= 1.2; // Cat gravity
+        cRef.y += cRef.vy;
+
+        if (cRef.y <= 0) {
+          cRef.y = 0;
+          cRef.vy = 0;
+          // Squash on landing!
+          setCatScaleX(1.2);
+          setCatScaleY(0.8);
+          setTimeout(() => {
+            setCatScaleX(1);
+            setCatScaleY(1);
+          }, 140);
+        }
+
+        setPosY(Math.max(0, cRef.y));
+      }
+
+      // AFK Check
       if (
         now - lastActivityTimeRef.current > 18000 &&
         catState !== "sleep" &&
@@ -273,7 +389,7 @@ export function CatMascot() {
         return;
       }
 
-      // If Cat is in static animation state, skip position updates
+      // Skip position updates if cat is resting
       if (
         catState === "sleep" ||
         catState === "sit" ||
@@ -285,34 +401,38 @@ export function CatMascot() {
         return;
       }
 
-      // --- A. Ball Chasing Mode ---
+      // --- C. Cat & Ball Real Interaction Physics ---
       if (ballState !== "hidden" && ballState !== "disappearing") {
-        const speed = isTurboMode ? 10 : 7;
-        const dist = ballX - posX;
+        const dist = bRef.x - cRef.x;
+        const speed = isTurboMode ? 10 : 7.5;
 
-        // Cat catches ball!
-        if (Math.abs(dist) < 26) {
+        // Cat impacts & kicks the ball!
+        if (Math.abs(dist) < 28 && Math.abs(cRef.y - bRef.y) < 30) {
           if (ballKicks < 3) {
-            // Ball escapes/bounces forward!
-            const escapeDist = (Math.random() * 100 + 100) * (direction === "right" ? 1 : -1);
-            const nextBallX = Math.min(Math.max(ballX + escapeDist, minX), maxX);
+            // Apply physics impulse force to yarn ball!
+            const kickDir = direction === "right" ? 1 : -1;
+            const forceX = kickDir * (Math.random() * 5 + 9);
+            const forceY = Math.random() * 5 + 8; // Bouncing arc height
 
-            setBallState("escaping");
-            setBallX(nextBallX);
+            bRef.vx = forceX;
+            bRef.vy = forceY;
+            setBallState("bouncing");
             setBallKicks((k) => k + 1);
 
-            setCatState("jump");
+            // Cat pounces up into the air!
+            triggerCatJump(10);
             triggerParticle(isTurboMode ? "zap" : "heart");
             setMessage({ text: BALL_MESSAGES[Math.min(ballKicks + 1, BALL_MESSAGES.length - 1)] });
 
-            // Resume chase after jump
+            // Resume chase after pounce
             setTimeout(() => {
-              setDirection(nextBallX > posX ? "right" : "left");
+              setDirection(bRef.x > cRef.x ? "right" : "left");
               setCatState("run");
-              setBallState("rolling");
-            }, 500);
+            }, 350);
           } else {
-            // Cat fully catches ball & plays!
+            // Cat catches ball & plays!
+            bRef.vx = 0;
+            bRef.vy = 0;
             setBallState("caught");
             setCatState("play");
             triggerParticle("heart");
@@ -330,21 +450,19 @@ export function CatMascot() {
           return;
         }
 
-        // Run towards ball
+        // Run towards ball with inertia
         setWalkStep((s) => (s + 1) % 4);
-        setPosX((prevX) => {
-          if (dist > 0) {
-            setDirection("right");
-            return Math.min(prevX + speed, maxX);
-          } else {
-            setDirection("left");
-            return Math.max(prevX - speed, minX);
-          }
-        });
+        const targetDir = dist > 0 ? "right" : "left";
+        setDirection(targetDir);
+
+        const targetVx = dist > 0 ? speed : -speed;
+        cRef.vx = cRef.vx * 0.7 + targetVx * 0.3; // Smooth acceleration
+        cRef.x = Math.min(Math.max(cRef.x + cRef.vx, minX), maxX);
+        setPosX(cRef.x);
         return;
       }
 
-      // --- B. Standard Roaming Mode ---
+      // --- D. Standard Roaming Engine ---
       const moveSpeed = isTurboMode ? 7 : catState === "run" ? 5 : 3;
 
       // Random Idle Behavior Chance
@@ -357,7 +475,7 @@ export function CatMascot() {
           setCatState("stretch");
           setTimeout(() => setCatState("walk"), 2500);
         } else {
-          setCatState("jump");
+          triggerCatJump(11);
           setTimeout(() => setCatState("walk"), 600);
         }
         return;
@@ -366,42 +484,41 @@ export function CatMascot() {
       // Update Walking Step
       setWalkStep((s) => (s + 1) % 4);
 
-      setPosX((prevX) => {
-        if (direction === "right") {
-          if (prevX >= maxX) {
-            // Screen edge behavior
-            if (Math.random() < 0.4) {
-              setCatState("investigate");
-              setTimeout(() => {
-                setDirection("left");
-                setCatState("walk");
-              }, 1500);
-              return prevX;
-            }
+      if (direction === "right") {
+        if (cRef.x >= maxX) {
+          if (Math.random() < 0.4) {
+            setCatState("investigate");
+            setTimeout(() => {
+              setDirection("left");
+              setCatState("walk");
+            }, 1500);
+          } else {
             setDirection("left");
-            return prevX - moveSpeed;
           }
-          return prevX + moveSpeed;
         } else {
-          if (prevX <= minX) {
-            if (Math.random() < 0.4) {
-              setCatState("investigate");
-              setTimeout(() => {
-                setDirection("right");
-                setCatState("walk");
-              }, 1500);
-              return prevX;
-            }
-            setDirection("right");
-            return prevX + moveSpeed;
-          }
-          return prevX - moveSpeed;
+          cRef.x += moveSpeed;
         }
-      });
-    }, 45);
+      } else {
+        if (cRef.x <= minX) {
+          if (Math.random() < 0.4) {
+            setCatState("investigate");
+            setTimeout(() => {
+              setDirection("right");
+              setCatState("walk");
+            }, 1500);
+          } else {
+            setDirection("right");
+          }
+        } else {
+          cRef.x -= moveSpeed;
+        }
+      }
 
-    return () => clearInterval(interval);
-  }, [direction, catState, ballState, ballX, ballKicks, isTurboMode, isMinimized, triggerParticle, spawnYarnBall]);
+      setPosX(cRef.x);
+    }, 35); // 35ms Physics loop (~30FPS physics updates)
+
+    return () => clearInterval(physicsInterval);
+  }, [direction, catState, ballState, ballKicks, isTurboMode, isMinimized, triggerParticle, triggerCatJump, launchYarnBall]);
 
   // --- 5. Easter Egg & Click Handler ---
   const handleCatClick = () => {
@@ -428,10 +545,10 @@ export function CatMascot() {
 
     // Normal Click Interaction
     if (ballState === "hidden") {
-      spawnYarnBall();
+      launchYarnBall();
     } else {
       triggerParticle("heart");
-      setCatState("jump");
+      triggerCatJump(12);
       setMessage({ text: "Purr! 🐾" });
       setIsBubbleOpen(true);
       setTimeout(() => setCatState("walk"), 1000);
@@ -473,36 +590,34 @@ export function CatMascot() {
 
   return (
     <>
-      {/* Dynamic Animated Yarn Ball */}
+      {/* Dynamic Physics-Driven Yarn Ball */}
       <AnimatePresence>
         {ballState !== "hidden" && (
-          <motion.div
-            initial={{ scale: 0, y: -20, opacity: 0 }}
-            animate={{
-              scale: ballState === "disappearing" ? 0 : 1,
-              x: ballX,
-              y: ballState === "escaping" || ballState === "bouncing" ? [0, -16, 0] : 0,
-              rotate: ballX * 4,
-              opacity: ballState === "disappearing" ? 0 : 1,
+          <div
+            className="fixed bottom-4 z-[9998] flex items-center justify-center cursor-pointer pointer-events-auto transition-transform duration-75"
+            style={{
+              transform: `translate(${ballX}px, ${-ballY}px)`,
             }}
-            exit={{ scale: 0, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 200, damping: 15 }}
-            className="fixed bottom-4 z-[9998] flex items-center justify-center cursor-pointer pointer-events-auto"
-            onClick={() => spawnYarnBall(ballX + (direction === "right" ? 150 : -150))}
+            onClick={() => launchYarnBall(ballX + (direction === "right" ? 160 : -160), direction === "right" ? 10 : -10, 10)}
             title="Click to kick ball!"
           >
-            <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-[#d97706] to-[#f5a524] shadow-[0_0_15px_rgba(245,165,36,0.7)] border border-white/50">
-              <span className="text-sm">🧶</span>
+            <div
+              className="relative flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-tr from-[#d97706] to-[#f5a524] shadow-[0_0_15px_rgba(245,165,36,0.7)] border border-white/50"
+              style={{
+                transform: `rotate(${ballRotation}deg)`,
+              }}
+            >
+              <span className="text-sm select-none">🧶</span>
             </div>
-          </motion.div>
+          </div>
         )}
       </AnimatePresence>
 
       {/* Main Cat Character Container */}
       <div
         id="cat-mascot-container"
-        className="fixed bottom-3 z-[9999] pointer-events-none select-none transition-all duration-75"
-        style={{ transform: `translateX(${posX}px)` }}
+        className="fixed bottom-3 z-[9999] pointer-events-none select-none transition-transform duration-75"
+        style={{ transform: `translate(${posX}px, ${-posY}px)` }}
       >
         {/* Floating Particles (Heart / Zap / Question) */}
         <AnimatePresence>
@@ -565,7 +680,7 @@ export function CatMascot() {
                   {ballState === "hidden" && (
                     <button
                       type="button"
-                      onClick={() => spawnYarnBall()}
+                      onClick={() => launchYarnBall()}
                       className="mt-1 block font-mono text-[10px] text-[#fbbf24] hover:underline font-semibold"
                     >
                       🎾 Throw Yarn Ball to Play
@@ -580,15 +695,17 @@ export function CatMascot() {
           )}
         </AnimatePresence>
 
-        {/* Cat SVG Vector Artwork */}
+        {/* Cat SVG Vector Artwork with Squash & Stretch Transform */}
         <motion.div
           className="pointer-events-auto cursor-pointer relative group"
           onClick={handleCatClick}
+          style={{
+            transform: `scale(${catScaleX}, ${catScaleY})`,
+          }}
           animate={{
-            y: catState === "jump" ? [-22, 0] : 0,
             rotate: isTurboMode ? [0, 360] : 0,
           }}
-          transition={{ duration: isTurboMode ? 0.6 : 0.3 }}
+          transition={{ duration: isTurboMode ? 0.6 : 0.2 }}
           title="Click cat to interact or activate secret turbo mode!"
         >
           {/* Turbo Glow Aura */}
@@ -605,8 +722,15 @@ export function CatMascot() {
                   : "translate(0, 0)"
               }
             >
-              {/* Shadow */}
-              <ellipse cx="38" cy="50" rx="26" ry="3.5" fill="rgba(0,0,0,0.5)" />
+              {/* Ground Shadow (Fades as cat jumps higher) */}
+              <ellipse
+                cx="38"
+                cy="50"
+                rx={Math.max(10, 26 - posY * 0.6)}
+                ry="3.5"
+                fill="rgba(0,0,0,0.5)"
+                opacity={Math.max(0.1, 1 - posY * 0.03)}
+              />
 
               {/* Wagging / Pouncing Tail */}
               <motion.path
