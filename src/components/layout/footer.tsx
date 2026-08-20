@@ -1,32 +1,24 @@
-import { ArrowUp, Heart, Mail } from "lucide-react";
-
+import { ArrowUp, Heart, Sparkles } from "lucide-react";
 import { nav, personal } from "@/lib/data";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
 
-const socials = [
-  { label: "Email", href: `mailto:${personal.email}`, icon: Mail },
-  { label: "LinkedIn", href: personal.linkedin, icon: LinkedinIcon },
-  { label: "GitHub", href: personal.github, icon: GithubIcon },
-];
-
 export function Footer() {
   return (
-    <footer className="relative">
-      <div className="section-divider" />
+    <footer className="relative border-t border-border bg-[#08080c]">
       <div className="container-px mx-auto max-w-6xl py-12">
         {/* Back to top CTA */}
         <div className="mb-10 flex justify-center">
           <a
             href="#top"
-            className="group inline-flex items-center gap-2 rounded-full border border-border-strong px-5 py-2.5 text-sm text-muted-foreground transition-all duration-200 hover:border-primary hover:text-primary hover:-translate-y-0.5"
+            className="group inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-6 py-2.5 font-mono text-xs text-muted-foreground transition-all duration-300 hover:border-primary hover:text-primary hover:-translate-y-0.5"
           >
             <ArrowUp size={14} className="transition-transform group-hover:-translate-y-0.5" />
-            Back to top
+            Back to Top
           </a>
         </div>
 
-        <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
-          <a href="#top" className="font-heading text-lg font-semibold">
+        <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between border-b border-border pb-8">
+          <a href="#top" className="font-heading text-xl font-bold text-foreground">
             {personal.name}<span className="text-primary">.</span>
           </a>
 
@@ -35,7 +27,7 @@ export function Footer() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                  className="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
                 >
                   {item.label}
                 </a>
@@ -44,27 +36,33 @@ export function Footer() {
           </ul>
 
           <div className="flex items-center gap-3">
-            {socials.map(({ label, href, icon: Icon }) => (
-              <a
-                key={label}
-                href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel={href.startsWith("http") ? "noreferrer" : undefined}
-                aria-label={label}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-all duration-200 hover:border-primary hover:text-primary hover:-translate-y-0.5"
-              >
-                <Icon size={17} aria-hidden="true" />
-              </a>
-            ))}
+            <a
+              href={personal.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              <GithubIcon size={17} />
+            </a>
+            <a
+              href={personal.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              <LinkedinIcon size={17} />
+            </a>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
-          <p className="font-mono text-xs text-muted-foreground/70">
-            &copy; {new Date().getFullYear()} {personal.name}. All rights reserved.
+        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-between text-xs font-mono text-muted-foreground">
+          <p>
+            &copy; {new Date().getFullYear()} {personal.name} · Gujranwala, PK
           </p>
-          <p className="flex items-center gap-1 font-mono text-xs text-muted-foreground/70">
-            Built with <Heart size={11} className="text-destructive" /> using Next.js, Tailwind CSS & Framer Motion
+          <p className="flex items-center gap-1.5">
+            Crafted with <Heart size={12} className="text-destructive fill-destructive" /> using Next.js & Framer Motion
           </p>
         </div>
       </div>

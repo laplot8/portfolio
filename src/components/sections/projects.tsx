@@ -1,31 +1,179 @@
-import { projects } from "@/lib/data";
+"use client";
+
+import { useState } from "react";
+import { ArrowUpRight, Lock, Eye, CheckCircle2 } from "lucide-react";
+import { projects, type Project } from "@/lib/data";
 import { SectionHeading } from "@/components/section-heading";
-import { ProjectFeatured } from "@/components/project-featured";
-import { ProjectCard } from "@/components/project-card";
+import { Reveal } from "@/components/reveal";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { ProjectMockup } from "@/components/project-mockup";
+import { ProjectModal } from "@/components/project-modal";
+import { TiltCard } from "@/components/tilt-card";
 
 export function Projects() {
-  const featured = projects.filter((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const smartMart = projects.find((p) => p.slug === "smartmart")!;
+  const otherProjects = projects.filter((p) => p.slug !== "smartmart");
 
   return (
-    <section id="projects" className="container-px mx-auto max-w-6xl py-20 md:py-28">
-      <SectionHeading
-        index="03 — Projects"
-        title="Things I've shipped"
-        description="One flagship product end to end, plus a few others worth a look."
+    <section id="projects" className="py-24 md:py-32">
+      <div className="section-divider" />
+      <div className="container-px mx-auto max-w-6xl pt-20 md:pt-28">
+        <SectionHeading
+          index="01 — FLAGSHIP SHOWCASE"
+          title="Products I've Built & Shipped"
+          description="Real-world mobile apps and full-stack web platforms engineered from architecture to release."
+        />
+
+        {/* 🏆 FLAGSHIP CASE STUDY: SmartMart */}
+        <Reveal>
+          <div className="glow-card overflow-hidden rounded-3xl border border-border-strong bg-[#0c0c10] p-6 sm:p-10 shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
+              <div>
+                <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs text-primary font-medium">
+                  FLAGSHIP PRODUCT · 2026 RELEASE
+                </span>
+                <h3 className="mt-3 font-heading text-3xl font-bold sm:text-4xl text-foreground">
+                  SmartMart
+                </h3>
+              </div>
+              <Button
+                type="button"
+                onClick={() => setSelectedProject(smartMart)}
+                className="rounded-full font-mono text-xs"
+              >
+                Inspect Case Study <Eye size={14} />
+              </Button>
+            </div>
+
+            {/* SmartMart Interactive Device Display */}
+            <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <p className="text-lg leading-relaxed text-muted-foreground">
+                  {smartMart.description}
+                </p>
+
+                {/* Problem vs Solution Narrative */}
+                <div className="mt-6 rounded-2xl border border-border bg-surface p-5 space-y-4">
+                  <div>
+                    <span className="font-mono text-xs text-primary tracking-wider uppercase">
+                      Why This Approach?
+                    </span>
+                    <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
+                      {smartMart.problem}
+                    </p>
+                  </div>
+                  <div>
+                    <span className="font-mono text-xs text-primary tracking-wider uppercase">
+                      My Role & Contribution
+                    </span>
+                    <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
+                      {smartMart.contribution}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Core Feature Highlights */}
+                <div className="mt-6">
+                  <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
+                    Key Architectural Accomplishments
+                  </span>
+                  <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 text-sm text-foreground/90">
+                    {smartMart.features.slice(0, 4).map((f) => (
+                      <li key={f} className="flex items-start gap-2">
+                        <CheckCircle2 size={15} className="mt-0.5 shrink-0 text-primary" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Tech Badges */}
+                <div className="mt-6 flex flex-wrap gap-2">
+                  {smartMart.tech.map((t) => (
+                    <Badge key={t} variant="primary">
+                      {t}
+                    </Badge>
+                  ))}
+                </div>
+              </div>
+
+              {/* Interactive Mockup Component */}
+              <div className="lg:col-span-5">
+                <ProjectMockup slug="smartmart" />
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        {/* 📦 SECONDARY PROJECTS GRID */}
+        <div className="mt-16">
+          <h3 className="font-mono text-xs tracking-wider text-muted-foreground uppercase mb-8">
+            Other Notable Works & Case Studies
+          </h3>
+
+          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+            {otherProjects.map((project, i) => (
+              <Reveal key={project.slug} delay={i * 0.1} className="h-full">
+                <TiltCard maxTilt={6} className="h-full rounded-2xl">
+                  <div className="glow-card flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-all hover:border-border-strong">
+                    <div className="flex items-center justify-between">
+                      <span className="font-mono text-xs text-primary">
+                        {project.year}
+                      </span>
+                      <span className="rounded-full bg-surface-2 px-2.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                        {project.status === "shipped" ? "Shipped" : "In Progress"}
+                      </span>
+                    </div>
+
+                    <h4 className="mt-4 font-heading text-xl font-bold text-foreground">
+                      {project.name}
+                    </h4>
+                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                      {project.tagline}
+                    </p>
+
+                    <div className="mt-4">
+                      <ProjectMockup slug={project.slug} />
+                    </div>
+
+                    <div className="mt-6 flex-1" />
+
+                    <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
+                      <div className="flex flex-wrap gap-1">
+                        {project.tech.slice(0, 3).map((t) => (
+                          <span
+                            key={t}
+                            className="font-mono text-[10px] text-muted-foreground"
+                          >
+                            #{t.replace(/\s+/g, "")}
+                          </span>
+                        ))}
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(project)}
+                        className="flex items-center gap-1 font-mono text-xs text-primary hover:underline"
+                      >
+                        Details <ArrowUpRight size={13} />
+                      </button>
+                    </div>
+                  </div>
+                </TiltCard>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Case Study Deep-Dive Drawer Modal */}
+      <ProjectModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
       />
-
-      <div className="space-y-6">
-        {featured.map((project) => (
-          <ProjectFeatured key={project.slug} project={project} />
-        ))}
-      </div>
-
-      <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {rest.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} delay={(i % 3) * 0.08} />
-        ))}
-      </div>
     </section>
   );
 }

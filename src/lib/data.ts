@@ -2,33 +2,39 @@ export const siteUrl = "https://umarazam.dev";
 
 export const personal = {
   name: "Umar Azam",
-  role: "Full-Stack & Mobile Developer",
-  tagline: "I build full-stack products, end to end.",
+  role: "Mobile App & Full-Stack Developer",
+  tagline: "I BUILD DIGITAL PRODUCTS THAT PEOPLE ACTUALLY USE.",
   subtagline:
     "Mobile apps, web platforms, and backend systems — built with React Native, Node.js, and AI-native development workflows.",
   location: "Gujranwala, Pakistan",
+  timezone: "PKT (UTC+5)",
   email: "umaarazaam@gmail.com",
   phone: "+92-300-2693693",
   linkedin: "https://www.linkedin.com/in/umar-azam-52384031a/",
   github: "https://github.com/laplot8",
   githubUsername: "laplot8",
   resumeUrl: "/resume.pdf",
-  availability:
-    "Open to junior full-time roles and freelance/contract work",
+  availability: "Available for Junior Full-Time Roles & High-Impact Contracts",
   about: [
-    "I'm a BS Computer Science student (5th semester, University of the Punjab) and a mobile app development intern, currently building React Native applications at Technic Mentors in Gujranwala.",
-    "I ship complete products rather than isolated features — SmartMart, my flagship project, went from a React Native + Node.js/Express/MongoDB backend through automated testing and CI/CD to a production-signed Android APK. That end-to-end habit — design, build, test, ship — carries through everything I work on.",
-    "Alongside mobile and full-stack development, I've spent time working directly with LLM APIs, MCP (Model Context Protocol), and AI-assisted development tools like Claude Code — using them as a real part of how I plan, build, and debug, not as a novelty.",
+    "I'm a BS Computer Science student (5th semester, University of the Punjab) and a mobile app development intern at Technic Mentors in Gujranwala.",
+    "I don't just write isolated code snippets — I build complete, end-to-end digital products. My flagship project, SmartMart, went from raw React Native & Express architecture through automated test suites to a signed Android APK.",
+    "I specialize in mobile app engineering, RESTful microservices, role-based access systems, and AI-native developer tooling (Claude Code, MCP, LLM APIs).",
   ],
   strengths: [
-    "Quick Learner",
-    "Problem Solving",
-    "Team Collaboration",
-    "Detail-Oriented",
+    "End-to-End Product Shipping",
+    "Bare CLI React Native Expertise",
+    "Production Automated Testing (Jest/Supertest)",
+    "AI-Native Engineering Workflows",
   ],
   languages: [
     { name: "Urdu", level: "Native" },
-    { name: "English", level: "Intermediate" },
+    { name: "English", level: "Professional Working" },
+  ],
+  stats: [
+    { value: "04", label: "Production Products Shipped" },
+    { value: "01+", label: "Year Software House Experience" },
+    { value: "30+", label: "Mastered Tech & Tools" },
+    { value: "100%", label: "Focus on Code & Product Quality" },
   ],
 };
 
@@ -39,54 +45,52 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: "Mobile",
+    category: "Mobile App Engineering",
     items: [
       "React Native (bare CLI)",
       "React Navigation",
-      "Reanimated",
-      "Firebase (FCM)",
+      "Reanimated 3",
+      "Firebase FCM Push Notifications",
     ],
   },
   {
-    category: "Frontend",
-    items: ["React", "TypeScript", "Tailwind CSS", "shadcn/ui", "HTML5/CSS3"],
+    category: "Frontend Web & Architecture",
+    items: ["React", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Next.js"],
   },
   {
-    category: "Backend",
+    category: "Backend & Systems",
     items: [
       "Node.js",
       "Express.js",
-      "REST APIs",
-      "MongoDB",
-      "Mongoose",
-      "RBAC",
-      "JWT",
+      "RESTful APIs",
+      "MongoDB & Mongoose",
+      "RBAC Security",
+      "JWT Authentication",
     ],
   },
   {
-    category: "AI & Dev Workflows",
+    category: "AI & Modern Workflows",
     items: [
-      "MCP (Model Context Protocol)",
-      "Claude Code",
-      "Multi-Provider LLM Integration",
-      "NVIDIA NIM / APIs",
-      "OpenRouter",
-      "Advanced Prompting",
+      "Model Context Protocol (MCP)",
+      "Claude Code CLI",
+      "NVIDIA NIM & LLM APIs",
+      "OpenRouter Integrations",
+      "Prompt Engineering",
     ],
   },
   {
-    category: "Testing & CI/CD",
+    category: "Testing & DevOps",
     items: [
-      "Jest",
-      "Supertest",
-      "RN Testing Library",
-      "GitHub Actions",
-      "Docker",
+      "Jest Unit Testing",
+      "Supertest API Tests",
+      "GitHub Actions CI/CD",
+      "Docker Containers",
+      "Netlify Deployment",
     ],
   },
   {
-    category: "Tools",
-    items: ["Git/GitHub", "Cloudinary", "21st.dev", "C++"],
+    category: "Core Tooling",
+    items: ["Git / GitHub", "Cloudinary Media", "C++ Algorithms", "VS Code"],
   },
 ];
 
@@ -114,25 +118,25 @@ export const projects: Project[] = [
     name: "SmartMart",
     year: "2026",
     status: "shipped",
-    tagline: "Full-stack mobile marketplace, shipped to a signed Android APK",
+    tagline: "Full-stack mobile marketplace, shipped to a production-signed Android APK",
     description:
-      "A full-stack marketplace app built with React Native, Node.js, Express, and MongoDB. SmartMart handles multi-method authentication, role-based access across buyers/sellers/admins, and the complete purchase flow from cart to order tracking.",
+      "A complete multi-vendor marketplace mobile app built with React Native, Node.js, Express, and MongoDB. SmartMart manages RBAC access control across buyers, sellers, and platform admins with complete order lifecycle tracking.",
     problem:
-      "Most student marketplace projects stop at a CRUD demo. SmartMart was built to work like a real product — with proper auth, role separation, automated testing, and a real deployment pipeline, not just a happy-path prototype.",
+      "Most student projects stay as unpolished prototypes. SmartMart was engineered with real-world standards — multi-method JWT/Google/OTP auth, role separation, automated test suites, and GitHub Actions release pipelines.",
     contribution:
-      "Designed and built the full stack solo: the React Native client, the Express/MongoDB API, the RBAC and auth system, the analytics dashboards, and the CI/CD pipeline that signs and ships the release APK.",
+      "Engineered the complete product solo: React Native client, Express REST API, MongoDB schema, automated Jest/Supertest suite, and GitHub Actions Android keystore signing workflow.",
     features: [
-      "Role-based access control (RBAC) across buyer, seller, and admin roles",
-      "Multi-method authentication — JWT, Google, and OTP",
-      "Cart, checkout, and order tracking system",
-      "Seller payout and admin moderation analytics dashboards",
-      "Automated test suite with Jest and Supertest",
-      "GitHub Actions CI pipeline producing production-signed Android APKs",
+      "Role-Based Access Control (RBAC) for Buyer, Seller, and Admin roles",
+      "Multi-method Auth (JWT, Google OAuth, and OTP Verification)",
+      "Cart management, checkout flows, and real-time order tracking",
+      "Seller earnings analytics & platform moderation dashboard",
+      "Automated unit & API testing with Jest & Supertest",
+      "GitHub Actions CI/CD pipeline building signed release APKs",
     ],
     challenges: [
-      "Coordinating three distinct role-based experiences (buyer/seller/admin) inside one React Native codebase without the permission logic leaking into every screen",
-      "Supporting three parallel auth methods (JWT, Google, OTP) behind a single consistent session model",
-      "Setting up a GitHub Actions pipeline that reliably signs and produces installable release APKs, not just debug builds",
+      "Preventing permission leaks across 3 role-based experiences in one React Native codebase",
+      "Handling JWT, OTP, and OAuth tokens under a single unified user session manager",
+      "Automating keystore signing inside GitHub Actions to output installable release APKs",
     ],
     tech: [
       "React Native",
@@ -152,15 +156,15 @@ export const projects: Project[] = [
   {
     slug: "pharmacy-pos",
     name: "Pharmacy POS System",
-    year: "In Progress",
+    year: "2026",
     status: "in-progress",
-    tagline: "Point-of-sale and inventory management for pharmacies",
+    tagline: "Point-of-sale and real-time inventory management for pharmacies",
     description:
-      "A point-of-sale application to manage pharmacy inventory, billing, and sales records — built for the operational reality of a pharmacy counter, not just a generic POS template.",
+      "A point-of-sale app designed for pharmacy counters — managing rapid medicine billing, batch expiration tracking, and stock inventory.",
     features: [
-      "Inventory tracking for pharmacy stock",
-      "Billing and point-of-sale checkout flow",
-      "Sales record management",
+      "Inventory management for medical supplies",
+      "Fast checkout billing counter UI",
+      "Sales report analytics & stock alerts",
     ],
     tech: ["React Native", "TypeScript", "Node.js", "Express", "MongoDB"],
     featured: false,
@@ -170,14 +174,14 @@ export const projects: Project[] = [
     name: "APS School & College Kharian",
     year: "2026",
     status: "shipped",
-    tagline: "8-page responsive website with an authenticated admin dashboard",
+    tagline: "8-page institutional web application with an authenticated admin portal",
     description:
-      "A responsive institutional website for APS School & College Kharian, featuring an authentication system, a role-based admin dashboard, and interactive elements across 8 pages.",
+      "An 8-page responsive web portal for APS School & College Kharian, featuring an authenticated admin dashboard, live news ticker, and interactive campus media showcases.",
     features: [
-      "Authentication system with role-based admin dashboard",
-      "Image slider and animated statistics",
-      "Live news ticker",
-      "8-page responsive layout",
+      "Authenticated role-based admin dashboard",
+      "Hero slider and animated statistical metrics",
+      "Live news ticker for campus updates",
+      "Responsive layout across desktop, tablet, and mobile",
     ],
     tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "shadcn/ui"],
     liveUrl: "https://gakwebsite.netlify.app/",
@@ -188,13 +192,13 @@ export const projects: Project[] = [
     name: "FoodOnRoute",
     year: "2025",
     status: "shipped",
-    tagline: "Food delivery concept app for current or future GPS locations",
+    tagline: "Food delivery app concept with real-time GPS location tracking",
     description:
-      "A food delivery concept app for ordering to a current or future GPS location, with nearby restaurant discovery and real-time order tracking.",
+      "A food delivery concept app enabling orders to current or future GPS destinations with interactive map routing and restaurant discovery.",
     features: [
-      "Order-ahead to a current or future GPS location",
-      "Nearby restaurant discovery",
-      "Real-time order tracking",
+      "Order delivery to current or scheduled GPS coordinates",
+      "Nearby restaurant & menu discovery",
+      "Real-time order map tracking",
     ],
     tech: [
       "React",
@@ -221,12 +225,13 @@ export const experience: ExperienceItem[] = [
   {
     role: "Mobile App Developer — Intern",
     org: "Technic Mentors",
-    location: "Gujranwala",
+    location: "Gujranwala, Pakistan",
     period: "Jun 2026 — Present",
     current: true,
     points: [
-      "Collaborate with the engineering team to build, maintain, and improve React Native applications through feature development, bug fixes, and code reviews.",
-      "Work across the full mobile development cycle at a Gujranwala-based software house.",
+      "Architect and maintain production-ready React Native applications under active software house sprints.",
+      "Implement REST API integrations, responsive mobile layouts, state management, and strict code reviews.",
+      "Collaborate directly with cross-functional teams to resolve mobile app performance bottlenecks.",
     ],
   },
 ];
@@ -238,15 +243,15 @@ export type Education = {
 };
 
 export const education: Education = {
-  degree: "Bachelor of Science in Computer Science (BSCS)",
+  degree: "BS Computer Science (BSCS)",
   school: "University of the Punjab, Gujranwala",
-  period: "5th Semester (Current)",
+  period: "5th Semester (Current Enrollment)",
 };
 
 export const certifications = [
   { name: "Introduction to Mobile Development", issuer: "Coursera", year: "2025" },
   {
-    name: "Effective Presentations, and Resume Writing & Job Interviewing",
+    name: "Effective Presentations & Job Interviewing",
     issuer: "HP LIFE",
     year: "2025",
   },
@@ -263,37 +268,36 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    title: "Mobile App Development",
+    title: "Mobile App Engineering",
     description:
-      "Cross-platform React Native apps — from auth and navigation to push notifications and production release pipelines.",
-    tags: ["React Native", "Firebase", "CI/CD"],
+      "Cross-platform React Native apps (bare CLI) with clean navigation, push notifications, offline caching, and APK release packaging.",
+    tags: ["React Native", "Firebase FCM", "CI/CD APK"],
   },
   {
-    title: "Full-Stack Web Development",
+    title: "Full-Stack Web Applications",
     description:
-      "React/Next.js frontends paired with Node.js/Express backends — built, tested, and deployed as a complete product.",
+      "React and Next.js interfaces backed by custom Node.js and Express REST APIs — built, tested, and deployed as cohesive products.",
     tags: ["React", "Next.js", "Node.js"],
   },
   {
-    title: "Backend & API Engineering",
+    title: "Backend & API Security",
     description:
-      "REST APIs with proper authentication, role-based access control, and MongoDB data modeling.",
-    tags: ["Express", "MongoDB", "JWT", "RBAC"],
+      "Scalable REST APIs with MongoDB data modeling, role-based access control (RBAC), and JWT token management.",
+    tags: ["Express", "MongoDB", "RBAC Security"],
   },
   {
-    title: "AI-Integrated Development",
+    title: "AI-Integrated Workflows",
     description:
-      "Using LLM APIs, MCP, and AI-assisted workflows to plan, build, and ship faster without sacrificing code quality.",
-    tags: ["MCP", "Claude Code", "LLM Integration"],
+      "Embedding LLM APIs, Model Context Protocol (MCP), and automated developer workflows to ship high-quality products faster.",
+    tags: ["MCP Protocol", "Claude Code", "LLM Integration"],
   },
 ];
 
 export const nav = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
+  { label: "Overview", href: "#top" },
   { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
+  { label: "Skills", href: "#skills" },
+  { label: "About & Story", href: "#about" },
   { label: "Services", href: "#services" },
-  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];

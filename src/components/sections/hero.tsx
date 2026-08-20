@@ -2,133 +2,117 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Download, Sparkles } from "lucide-react";
+import { ArrowUpRight, Download, Sparkles, Terminal } from "lucide-react";
 
 import { personal, skillGroups } from "@/lib/data";
 import { Button } from "@/components/ui/button";
+import { Magnetic } from "@/components/magnetic";
 import { TiltCard } from "@/components/tilt-card";
 
 const techStrip = Array.from(
   new Set(skillGroups.flatMap((g) => g.items))
-).slice(0, 14);
-
-const container = {
-  hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.09, delayChildren: 0.1 },
-  },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 18 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] as const },
-  },
-};
+).slice(0, 16);
 
 export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28"
+      className="relative overflow-hidden pt-36 pb-24 md:pt-44 md:pb-32"
     >
-      {/* Grid background */}
-      <div className="bg-grid pointer-events-none absolute inset-0 -z-10 mask-[radial-gradient(ellipse_60%_50%_at_50%_0%,black_10%,transparent_70%)]" />
-
-      {/* Floating gradient orbs for depth */}
+      {/* Subtle Background Glows */}
       <div
-        className="pointer-events-none absolute -top-32 right-[-10%] -z-10 h-96 w-96 rounded-full opacity-20 blur-3xl animate-pulse-glow"
+        className="pointer-events-none absolute top-10 right-0 -z-10 h-[500px] w-[500px] rounded-full opacity-15 blur-[120px]"
         style={{ background: "var(--primary)" }}
       />
       <div
-        className="pointer-events-none absolute top-1/3 left-[-8%] -z-10 h-72 w-72 rounded-full opacity-10 blur-3xl animate-float"
+        className="pointer-events-none absolute top-1/2 left-[-100px] -z-10 h-[400px] w-[400px] rounded-full opacity-10 blur-[100px]"
         style={{ background: "var(--secondary)" }}
-      />
-      <div
-        className="pointer-events-none absolute bottom-0 right-1/4 -z-10 h-64 w-64 rounded-full opacity-10 blur-3xl animate-pulse-glow"
-        style={{ background: "var(--primary)", animationDelay: "1.5s" }}
       />
 
       <div className="container-px mx-auto max-w-6xl">
+        {/* Availability / Status Bar */}
         <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={container}
-          className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12"
+          initial={{ opacity: 0, y: 15 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="inline-flex items-center gap-3 rounded-full border border-border-strong bg-surface px-4 py-1.5"
         >
-          <div className="lg:col-span-7">
-            <motion.div
-              variants={item}
-              className="inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-4 py-1.5"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-success" />
-              </span>
-              <span className="font-mono text-xs text-muted-foreground">
-                {personal.availability}
-              </span>
-            </motion.div>
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-success" />
+          </span>
+          <span className="font-mono text-xs text-muted-foreground">
+            {personal.availability}
+          </span>
+        </motion.div>
 
-            <motion.h1
-              variants={item}
-              className="gradient-text mt-6 font-heading text-4xl font-bold leading-[1.08] text-balance sm:text-5xl lg:text-6xl"
-            >
-              {personal.tagline}
-            </motion.h1>
+        {/* Main Kinetic Headline */}
+        <motion.h1
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="mt-8 font-heading text-4xl font-extrabold tracking-tight text-foreground sm:text-6xl lg:text-7xl leading-[1.05]"
+        >
+          I BUILD <span className="gradient-text">DIGITAL PRODUCTS</span> THAT PEOPLE ACTUALLY USE.
+        </motion.h1>
 
-            <motion.p
-              variants={item}
-              className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground"
-            >
+        {/* Subtitle & Portrait Grid */}
+        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="lg:col-span-7"
+          >
+            <p className="max-w-xl text-lg leading-relaxed text-muted-foreground sm:text-xl">
               {personal.subtagline}
-            </motion.p>
+            </p>
 
-            <motion.div variants={item} className="mt-9 flex flex-wrap gap-4">
-              <Button asChild size="lg">
-                <a href="#projects">
-                  View Projects
-                  <ArrowUpRight size={18} />
-                </a>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href={personal.resumeUrl} download>
-                  Download Resume
-                  <Download size={18} />
-                </a>
-              </Button>
-            </motion.div>
+            {/* CTAs */}
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Magnetic strength={0.25}>
+                <Button asChild size="lg" className="rounded-full px-8">
+                  <a href="#projects">
+                    View Flagship Projects
+                    <ArrowUpRight size={18} />
+                  </a>
+                </Button>
+              </Magnetic>
 
-            {/* Quick stats strip */}
-            <motion.div
-              variants={item}
-              className="mt-10 flex flex-wrap gap-6 border-t border-border pt-6"
-            >
-              {[
-                { value: "4+", label: "Projects Shipped" },
-                { value: "6+", label: "Tech Stacks" },
-                { value: "1+", label: "Year Coding" },
-              ].map((stat) => (
-                <div key={stat.label} className="flex items-baseline gap-2">
-                  <span className="font-heading text-2xl font-bold text-primary">
+              <Magnetic strength={0.25}>
+                <Button asChild size="lg" variant="outline" className="rounded-full px-8">
+                  <a href={personal.resumeUrl} download>
+                    Download Resume
+                    <Download size={18} />
+                  </a>
+                </Button>
+              </Magnetic>
+            </div>
+
+            {/* Stat Counters Row */}
+            <div className="mt-12 grid grid-cols-2 gap-6 border-t border-border pt-8 sm:grid-cols-4">
+              {personal.stats.map((stat) => (
+                <div key={stat.label}>
+                  <p className="font-heading text-3xl font-extrabold text-primary">
                     {stat.value}
-                  </span>
-                  <span className="text-sm text-muted-foreground">
+                  </p>
+                  <p className="mt-1 text-xs text-muted-foreground">
                     {stat.label}
-                  </span>
+                  </p>
                 </div>
               ))}
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
 
-          <motion.div variants={item} className="lg:col-span-5">
-            <TiltCard
-              maxTilt={10}
-              className="mx-auto aspect-4/5 w-full max-w-sm rounded-3xl"
-            >
-              <div className="absolute inset-0 overflow-hidden rounded-3xl border border-border-strong">
+          {/* Profile Photo Presentation */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="lg:col-span-5"
+          >
+            <TiltCard maxTilt={8} className="mx-auto aspect-4/5 w-full max-w-sm rounded-3xl">
+              <div className="glow-card relative h-full w-full overflow-hidden rounded-3xl border border-border-strong bg-surface">
                 <Image
                   src="/profile.png"
                   alt={personal.name}
@@ -137,29 +121,44 @@ export function Hero() {
                   priority
                   className="object-cover"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/60 via-transparent to-transparent" />
-              </div>
-              {/* Decorative corner accent */}
-              <div className="absolute -top-2 -right-2 h-16 w-16 rounded-full bg-primary/20 blur-xl" />
-              <div className="glass absolute -bottom-4 -left-4 rounded-xl px-4 py-2 font-mono text-xs text-primary shadow-lg">
-                <Sparkles size={12} className="mr-1.5 inline text-primary" />
-                {personal.location}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
+
+                {/* Floating Info Badges */}
+                <div className="absolute top-4 left-4 rounded-xl border border-border bg-[#0d0d12]/80 px-3 py-1.5 backdrop-blur-md">
+                  <span className="flex items-center gap-1.5 font-mono text-xs text-secondary font-medium">
+                    <Terminal size={12} /> React Native Engineer
+                  </span>
+                </div>
+
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-xl border border-border bg-[#0d0d12]/90 p-3 backdrop-blur-md">
+                  <div>
+                    <p className="font-heading text-sm font-semibold text-foreground">
+                      {personal.name}
+                    </p>
+                    <p className="font-mono text-xs text-muted-foreground">
+                      {personal.location}
+                    </p>
+                  </div>
+                  <span className="flex items-center gap-1 font-mono text-xs text-primary">
+                    <Sparkles size={13} /> PKT (UTC+5)
+                  </span>
+                </div>
               </div>
             </TiltCard>
           </motion.div>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Enhanced tech marquee */}
-      <div className="marquee-mask relative mt-20 border-y border-border py-5">
-        <div className="animate-marquee flex w-max gap-10">
+      {/* Kinetic Marquee */}
+      <div className="marquee-mask relative mt-20 border-y border-border py-4">
+        <div className="animate-marquee flex w-max gap-8">
           {[...techStrip, ...techStrip].map((tech, i) => (
             <span
               key={`${tech}-${i}`}
-              className="flex items-center gap-10 font-mono text-sm text-muted-foreground/70"
+              className="flex items-center gap-8 font-mono text-xs tracking-wider text-muted-foreground/70 uppercase"
             >
-              {tech}
-              <span className="inline-block h-1 w-1 rounded-full bg-primary/50" />
+              <span>{tech}</span>
+              <span className="h-1.5 w-1.5 rounded-full bg-primary/40" />
             </span>
           ))}
         </div>
