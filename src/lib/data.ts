@@ -294,5 +294,6 @@ export const nav = [
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
   { label: "Services", href: "#services" },
+  { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];

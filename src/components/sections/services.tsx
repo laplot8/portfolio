@@ -9,6 +9,7 @@ import { services } from "@/lib/data";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
 import { TiltCard } from "@/components/tilt-card";
+import { Badge } from "@/components/ui/badge";
 
 const icons = [Smartphone, Blocks, Server, Sparkles];
 
@@ -27,9 +28,9 @@ export function Services() {
           return (
             <Reveal key={service.title} delay={(i % 2) * 0.1} className="h-full">
               <TiltCard maxTilt={6} className="h-full rounded-2xl">
-                <div className="h-full rounded-2xl border border-border bg-surface p-7">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border-strong text-primary">
-                    <Icon size={20} aria-hidden="true" />
+                <div className="glow-card h-full rounded-2xl border border-border bg-surface p-7 transition-all duration-300">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border-strong bg-surface-2 text-primary transition-colors group-hover:bg-primary/10">
+                    <Icon size={22} aria-hidden="true" />
                   </div>
                   <h3 className="mt-5 font-heading text-lg font-semibold">
                     {service.title}
@@ -39,12 +40,9 @@ export function Services() {
                   </p>
                   <div className="mt-4 flex flex-wrap gap-2">
                     {service.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="font-mono text-xs text-muted-foreground/80"
-                      >
-                        #{tag.replace(/\s+/g, "").toLowerCase()}
-                      </span>
+                      <Badge key={tag} variant="default">
+                        {tag}
+                      </Badge>
                     ))}
                   </div>
                 </div>

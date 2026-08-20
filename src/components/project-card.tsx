@@ -15,7 +15,7 @@ export function ProjectCard({
   return (
     <Reveal delay={delay} className="h-full">
       <TiltCard maxTilt={7} className="h-full rounded-2xl">
-      <div className="flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-border-strong">
+      <div className="glow-card flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-all duration-300 hover:border-border-strong hover:shadow-lg hover:shadow-primary/5">
         <div className="flex items-start justify-between gap-3">
           <h3 className="font-heading text-lg font-semibold">
             {project.name}
@@ -39,7 +39,7 @@ export function ProjectCard({
               key={f}
               className="flex gap-2.5 text-sm leading-relaxed text-foreground/80"
             >
-              <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-primary" />
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
               {f}
             </li>
           ))}
@@ -58,10 +58,10 @@ export function ProjectCard({
             href={project.liveUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary transition-all hover:gap-2.5 hover:underline"
           >
             View live
-            <ArrowUpRight size={15} />
+            <ArrowUpRight size={15} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </a>
         ) : (
           <span className="font-mono text-xs text-muted-foreground">

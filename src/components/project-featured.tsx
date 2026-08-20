@@ -1,4 +1,4 @@
-import { ArrowUpRight, Lock } from "lucide-react";
+import { ArrowUpRight, Lock, Star } from "lucide-react";
 
 import type { Project } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
@@ -10,10 +10,11 @@ export function ProjectFeatured({ project }: { project: Project }) {
   return (
     <Reveal>
       <TiltCard maxTilt={2.5} className="rounded-3xl">
-      <div className="overflow-hidden rounded-3xl border border-border-strong bg-surface">
+      <div className="glow-card overflow-hidden rounded-3xl border border-border-strong bg-surface">
         <div className="border-b border-border bg-surface-2/60 px-6 py-4 sm:px-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="font-mono text-xs tracking-wider text-primary">
+            <span className="inline-flex items-center gap-2 font-mono text-xs tracking-wider text-primary">
+              <Star size={12} className="fill-primary" />
               FEATURED PROJECT
             </span>
             <span className="font-mono text-xs text-muted-foreground">
@@ -36,22 +37,22 @@ export function ProjectFeatured({ project }: { project: Project }) {
             </p>
 
             {project.problem ? (
-              <div className="mt-6">
+              <div className="mt-6 rounded-xl border border-border bg-surface-2/30 p-5">
                 <h4 className="font-mono text-xs tracking-wider text-primary">
                   WHY THIS APPROACH
                 </h4>
-                <p className="mt-2 leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {project.problem}
                 </p>
               </div>
             ) : null}
 
             {project.contribution ? (
-              <div className="mt-6">
+              <div className="mt-4 rounded-xl border border-border bg-surface-2/30 p-5">
                 <h4 className="font-mono text-xs tracking-wider text-primary">
                   MY CONTRIBUTION
                 </h4>
-                <p className="mt-2 leading-relaxed text-muted-foreground">
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {project.contribution}
                 </p>
               </div>
@@ -68,7 +69,7 @@ export function ProjectFeatured({ project }: { project: Project }) {
                       key={c}
                       className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
                     >
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-secondary" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-secondary" />
                       {c}
                     </li>
                   ))}
@@ -88,13 +89,15 @@ export function ProjectFeatured({ project }: { project: Project }) {
                     key={f}
                     className="flex gap-3 text-sm leading-relaxed text-foreground/85"
                   >
-                    <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-primary" />
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
                     {f}
                   </li>
                 ))}
               </ul>
 
-              <h4 className="mt-6 font-mono text-xs tracking-wider text-primary">
+              <div className="section-divider my-5" />
+
+              <h4 className="font-mono text-xs tracking-wider text-primary">
                 STACK
               </h4>
               <div className="mt-3 flex flex-wrap gap-2">

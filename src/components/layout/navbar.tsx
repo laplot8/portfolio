@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X } from "lucide-react";
 
 import { nav, personal } from "@/lib/data";
@@ -12,6 +12,13 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>(nav[0]?.href ?? "");
+
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 200,
+    damping: 50,
+    restDelta: 0.001,
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -67,6 +74,12 @@ export function Navbar() {
           : "border-b border-transparent"
       )}
     >
+      {/* Scroll progress bar */}
+      <motion.div
+        className="scroll-progress absolute bottom-0 left-0 right-0 h-[2px]"
+        style={{ scaleX }}
+      />
+
       <nav className="container-px mx-auto flex h-16 max-w-6xl items-center justify-between">
         <a
           href="#top"

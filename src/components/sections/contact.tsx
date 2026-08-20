@@ -25,9 +25,10 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="border-t border-border bg-surface/40 py-20 md:py-28"
+      className="py-20 md:py-28"
     >
-      <div className="container-px mx-auto max-w-6xl">
+      <div className="section-divider" />
+      <div className="container-px mx-auto max-w-6xl pt-20 md:pt-28">
         <SectionHeading
           index="07 — Contact"
           title="Let&apos;s build something"
@@ -48,7 +49,7 @@ export function Contact() {
                     href={href}
                     target={href.startsWith("http") ? "_blank" : undefined}
                     rel={href.startsWith("http") ? "noreferrer" : undefined}
-                    className="group flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3.5 text-sm text-foreground/90 transition-colors duration-200 hover:border-primary hover:text-primary"
+                    className="group flex items-center gap-3 rounded-xl border border-border bg-surface px-4 py-3.5 text-sm text-foreground/90 transition-all duration-200 hover:border-primary hover:text-primary hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/5"
                   >
                     <Icon size={18} aria-hidden="true" />
                     {label}

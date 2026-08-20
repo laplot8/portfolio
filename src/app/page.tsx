@@ -8,10 +8,11 @@ import { Experience } from "@/components/sections/experience";
 import { Services } from "@/components/sections/services";
 import { Education } from "@/components/sections/education";
 import { Contact } from "@/components/sections/contact";
+import { ScrollToTop } from "@/components/scroll-to-top";
 
 export default function Home() {
   return (
-    <>
+    <div className="noise-overlay">
       <Navbar />
       <main className="flex-1">
         <Hero />
@@ -24,6 +25,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-    </>
+      <ScrollToTop />
+    </div>
   );
 }
