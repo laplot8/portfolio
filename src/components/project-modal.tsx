@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowUpRight, Lock, CheckCircle2, Cpu, ShieldCheck, Terminal, Layers } from "lucide-react";
+import { X, ArrowUpRight, Lock, CheckCircle2, Cpu, Terminal, Layers } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,7 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
-  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+  const [selectedImage, setSelectedImage] = useState<{ title: string; category: string; path: string } | null>(null);
 
   useEffect(() => {
     if (!project) return;
@@ -88,25 +88,26 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             {project.screenshots && project.screenshots.length > 0 && (
               <div className="mt-8">
                 <h3 className="flex items-center gap-2 font-mono text-xs tracking-wider text-primary uppercase mb-4">
-                  <Layers size={14} /> Production Application Screenshots ({project.screenshots.length})
+                  <Layers size={14} /> Application Screenshots & Workflows ({project.screenshots.length})
                 </h3>
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
-                  {project.screenshots.map((img, idx) => (
+                  {project.screenshots.map((s) => (
                     <button
-                      key={img}
+                      key={s.path}
                       type="button"
-                      onClick={() => setSelectedImage(img)}
+                      onClick={() => setSelectedImage(s)}
                       className="group relative aspect-[9/18] overflow-hidden rounded-xl border border-border bg-surface shadow-md transition-all hover:border-primary hover:scale-105"
                     >
                       <Image
-                        src={img}
-                        alt={`${project.name} screen ${idx + 1}`}
+                        src={s.path}
+                        alt={s.title}
                         fill
                         sizes="160px"
                         className="object-cover"
                       />
-                      <div className="absolute inset-0 bg-primary/20 opacity-0 transition-opacity group-hover:opacity-100 flex items-center justify-center text-xs font-mono text-primary-foreground font-bold">
-                        Zoom
+                      <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity group-hover:opacity-100 flex flex-col items-center justify-center p-2 text-center text-[10px] font-mono text-white">
+                        <span className="font-semibold text-primary">{s.category}</span>
+                        <span className="line-clamp-2 mt-1">{s.title}</span>
                       </div>
                     </button>
                   ))}
@@ -250,15 +251,18 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Fullscreen Image Preview Zoom Lightbox */}
           {selectedImage && (
-            <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/90 p-4" onClick={() => setSelectedImage(null)}>
-              <div className="relative h-full max-h-[85vh] w-full max-w-sm">
+            <div className="fixed inset-0 z-60 flex flex-col items-center justify-center bg-black/90 p-4" onClick={() => setSelectedImage(null)}>
+              <div className="relative h-full max-h-[80vh] w-full max-w-sm">
                 <Image
-                  src={selectedImage}
-                  alt="Expanded Screen"
+                  src={selectedImage.path}
+                  alt={selectedImage.title}
                   fill
                   className="object-contain"
                 />
               </div>
+              <p className="mt-4 font-mono text-sm text-primary font-medium text-center">
+                {selectedImage.title} ({selectedImage.category})
+              </p>
               <button
                 type="button"
                 className="absolute top-4 right-4 rounded-full bg-surface p-3 text-white"

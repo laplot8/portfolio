@@ -3,19 +3,17 @@
 import { useState } from "react";
 import Image from "next/image";
 import {
-  ShoppingBag,
   ShieldCheck,
   BarChart3,
   GitBranch,
-  Search,
-  ShoppingCart,
-  Star,
-  MapPin,
   TrendingUp,
   PackageCheck,
   Server,
   Terminal,
   ImageIcon,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
 } from "lucide-react";
 import { projects } from "@/lib/data";
 
@@ -26,12 +24,34 @@ interface ProjectMockupProps {
 
 export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
   const [smartMartTab, setSmartMartTab] = useState<
-    "screens" | "app" | "rbac" | "analytics" | "cicd"
+    "screens" | "rbac" | "analytics" | "cicd"
   >("screens");
+  const [categoryFilter, setCategoryFilter] = useState<
+    "All" | "Customer" | "Seller" | "Admin" | "Email & Auth"
+  >("All");
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
   const smartMart = projects.find((p) => p.slug === "smartmart");
   const screenshots = smartMart?.screenshots ?? [];
+
+  const filteredScreenshots =
+    categoryFilter === "All"
+      ? screenshots
+      : screenshots.filter((s) => s.category === categoryFilter);
+
+  const currentScreenshot = filteredScreenshots[activeImageIndex] || screenshots[0];
+
+  const handlePrev = () => {
+    setActiveImageIndex((prev) =>
+      prev === 0 ? filteredScreenshots.length - 1 : prev - 1
+    );
+  };
+
+  const handleNext = () => {
+    setActiveImageIndex((prev) =>
+      prev === filteredScreenshots.length - 1 ? 0 : prev + 1
+    );
+  };
 
   if (slug === "smartmart") {
     return (
@@ -43,7 +63,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
             <span className="h-2.5 w-2.5 rounded-full bg-primary/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-success/80" />
             <span className="font-mono text-xs text-muted-foreground">
-              SmartMart v1.0.4 · Production Android APK
+              SmartMart v1.0.4 · Android Release APK
             </span>
           </div>
 
@@ -59,7 +79,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
               }`}
             >
               <ImageIcon size={12} />
-              App Screenshots ({screenshots.length})
+              App Screens ({screenshots.length})
             </button>
             <button
               type="button"
@@ -101,49 +121,75 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
         </div>
 
         {/* Dynamic Display Area */}
-        <div className="min-h-[380px] p-4 sm:p-6 flex flex-col justify-center">
+        <div className="min-h-[400px] p-4 sm:p-6 flex flex-col justify-center">
           {smartMartTab === "screens" && (
             <div className="space-y-4">
-              {/* Phone Mockup Frame containing active screenshot */}
-              <div className="relative mx-auto max-w-[280px] rounded-[36px] border-[6px] border-[#22222e] bg-black shadow-2xl overflow-hidden aspect-[9/18]">
-                {/* Notch / Camera Hole */}
-                <div className="absolute top-2 left-1/2 -translate-x-1/2 z-20 h-4 w-20 rounded-full bg-[#111116]" />
-
-                {/* Screenshot Image */}
-                <div className="relative h-full w-full">
-                  <Image
-                    src={screenshots[activeImageIndex]}
-                    alt={`SmartMart Screen ${activeImageIndex + 1}`}
-                    fill
-                    sizes="280px"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-
-              {/* Thumbnail Gallery Navigation */}
-              <div className="flex items-center justify-center gap-2 pt-2">
-                {screenshots.map((img, idx) => (
+              {/* Category Filter Pills */}
+              <div className="flex flex-wrap items-center justify-center gap-1.5 pb-1">
+                {(["All", "Customer", "Seller", "Admin", "Email & Auth"] as const).map((cat) => (
                   <button
-                    key={img}
+                    key={cat}
                     type="button"
-                    onClick={() => setActiveImageIndex(idx)}
-                    className={`relative h-12 w-8 overflow-hidden rounded-md border transition-all ${
-                      activeImageIndex === idx
-                        ? "border-primary ring-2 ring-primary/40 scale-105"
-                        : "border-border opacity-60 hover:opacity-100"
+                    onClick={() => {
+                      setCategoryFilter(cat);
+                      setActiveImageIndex(0);
+                    }}
+                    className={`rounded-full px-2.5 py-0.5 font-mono text-[11px] transition-all ${
+                      categoryFilter === cat
+                        ? "border border-primary bg-primary/20 text-primary font-medium"
+                        : "border border-border bg-surface text-muted-foreground hover:text-foreground"
                     }`}
                   >
-                    <Image
-                      src={img}
-                      alt={`Thumbnail ${idx + 1}`}
-                      fill
-                      sizes="32px"
-                      className="object-cover"
-                    />
+                    {cat}
                   </button>
                 ))}
               </div>
+
+              {/* Android Sleek Frame (No iPhone Notch) */}
+              <div className="relative mx-auto w-full max-w-[270px] rounded-[28px] border-[5px] border-[#252533] bg-black shadow-2xl overflow-hidden aspect-[9/18]">
+                {/* Punch Hole Android Camera Dot (Centered minimal circle) */}
+                <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 h-2.5 w-2.5 rounded-full bg-[#111118] border border-white/10" />
+
+                {/* Screenshot Image */}
+                {currentScreenshot && (
+                  <div className="relative h-full w-full">
+                    <Image
+                      src={currentScreenshot.path}
+                      alt={currentScreenshot.title}
+                      fill
+                      sizes="270px"
+                      className="object-cover"
+                    />
+                  </div>
+                )}
+
+                {/* Previous & Next Controls */}
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  className="absolute left-2 top-1/2 -translate-y-1/2 z-30 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition-all hover:bg-primary hover:text-black"
+                  aria-label="Previous screenshot"
+                >
+                  <ChevronLeft size={18} />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  className="absolute right-2 top-1/2 -translate-y-1/2 z-30 flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white backdrop-blur-md transition-all hover:bg-primary hover:text-black"
+                  aria-label="Next screenshot"
+                >
+                  <ChevronRight size={18} />
+                </button>
+              </div>
+
+              {/* Screenshot Title Banner */}
+              {currentScreenshot && (
+                <div className="text-center pt-1">
+                  <span className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-primary font-medium">
+                    {currentScreenshot.title} ({activeImageIndex + 1}/{filteredScreenshots.length})
+                  </span>
+                </div>
+              )}
             </div>
           )}
 

@@ -96,6 +96,12 @@ export const skillGroups: SkillGroup[] = [
   },
 ];
 
+export type ScreenshotItem = {
+  title: string;
+  category: "Customer" | "Seller" | "Admin" | "Email & Auth";
+  path: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -112,7 +118,7 @@ export type Project = {
   repoUrl?: string;
   repoPrivate?: boolean;
   featured: boolean;
-  screenshots?: string[];
+  screenshots?: ScreenshotItem[];
   architectureDetails?: {
     frontend?: string;
     backend?: string;
@@ -165,12 +171,38 @@ export const projects: Project[] = [
     repoPrivate: true,
     featured: true,
     screenshots: [
-      "/Screenshot_20260820_122559_SmartMart.jpg",
-      "/Screenshot_20260820_122607_SmartMart.jpg",
-      "/Screenshot_20260820_122622_SmartMart.jpg",
-      "/Screenshot_20260820_122630_SmartMart.jpg",
-      "/Screenshot_20260820_122635_SmartMart.jpg",
-      "/Screenshot_20260820_122642_SmartMart.jpg",
+      { title: "App Launch & Splash Screen", category: "Customer", path: "/smartmart/smartmart-splash.jpg" },
+      { title: "Multi-method Auth Login", category: "Email & Auth", path: "/smartmart/smartmart-auth-login.jpg" },
+      { title: "Email OTP Verification Code", category: "Email & Auth", path: "/smartmart/smartmart-otp-verification.jpg" },
+      { title: "Customer Account Registration", category: "Customer", path: "/smartmart/smartmart-register-account.jpg" },
+      { title: "Marketplace Home Feed & Banners", category: "Customer", path: "/smartmart/smartmart-home-feed.jpg" },
+      { title: "Category Catalog & Filters", category: "Customer", path: "/smartmart/smartmart-category-products.jpg" },
+      { title: "Product Listing & Color Variants", category: "Customer", path: "/smartmart/smartmart-product-detail.jpg" },
+      { title: "Per-Color Variant Selector", category: "Customer", path: "/smartmart/smartmart-product-variants.jpg" },
+      { title: "Cart & Coupon Discount Code", category: "Customer", path: "/smartmart/smartmart-cart-checkout.jpg" },
+      { title: "Coupons & Eligibility Guard", category: "Customer", path: "/smartmart/smartmart-coupons-discounts.jpg" },
+      { title: "Checkout Order Summary & Address", category: "Customer", path: "/smartmart/smartmart-order-summary.jpg" },
+      { title: "Real-time Order Tracking Status", category: "Customer", path: "/smartmart/smartmart-order-tracking.jpg" },
+      { title: "Purchase-Verified Customer Reviews", category: "Customer", path: "/smartmart/smartmart-customer-reviews.jpg" },
+      { title: "Seller Dashboard & Overview", category: "Seller", path: "/smartmart/smartmart-seller-dashboard.jpg" },
+      { title: "Seller Inventory & Listings", category: "Seller", path: "/smartmart/smartmart-seller-products.jpg" },
+      { title: "Add Product & Color Variant Pricing", category: "Seller", path: "/smartmart/smartmart-add-product-variant.jpg" },
+      { title: "Seller Order Fulfillment List", category: "Seller", path: "/smartmart/smartmart-seller-orders.jpg" },
+      { title: "Seller Sales & Payout Analytics", category: "Seller", path: "/smartmart/smartmart-seller-analytics.jpg" },
+      { title: "Seller Withdrawal Request (Held vs Available)", category: "Seller", path: "/smartmart/smartmart-seller-withdrawal.jpg" },
+      { title: "Platform Admin Control Panel", category: "Admin", path: "/smartmart/smartmart-admin-dashboard.jpg" },
+      { title: "Admin Product & Seller Moderation", category: "Admin", path: "/smartmart/smartmart-admin-moderation.jpg" },
+      { title: "Admin Seller Applications Review", category: "Admin", path: "/smartmart/smartmart-admin-sellers.jpg" },
+      { title: "Platform-wide Financial Analytics", category: "Admin", path: "/smartmart/smartmart-admin-analytics.jpg" },
+      { title: "FCM & Notifee Push Notification Center", category: "Customer", path: "/smartmart/smartmart-push-notifications.jpg" },
+      { title: "Brevo Transactional Email OTP Code", category: "Email & Auth", path: "/smartmart/smartmart-email-otp-brevo.jpg" },
+      { title: "Brevo Account Verification Email", category: "Email & Auth", path: "/smartmart/smartmart-email-welcome.jpg" },
+      { title: "Marketplace Overview Screen", category: "Customer", path: "/smartmart/smartmart-marketplace-overview.jpg" },
+      { title: "Product Catalog Explorer", category: "Customer", path: "/smartmart/smartmart-catalog-browse.jpg" },
+      { title: "Shopping Cart Item List", category: "Customer", path: "/smartmart/smartmart-cart-view.jpg" },
+      { title: "Checkout Payment Step", category: "Customer", path: "/smartmart/smartmart-checkout-step.jpg" },
+      { title: "Order Confirmation Screen", category: "Customer", path: "/smartmart/smartmart-order-confirmed.jpg" },
+      { title: "User Account & Profile Settings", category: "Customer", path: "/smartmart/smartmart-user-account.jpg" },
     ],
     architectureDetails: {
       frontend: "React Native 0.86 bare CLI, React Navigation v7, Context API (7 contexts), react-native-keychain, Axios interceptors with offline queueing",
