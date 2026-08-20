@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   ShoppingBag,
   ShieldCheck,
@@ -14,7 +15,9 @@ import {
   PackageCheck,
   Server,
   Terminal,
+  ImageIcon,
 } from "lucide-react";
+import { projects } from "@/lib/data";
 
 interface ProjectMockupProps {
   slug: string;
@@ -23,67 +26,71 @@ interface ProjectMockupProps {
 
 export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
   const [smartMartTab, setSmartMartTab] = useState<
-    "app" | "rbac" | "analytics" | "cicd"
-  >("app");
+    "screens" | "app" | "rbac" | "analytics" | "cicd"
+  >("screens");
+  const [activeImageIndex, setActiveImageIndex] = useState(0);
+
+  const smartMart = projects.find((p) => p.slug === "smartmart");
+  const screenshots = smartMart?.screenshots ?? [];
 
   if (slug === "smartmart") {
     return (
       <div className={`relative w-full overflow-hidden rounded-2xl border border-border-strong bg-[#0f0f14] shadow-2xl ${className}`}>
         {/* Device Header Bar */}
-        <div className="flex items-center justify-between border-b border-border bg-[#16161f] px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-[#16161f] px-4 py-2.5">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-destructive/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-primary/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-success/80" />
-            <span className="ml-2 font-mono text-xs text-muted-foreground">
-              SmartMart v1.0.4 · Android Release APK
+            <span className="font-mono text-xs text-muted-foreground">
+              SmartMart v1.0.4 · Production Android APK
             </span>
           </div>
 
-          {/* Interactive Screen Switcher */}
-          <div className="flex items-center gap-1 rounded-lg border border-border bg-surface p-1">
+          {/* Interactive Tab Switcher */}
+          <div className="flex flex-wrap items-center gap-1 rounded-lg border border-border bg-surface p-1">
             <button
               type="button"
-              onClick={() => setSmartMartTab("app")}
-              className={`flex items-center gap-1.5 rounded px-2 py-1 text-xs transition-colors ${
-                smartMartTab === "app"
-                  ? "bg-primary text-primary-foreground font-medium"
+              onClick={() => setSmartMartTab("screens")}
+              className={`flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors ${
+                smartMartTab === "screens"
+                  ? "bg-primary text-primary-foreground font-semibold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
-              <ShoppingBag size={12} />
-              App UI
+              <ImageIcon size={12} />
+              App Screenshots ({screenshots.length})
             </button>
             <button
               type="button"
               onClick={() => setSmartMartTab("rbac")}
-              className={`flex items-center gap-1.5 rounded px-2 py-1 text-xs transition-colors ${
+              className={`flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors ${
                 smartMartTab === "rbac"
-                  ? "bg-primary text-primary-foreground font-medium"
+                  ? "bg-primary text-primary-foreground font-semibold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <ShieldCheck size={12} />
-              RBAC Auth
+              RBAC Architecture
             </button>
             <button
               type="button"
               onClick={() => setSmartMartTab("analytics")}
-              className={`flex items-center gap-1.5 rounded px-2 py-1 text-xs transition-colors ${
+              className={`flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors ${
                 smartMartTab === "analytics"
-                  ? "bg-primary text-primary-foreground font-medium"
+                  ? "bg-primary text-primary-foreground font-semibold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
               <BarChart3 size={12} />
-              Dashboard
+              Analytics
             </button>
             <button
               type="button"
               onClick={() => setSmartMartTab("cicd")}
-              className={`flex items-center gap-1.5 rounded px-2 py-1 text-xs transition-colors ${
+              className={`flex items-center gap-1 rounded px-2 py-1 text-xs transition-colors ${
                 smartMartTab === "cicd"
-                  ? "bg-primary text-primary-foreground font-medium"
+                  ? "bg-primary text-primary-foreground font-semibold"
                   : "text-muted-foreground hover:text-foreground"
               }`}
             >
@@ -94,79 +101,48 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
         </div>
 
         {/* Dynamic Display Area */}
-        <div className="min-h-[320px] p-6">
-          {smartMartTab === "app" && (
-            <div className="mx-auto max-w-sm rounded-3xl border border-border-strong bg-[#09090d] p-4 shadow-2xl">
-              {/* Phone Status Bar */}
-              <div className="mb-3 flex items-center justify-between text-[10px] text-muted-foreground">
-                <span>09:41</span>
-                <div className="h-2 w-12 rounded-full bg-border-strong" />
-                <span>5G · 100%</span>
-              </div>
+        <div className="min-h-[380px] p-4 sm:p-6 flex flex-col justify-center">
+          {smartMartTab === "screens" && (
+            <div className="space-y-4">
+              {/* Phone Mockup Frame containing active screenshot */}
+              <div className="relative mx-auto max-w-[280px] rounded-[36px] border-[6px] border-[#22222e] bg-black shadow-2xl overflow-hidden aspect-[9/18]">
+                {/* Notch / Camera Hole */}
+                <div className="absolute top-2 left-1/2 -translate-x-1/2 z-20 h-4 w-20 rounded-full bg-[#111116]" />
 
-              {/* App Header */}
-              <div className="flex items-center justify-between rounded-xl bg-surface-2 p-3">
-                <div className="flex items-center gap-2">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary font-bold text-primary-foreground">
-                    SM
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-foreground">
-                      SmartMart
-                    </p>
-                    <p className="text-[10px] text-muted-foreground">
-                      Gujranwala Marketplace
-                    </p>
-                  </div>
-                </div>
-                <div className="relative">
-                  <ShoppingCart size={18} className="text-muted-foreground" />
-                  <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-primary font-mono text-[9px] text-primary-foreground font-bold">
-                    3
-                  </span>
+                {/* Screenshot Image */}
+                <div className="relative h-full w-full">
+                  <Image
+                    src={screenshots[activeImageIndex]}
+                    alt={`SmartMart Screen ${activeImageIndex + 1}`}
+                    fill
+                    sizes="280px"
+                    className="object-cover"
+                  />
                 </div>
               </div>
 
-              {/* Search Bar */}
-              <div className="mt-3 flex items-center gap-2 rounded-lg border border-border bg-surface px-3 py-2 text-xs text-muted-foreground">
-                <Search size={14} />
-                <span>Search products, electronics, groceries...</span>
-              </div>
-
-              {/* Featured Cards */}
-              <div className="mt-4 grid grid-cols-2 gap-2">
-                <div className="rounded-xl border border-border bg-surface p-2.5">
-                  <div className="h-20 w-full rounded-lg bg-surface-2 flex items-center justify-center text-primary font-mono text-xs">
-                    🎧 Wireless Earbuds
-                  </div>
-                  <p className="mt-2 text-xs font-medium text-foreground">
-                    Pro Sound 2026
-                  </p>
-                  <div className="mt-1 flex items-center justify-between">
-                    <span className="font-mono text-xs text-primary font-semibold">
-                      $49.99
-                    </span>
-                    <span className="flex items-center text-[10px] text-yellow-400">
-                      <Star size={10} className="fill-yellow-400 mr-0.5" /> 4.9
-                    </span>
-                  </div>
-                </div>
-                <div className="rounded-xl border border-border bg-surface p-2.5">
-                  <div className="h-20 w-full rounded-lg bg-surface-2 flex items-center justify-center text-secondary font-mono text-xs">
-                    ⌚ Smart Watch X
-                  </div>
-                  <p className="mt-2 text-xs font-medium text-foreground">
-                    Fitness Tracker
-                  </p>
-                  <div className="mt-1 flex items-center justify-between">
-                    <span className="font-mono text-xs text-primary font-semibold">
-                      $89.00
-                    </span>
-                    <span className="flex items-center text-[10px] text-yellow-400">
-                      <Star size={10} className="fill-yellow-400 mr-0.5" /> 4.8
-                    </span>
-                  </div>
-                </div>
+              {/* Thumbnail Gallery Navigation */}
+              <div className="flex items-center justify-center gap-2 pt-2">
+                {screenshots.map((img, idx) => (
+                  <button
+                    key={img}
+                    type="button"
+                    onClick={() => setActiveImageIndex(idx)}
+                    className={`relative h-12 w-8 overflow-hidden rounded-md border transition-all ${
+                      activeImageIndex === idx
+                        ? "border-primary ring-2 ring-primary/40 scale-105"
+                        : "border-border opacity-60 hover:opacity-100"
+                    }`}
+                  >
+                    <Image
+                      src={img}
+                      alt={`Thumbnail ${idx + 1}`}
+                      fill
+                      sizes="32px"
+                      className="object-cover"
+                    />
+                  </button>
+                ))}
               </div>
             </div>
           )}
@@ -179,18 +155,18 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
                     ROLE BASED ACCESS CONTROL (RBAC) ARCHITECTURE
                   </span>
                   <span className="rounded-full bg-success/10 px-2 py-0.5 font-mono text-[10px] text-success">
-                    JWT Validated
+                    JWT Validated (15m Access / 7d Refresh)
                   </span>
                 </div>
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
                   <div className="rounded-lg border border-border bg-surface-2 p-3">
                     <span className="font-mono text-xs text-secondary font-bold">
-                      BUYER ROLE
+                      CUSTOMER ROLE
                     </span>
                     <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-                      <li>• Browse Marketplace</li>
-                      <li>• Cart & Checkout</li>
-                      <li>• Track Order Status</li>
+                      <li>• Browse & Search Marketplace</li>
+                      <li>• Cart, Coupons & Checkout</li>
+                      <li>• Order Tracking & Refunds</li>
                     </ul>
                   </div>
                   <div className="rounded-lg border border-border bg-surface-2 p-3">
@@ -198,9 +174,9 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
                       SELLER ROLE
                     </span>
                     <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
-                      <li>• Manage Inventory</li>
-                      <li>• Process Orders</li>
-                      <li>• Payout Analytics</li>
+                      <li>• Per-color Variant Inventory</li>
+                      <li>• Order Fulfillment</li>
+                      <li>• Withdrawal & Held Balances</li>
                     </ul>
                   </div>
                   <div className="rounded-lg border border-border bg-surface-2 p-3">
@@ -209,8 +185,8 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
                     </span>
                     <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
                       <li>• Platform Moderation</li>
-                      <li>• Dispute Resolution</li>
-                      <li>• System Logs</li>
+                      <li>• Approve Refunds/Withdrawals</li>
+                      <li>• Report Resolution & Broadcasts</li>
                     </ul>
                   </div>
                 </div>
@@ -223,44 +199,44 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
               <div className="grid grid-cols-3 gap-3">
                 <div className="rounded-xl border border-border bg-surface p-3">
                   <p className="text-[11px] text-muted-foreground">
-                    Total Marketplace Revenue
+                    Total Revenue Tracked
                   </p>
                   <p className="mt-1 font-mono text-xl font-bold text-primary">
                     $142,850
                   </p>
                   <span className="flex items-center text-[10px] text-success mt-1">
-                    <TrendingUp size={10} className="mr-1" /> +18.4% this month
+                    <TrendingUp size={10} className="mr-1" /> Verified DB Sync
                   </span>
                 </div>
                 <div className="rounded-xl border border-border bg-surface p-3">
                   <p className="text-[11px] text-muted-foreground">
-                    Active Orders
+                    Passing Test Suite
                   </p>
                   <p className="mt-1 font-mono text-xl font-bold text-foreground">
-                    1,248
+                    76 / 76
                   </p>
                   <span className="flex items-center text-[10px] text-success mt-1">
-                    <PackageCheck size={10} className="mr-1" /> 98.2% delivered
+                    <PackageCheck size={10} className="mr-1" /> 100% Passing
                   </span>
                 </div>
                 <div className="rounded-xl border border-border bg-surface p-3">
                   <p className="text-[11px] text-muted-foreground">
-                    Verified Sellers
+                    Mongoose Models
                   </p>
                   <p className="mt-1 font-mono text-xl font-bold text-secondary">
-                    340+
+                    14 Schemas
                   </p>
                   <span className="text-[10px] text-muted-foreground mt-1">
-                    Active sellers
+                    Indexed & Sanitized
                   </span>
                 </div>
               </div>
 
-              {/* Animated Chart Visual Placeholder */}
+              {/* Chart Bar */}
               <div className="rounded-xl border border-border bg-surface p-4">
                 <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
-                  <span>Sales Volume Overview</span>
-                  <span className="font-mono text-primary">2026 Live Stream</span>
+                  <span>MongoDB Atomic Operations & Sales Stream</span>
+                  <span className="font-mono text-primary">Node.js 22 Engine</span>
                 </div>
                 <div className="flex h-24 items-end justify-between gap-2 pt-4">
                   {[40, 65, 45, 80, 95, 75, 110, 85, 120, 100, 130, 145].map(
@@ -285,19 +261,19 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
               </div>
               <div className="mt-3 space-y-1.5 text-muted-foreground text-[11px]">
                 <p className="text-success">
-                  ✓ [1/5] Checkout repository (main@2c6a275)
+                  ✓ [1/5] Checkout repository (main@master)
                 </p>
                 <p className="text-success">
-                  ✓ [2/5] Setup Node.js 20 & React Native CLI
+                  ✓ [2/5] Setup Node.js 22 & React Native bare CLI 0.86
                 </p>
                 <p className="text-success">
-                  ✓ [3/5] Execute Jest & Supertest suites (42 passed)
+                  ✓ [3/5] Execute Jest & Supertest suites (76 backend + 34 frontend passed)
                 </p>
                 <p className="text-success">
-                  ✓ [4/5] Gradle assembleRelease & keystore sign
+                  ✓ [4/5] Gradle assembleRelease & keystore sign (upload-keystore.jks)
                 </p>
                 <p className="text-primary font-bold">
-                  ➔ [5/5] Artifact generated: SmartMart-v1.0.4-release.apk (48.2 MB)
+                  ➔ [5/5] Artifact generated: SmartMart-v1.0.4-release.apk (Production Signed)
                 </p>
               </div>
             </div>

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ArrowUpRight, Lock, CheckCircle2, Cpu } from "lucide-react";
+import { X, ArrowUpRight, Lock, CheckCircle2, Cpu, ShieldCheck, Terminal, Layers } from "lucide-react";
 import type { Project } from "@/lib/data";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,6 +15,8 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const [selectedImage, setSelectedImage] = useState<string | null>(null);
+
   useEffect(() => {
     if (!project) return;
     document.body.style.overflow = "hidden";
@@ -37,7 +40,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={onClose}
-            className="fixed inset-0 bg-background/80 backdrop-blur-md"
+            className="fixed inset-0 bg-background/85 backdrop-blur-md"
           />
 
           {/* Modal Drawer */}
@@ -60,11 +63,11 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             {/* Header Badge & Year */}
             <div className="flex items-center gap-3">
-              <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs text-primary">
+              <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs text-primary font-semibold">
                 CASE STUDY · {project.year}
               </span>
               <span className="font-mono text-xs text-muted-foreground">
-                {project.status === "shipped" ? "Production Shipped" : "In Active Development"}
+                {project.status === "shipped" ? "Production Signed & Shipped" : "In Active Development"}
               </span>
             </div>
 
@@ -81,6 +84,36 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               <ProjectMockup slug={project.slug} />
             </div>
 
+            {/* App Screenshots Grid (if present) */}
+            {project.screenshots && project.screenshots.length > 0 && (
+              <div className="mt-8">
+                <h3 className="flex items-center gap-2 font-mono text-xs tracking-wider text-primary uppercase mb-4">
+                  <Layers size={14} /> Production Application Screenshots ({project.screenshots.length})
+                </h3>
+                <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-6">
+                  {project.screenshots.map((img, idx) => (
+                    <button
+                      key={img}
+                      type="button"
+                      onClick={() => setSelectedImage(img)}
+                      className="group relative aspect-[9/18] overflow-hidden rounded-xl border border-border bg-surface shadow-md transition-all hover:border-primary hover:scale-105"
+                    >
+                      <Image
+                        src={img}
+                        alt={`${project.name} screen ${idx + 1}`}
+                        fill
+                        sizes="160px"
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-primary/20 opacity-0 transition-opacity group-hover:opacity-100 flex items-center justify-center text-xs font-mono text-primary-foreground font-bold">
+                        Zoom
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {/* Detailed Content */}
             <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-12">
               <div className="space-y-6 md:col-span-7">
@@ -96,7 +129,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.problem && (
                   <div>
                     <h3 className="font-mono text-xs tracking-wider text-primary uppercase">
-                      Problem & Architecture
+                      Problem & Real-World Reality
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                       {project.problem}
@@ -114,15 +147,64 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     </p>
                   </div>
                 )}
+
+                {/* Architecture Breakdown if available */}
+                {project.architectureDetails && (
+                  <div className="rounded-2xl border border-border bg-surface p-5 space-y-3">
+                    <h3 className="flex items-center gap-2 font-mono text-xs tracking-wider text-primary uppercase">
+                      <Terminal size={14} /> Production Architecture Specifications
+                    </h3>
+                    {project.architectureDetails.frontend && (
+                      <div>
+                        <span className="font-mono text-xs font-semibold text-secondary">
+                          Frontend:
+                        </span>
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          {project.architectureDetails.frontend}
+                        </p>
+                      </div>
+                    )}
+                    {project.architectureDetails.backend && (
+                      <div>
+                        <span className="font-mono text-xs font-semibold text-primary">
+                          Backend:
+                        </span>
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          {project.architectureDetails.backend}
+                        </p>
+                      </div>
+                    )}
+                    {project.architectureDetails.testing && (
+                      <div>
+                        <span className="font-mono text-xs font-semibold text-success">
+                          Testing Suite:
+                        </span>
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          {project.architectureDetails.testing}
+                        </p>
+                      </div>
+                    )}
+                    {project.architectureDetails.security && (
+                      <div>
+                        <span className="font-mono text-xs font-semibold text-destructive">
+                          Security Posture:
+                        </span>
+                        <p className="text-xs text-muted-foreground mt-0.5">
+                          {project.architectureDetails.security}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Sidebar */}
               <div className="space-y-6 md:col-span-5">
                 <div className="rounded-2xl border border-border bg-surface p-5">
                   <h3 className="flex items-center gap-2 font-mono text-xs tracking-wider text-primary uppercase">
-                    <CheckCircle2 size={14} /> Key Features
+                    <CheckCircle2 size={14} /> Key Accomplishments
                   </h3>
-                  <ul className="mt-3 space-y-2 text-sm text-foreground/85">
+                  <ul className="mt-3 space-y-2 text-xs text-foreground/85">
                     {project.features.map((feat) => (
                       <li key={feat} className="flex items-start gap-2">
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
@@ -149,7 +231,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                     {project.liveUrl && (
                       <Button asChild className="w-full">
                         <a href={project.liveUrl} target="_blank" rel="noreferrer">
-                          {project.slug === "smartmart" ? "Download Release APK" : "Open Live Project"}
+                          {project.slug === "smartmart" ? "Download Production APK" : "Open Live Project"}
                           <ArrowUpRight size={16} />
                         </a>
                       </Button>
@@ -165,6 +247,27 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
               </div>
             </div>
           </motion.div>
+
+          {/* Fullscreen Image Preview Zoom Lightbox */}
+          {selectedImage && (
+            <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/90 p-4" onClick={() => setSelectedImage(null)}>
+              <div className="relative h-full max-h-[85vh] w-full max-w-sm">
+                <Image
+                  src={selectedImage}
+                  alt="Expanded Screen"
+                  fill
+                  className="object-contain"
+                />
+              </div>
+              <button
+                type="button"
+                className="absolute top-4 right-4 rounded-full bg-surface p-3 text-white"
+                onClick={() => setSelectedImage(null)}
+              >
+                <X size={20} />
+              </button>
+            </div>
+          )}
         </div>
       )}
     </AnimatePresence>

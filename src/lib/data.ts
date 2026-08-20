@@ -5,7 +5,7 @@ export const personal = {
   role: "Mobile App & Full-Stack Developer",
   tagline: "I BUILD DIGITAL PRODUCTS THAT PEOPLE ACTUALLY USE.",
   subtagline:
-    "Mobile apps, web platforms, and backend systems — built with React Native, Node.js, and AI-native development workflows.",
+    "Mobile apps, web platforms, and backend systems — built with React Native (bare CLI), Node.js, and AI-native development workflows.",
   location: "Gujranwala, Pakistan",
   timezone: "PKT (UTC+5)",
   email: "umaarazaam@gmail.com",
@@ -47,25 +47,26 @@ export const skillGroups: SkillGroup[] = [
   {
     category: "Mobile App Engineering",
     items: [
-      "React Native (bare CLI)",
-      "React Navigation",
+      "React Native 0.86 (bare CLI)",
+      "React Navigation v7",
       "Reanimated 3",
       "Firebase FCM Push Notifications",
+      "Notifee Local Display",
     ],
   },
   {
     category: "Frontend Web & Architecture",
-    items: ["React", "TypeScript", "Tailwind CSS v4", "shadcn/ui", "Next.js"],
+    items: ["React 19", "TypeScript 5", "Tailwind CSS v4", "shadcn/ui", "Next.js 16"],
   },
   {
-    category: "Backend & Systems",
+    category: "Backend & Microservices",
     items: [
-      "Node.js",
-      "Express.js",
-      "RESTful APIs",
-      "MongoDB & Mongoose",
-      "RBAC Security",
-      "JWT Authentication",
+      "Node.js 22",
+      "Express.js 4",
+      "MongoDB 7 / Mongoose 8",
+      "Zod 4 Schema Validation",
+      "RBAC Security Middleware",
+      "JWT (15m/7d) + bcrypt",
     ],
   },
   {
@@ -83,14 +84,15 @@ export const skillGroups: SkillGroup[] = [
     items: [
       "Jest Unit Testing",
       "Supertest API Tests",
+      "mongodb-memory-server",
       "GitHub Actions CI/CD",
-      "Docker Containers",
+      "Docker & Docker Compose",
       "Netlify Deployment",
     ],
   },
   {
     category: "Core Tooling",
-    items: ["Git / GitHub", "Cloudinary Media", "C++ Algorithms", "VS Code"],
+    items: ["Git / GitHub", "Cloudinary Media", "Brevo Transactional Email", "C++ Algorithms", "VS Code"],
   },
 ];
 
@@ -110,6 +112,13 @@ export type Project = {
   repoUrl?: string;
   repoPrivate?: boolean;
   featured: boolean;
+  screenshots?: string[];
+  architectureDetails?: {
+    frontend?: string;
+    backend?: string;
+    testing?: string;
+    security?: string;
+  };
 };
 
 export const projects: Project[] = [
@@ -118,40 +127,57 @@ export const projects: Project[] = [
     name: "SmartMart",
     year: "2026",
     status: "shipped",
-    tagline: "Full-stack mobile marketplace, shipped to a production-signed Android APK",
+    tagline: "Full-stack e-commerce marketplace mobile application, shipped to a production-signed Android APK",
     description:
-      "A complete multi-vendor marketplace mobile app built with React Native, Node.js, Express, and MongoDB. SmartMart manages RBAC access control across buyers, sellers, and platform admins with complete order lifecycle tracking.",
+      "SmartMart is a production-grade multi-vendor e-commerce marketplace app built with React Native (bare CLI), Node.js 22, Express, and MongoDB. It implements role-based access control across Customer, Seller, and Admin roles within a single codebase and unified user account system.",
     problem:
-      "Most student projects stay as unpolished prototypes. SmartMart was engineered with real-world standards — multi-method JWT/Google/OTP auth, role separation, automated test suites, and GitHub Actions release pipelines.",
+      "Most mobile marketplace projects are superficial CRUD demos. SmartMart was engineered for true operational reality — with multi-method auth (JWT, Google OAuth, OTP), per-color product variants, coupon redemption race-condition guards, seller withdrawal mechanics, automated Jest/Supertest suites, and a GitHub Actions pipeline producing signed release APKs.",
     contribution:
-      "Engineered the complete product solo: React Native client, Express REST API, MongoDB schema, automated Jest/Supertest suite, and GitHub Actions Android keystore signing workflow.",
+      "Engineered the entire monorepo stack solo: React Native bare CLI client, Express REST API with 14 Mongoose models, Zod validation, Cloudinary magic-byte image upload verification, automated unit/API test suites (76 passing tests), and GitHub Actions keystore signing workflow.",
     features: [
-      "Role-Based Access Control (RBAC) for Buyer, Seller, and Admin roles",
-      "Multi-method Auth (JWT, Google OAuth, and OTP Verification)",
-      "Cart management, checkout flows, and real-time order tracking",
-      "Seller earnings analytics & platform moderation dashboard",
-      "Automated unit & API testing with Jest & Supertest",
-      "GitHub Actions CI/CD pipeline building signed release APKs",
+      "Unified Role-Based Access Control (Customer, Seller, Admin in 1 account)",
+      "Multi-method Auth: Short-lived JWT (15m), Refresh Tokens (7d), Google OAuth & Email OTP",
+      "Atomic Concurrency Protection: Stock conditional decrements, per-user coupon redemption locks",
+      "Per-color product variants with per-variant pricing, stock, and Cloudinary image uploads",
+      "Seller earnings dashboard, refund approval workflows & held vs available balance tracking",
+      "Unified push notification resolver (@react-native-firebase/messaging + @notifee/react-native)",
+      "Automated test coverage (8 Jest suites / 76 backend tests / 34 frontend tests)",
+      "GitHub Actions CI/CD pipeline building production-signed Android APKs",
     ],
     challenges: [
-      "Preventing permission leaks across 3 role-based experiences in one React Native codebase",
-      "Handling JWT, OTP, and OAuth tokens under a single unified user session manager",
-      "Automating keystore signing inside GitHub Actions to output installable release APKs",
+      "Coordinating 3 distinct role experiences (Customer/Seller/Admin) without permission logic leaking into screens",
+      "Hardening monetary operations against race conditions using atomic database indexes & updates",
+      "Wiring release keystores into Gradle & GitHub Actions to produce installable production release APKs",
     ],
     tech: [
-      "React Native",
-      "TypeScript",
-      "Node.js",
-      "Express",
-      "MongoDB",
-      "JWT",
-      "Jest",
-      "Supertest",
+      "React Native 0.86 (bare CLI)",
+      "TypeScript 5",
+      "Node.js 22",
+      "Express 4",
+      "MongoDB 7 / Mongoose 8",
+      "Zod 4",
+      "JWT & bcrypt",
+      "Cloudinary",
+      "Jest & Supertest",
       "GitHub Actions",
     ],
     liveUrl: "https://tinyurl.com/smartmartv1",
     repoPrivate: true,
     featured: true,
+    screenshots: [
+      "/Screenshot_20260820_122559_SmartMart.jpg",
+      "/Screenshot_20260820_122607_SmartMart.jpg",
+      "/Screenshot_20260820_122622_SmartMart.jpg",
+      "/Screenshot_20260820_122630_SmartMart.jpg",
+      "/Screenshot_20260820_122635_SmartMart.jpg",
+      "/Screenshot_20260820_122642_SmartMart.jpg",
+    ],
+    architectureDetails: {
+      frontend: "React Native 0.86 bare CLI, React Navigation v7, Context API (7 contexts), react-native-keychain, Axios interceptors with offline queueing",
+      backend: "Node.js 22, Express 4, 14 Mongoose schemas with atomic indexes, Zod validation per route, Brevo email API, FCM push notifications",
+      testing: "76 passing backend tests (mongodb-memory-server), 34 passing frontend tests (Jest + React Native Testing Library)",
+      security: "Helmet, express-mongo-sanitize NoSQL injection protection, magic-byte file upload sniffing, timingSafeEqual OTP checks, RBAC authorization gates",
+    },
   },
   {
     slug: "pharmacy-pos",
@@ -270,20 +296,20 @@ export const services: Service[] = [
   {
     title: "Mobile App Engineering",
     description:
-      "Cross-platform React Native apps (bare CLI) with clean navigation, push notifications, offline caching, and APK release packaging.",
-    tags: ["React Native", "Firebase FCM", "CI/CD APK"],
+      "Cross-platform React Native apps (bare CLI) with clean navigation, push notifications, offline caching, and production APK release packaging.",
+    tags: ["React Native 0.86", "Firebase FCM", "CI/CD APK"],
   },
   {
     title: "Full-Stack Web Applications",
     description:
       "React and Next.js interfaces backed by custom Node.js and Express REST APIs — built, tested, and deployed as cohesive products.",
-    tags: ["React", "Next.js", "Node.js"],
+    tags: ["React 19", "Next.js 16", "Node.js 22"],
   },
   {
     title: "Backend & API Security",
     description:
-      "Scalable REST APIs with MongoDB data modeling, role-based access control (RBAC), and JWT token management.",
-    tags: ["Express", "MongoDB", "RBAC Security"],
+      "Scalable REST APIs with MongoDB data modeling, Zod validation, role-based access control (RBAC), and JWT token management.",
+    tags: ["Express 4", "MongoDB 7", "RBAC Security"],
   },
   {
     title: "AI-Integrated Workflows",
