@@ -39,9 +39,9 @@ export function Contact() {
               HAVE A PRODUCT IN MIND? LET&apos;S TALK.
             </h2>
 
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-stretch">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
               {/* Left Column: Location & Direct Channels */}
-              <div className="lg:col-span-5 flex flex-col justify-between space-y-4">
+              <div className="lg:col-span-5 space-y-4">
                 <div className="rounded-2xl border border-border bg-[#14141e] p-5">
                   <div className="flex items-center gap-2 font-mono text-xs text-primary uppercase">
                     <MapPin size={14} /> Location & Timezone
@@ -54,7 +54,7 @@ export function Contact() {
                   </p>
                 </div>
 
-                <div className="space-y-2.5 flex-1 flex flex-col justify-end">
+                <div className="space-y-2.5">
                   <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase px-1">
                     Direct Contact Channels
                   </p>
