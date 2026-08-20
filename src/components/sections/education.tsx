@@ -16,7 +16,7 @@ export function Education() {
         <SectionHeading index="06 — Education" title="Education & certifications" />
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <Reveal className="h-full lg:col-span-5">
+          <Reveal className="h-full lg:col-span-6">
             <TiltCard maxTilt={5} className="h-full rounded-2xl">
               <div className="glow-card flex h-full flex-col rounded-2xl border border-border bg-surface p-7">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border-strong bg-surface-2 text-primary">
@@ -41,7 +41,7 @@ export function Education() {
             </TiltCard>
           </Reveal>
 
-          <Reveal delay={0.1} className="h-full lg:col-span-7">
+          <Reveal delay={0.1} className="h-full lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-2xl">
               <div className="glow-card h-full rounded-2xl border border-border bg-surface p-7">
                 <div className="flex items-center gap-3">

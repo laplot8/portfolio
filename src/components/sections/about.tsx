@@ -17,8 +17,8 @@ export function About() {
 
         {/* BENTO GRID COMPOSITION */}
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Card 1: Internship & Work Experience (Top Left - 7 cols) */}
-          <Reveal className="lg:col-span-7">
+          {/* Card 1: Internship & Work Experience (6 cols) */}
+          <Reveal className="lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-3xl">
               <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-7 shadow-xl">
                 <div className="flex items-center justify-between">
@@ -55,8 +55,8 @@ export function About() {
             </TiltCard>
           </Reveal>
 
-          {/* Card 2: Degree & CS Education (Top Right - 5 cols) */}
-          <Reveal delay={0.1} className="lg:col-span-5">
+          {/* Card 2: Degree & CS Education (6 cols) */}
+          <Reveal delay={0.1} className="lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-3xl">
               <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-7 shadow-xl">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-secondary">
@@ -87,8 +87,8 @@ export function About() {
             </TiltCard>
           </Reveal>
 
-          {/* Card 3: Core Strengths (Bottom Left - 5 cols) */}
-          <Reveal delay={0.2} className="lg:col-span-5">
+          {/* Card 3: Core Strengths (6 cols) */}
+          <Reveal delay={0.2} className="lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-3xl">
               <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-7 shadow-xl">
                 <div className="flex items-center gap-2 font-mono text-xs text-primary uppercase tracking-wider">
@@ -110,8 +110,8 @@ export function About() {
             </TiltCard>
           </Reveal>
 
-          {/* Card 4: Verified Certifications (Bottom Right - 7 cols) */}
-          <Reveal delay={0.3} className="lg:col-span-7">
+          {/* Card 4: Verified Certifications (6 cols) */}
+          <Reveal delay={0.3} className="lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-3xl">
               <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-7 shadow-xl">
                 <div className="flex items-center justify-between">

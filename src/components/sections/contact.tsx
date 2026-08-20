@@ -40,7 +40,7 @@ export function Contact() {
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           {/* Contact Details & Social Links */}
-          <Reveal className="lg:col-span-5">
+          <Reveal className="lg:col-span-6">
             <div className="space-y-6">
               <div className="rounded-2xl border border-border bg-surface p-5">
                 <div className="flex items-center gap-2 font-mono text-xs text-primary uppercase">
@@ -76,7 +76,7 @@ export function Contact() {
           </Reveal>
 
           {/* Form */}
-          <Reveal delay={0.1} className="lg:col-span-7">
+          <Reveal delay={0.1} className="lg:col-span-6">
             <ContactForm />
           </Reveal>
         </div>
