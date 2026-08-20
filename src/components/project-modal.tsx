@@ -96,14 +96,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       key={s.path}
                       type="button"
                       onClick={() => setSelectedImage(s)}
-                      className="group relative aspect-[9/18] overflow-hidden rounded-xl border border-border bg-surface shadow-md transition-all hover:border-primary hover:scale-105"
+                      className="group relative aspect-[9/20] overflow-hidden rounded-xl border border-border bg-surface shadow-md transition-all hover:border-primary hover:scale-105"
                     >
                       <Image
                         src={s.path}
                         alt={s.title}
                         fill
                         sizes="160px"
-                        className="object-cover"
+                        className="object-contain object-top"
                       />
                       <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity group-hover:opacity-100 flex flex-col items-center justify-center p-2 text-center text-[10px] font-mono text-white">
                         <span className="font-semibold text-primary">{s.category}</span>

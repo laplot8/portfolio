@@ -25,18 +25,18 @@ function isRateLimited(ip: string): boolean {
 function buildEmailHtml({
   name,
   email,
+  phone,
   message,
   timestamp,
-  phoneNumber,
 }: {
   name: string;
   email: string;
+  phone: string;
   message: string;
   timestamp: string;
-  phoneNumber: string;
 }) {
   const replyToEmail = `mailto:${email}?subject=Re:%20Your%20portfolio%20message&body=Hi%20${encodeURIComponent(name)},%0A%0A`;
-  const replyToPhone = `tel:${phoneNumber.replace(/\s/g, "")}`;
+  const replyToPhone = `tel:${phone.replace(/\s/g, "")}`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -86,6 +86,8 @@ function buildEmailHtml({
                     <p style="margin:0;font-size:18px;font-weight:700;color:#f3f3f6;letter-spacing:-0.3px;">${escapeHtml(name)}</p>
                     <p style="margin:4px 0 0;font-size:13px;color:#9494a3;">
                       <a href="mailto:${escapeHtml(email)}" style="color:#f5a524;text-decoration:none;">${escapeHtml(email)}</a>
+                      <span style="margin:0 6px;color:#9494a3;">&middot;</span>
+                      <a href="tel:${escapeHtml(phone).replace(/\s/g, "")}" style="color:#f5a524;text-decoration:none;">${escapeHtml(phone)}</a>
                     </p>
                   </td>
                   <!-- Timestamp -->
@@ -122,14 +124,14 @@ function buildEmailHtml({
                 <tr>
                   <td align="center" style="padding-bottom:10px;">
                     <a href="${replyToEmail}" target="_blank" style="display:inline-block;padding:12px 28px;background:#f5a524;color:#08080c;font-size:14px;font-weight:700;text-decoration:none;border-radius:50px;letter-spacing:-0.2px;min-width:160px;">
-                      &#9993; Reply via Email
+                      Reply via Email
                     </a>
                   </td>
                 </tr>
                 <tr>
                   <td align="center" style="padding-top:2px;">
                     <a href="${replyToPhone}" style="display:inline-block;padding:12px 28px;background:#1a1a24;color:#f3f3f6;font-size:14px;font-weight:600;text-decoration:none;border-radius:50px;border:1px solid rgba(255,255,255,0.12);min-width:160px;">
-                      &#9742; Reply via Phone
+                      Reply via Phone
                     </a>
                   </td>
                 </tr>
@@ -191,6 +193,7 @@ export async function POST(request: Request) {
 
   const name = typeof body?.name === "string" ? body.name.trim() : "";
   const email = typeof body?.email === "string" ? body.email.trim() : "";
+  const phone = typeof body?.phone === "string" ? body.phone.trim() : "";
   const message = typeof body?.message === "string" ? body.message.trim() : "";
   const honeypot =
     typeof body?.portfolio_topic_confirm === "string"
@@ -201,9 +204,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
-  if (!name || !email || !message) {
+  if (!name || !email || !phone || !message) {
     return NextResponse.json(
-      { error: "Name, email, and message are all required." },
+      { error: "Name, email, phone, and message are all required." },
       { status: 400 }
     );
   }
@@ -240,8 +243,8 @@ export async function POST(request: Request) {
       from: "Umar Azam Portfolio <onboarding@resend.dev>",
       to: TO_EMAIL,
       replyTo: email,
-      subject: `\u{1F4AC} New message from ${name} — Portfolio Contact`,
-      html: buildEmailHtml({ name, email, message, timestamp, phoneNumber: personal.phone }),
+      subject: `New message from ${name} — Portfolio Contact`,
+      html: buildEmailHtml({ name, email, phone, message, timestamp }),
     });
 
     if (error) {

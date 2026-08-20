@@ -11,10 +11,11 @@ type Status = "idle" | "loading" | "success" | "error";
 type FieldErrors = {
   name?: string;
   email?: string;
+  phone?: string;
   message?: string;
 };
 
-function validateFields(name: string, email: string, message: string): FieldErrors {
+function validateFields(name: string, email: string, phone: string, message: string): FieldErrors {
   const errors: FieldErrors = {};
 
   if (!name.trim()) {
@@ -27,6 +28,12 @@ function validateFields(name: string, email: string, message: string): FieldErro
     errors.email = "Email is required";
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     errors.email = "Please enter a valid email address";
+  }
+
+  if (!phone.trim()) {
+    errors.phone = "Phone number is required";
+  } else if (!/^[\+\d\s\-()]{8,20}$/.test(phone.trim())) {
+    errors.phone = "Please enter a valid phone number";
   }
 
   if (!message.trim()) {
@@ -46,10 +53,10 @@ export function ContactForm() {
 
   function handleBlur(field: string, value: string) {
     setTouched((prev) => ({ ...prev, [field]: true }));
-    // Validate the single field
     const allErrors = validateFields(
       field === "name" ? value : "",
       field === "email" ? value : "",
+      field === "phone" ? value : "",
       field === "message" ? value : ""
     );
     setFieldErrors((prev) => ({
@@ -60,11 +67,11 @@ export function ContactForm() {
 
   function handleChange(field: string, value: string) {
     if (touched[field]) {
-      // Re-validate on change if field was already touched
       const dummyName = field === "name" ? value : "placeholder";
       const dummyEmail = field === "email" ? value : "a@b.co";
+      const dummyPhone = field === "phone" ? value : "0300-1234567";
       const dummyMessage = field === "message" ? value : "long enough message";
-      const allErrors = validateFields(dummyName, dummyEmail, dummyMessage);
+      const allErrors = validateFields(dummyName, dummyEmail, dummyPhone, dummyMessage);
       setFieldErrors((prev) => ({
         ...prev,
         [field]: allErrors[field as keyof FieldErrors],
@@ -78,13 +85,14 @@ export function ContactForm() {
     const formData = new FormData(form);
     const name = String(formData.get("name") ?? "");
     const email = String(formData.get("email") ?? "");
+    const phone = String(formData.get("phone") ?? "");
     const message = String(formData.get("message") ?? "");
     const portfolio_topic_confirm = String(
       formData.get("portfolio_topic_confirm") ?? ""
     );
 
     // Client-side validation
-    const errors = validateFields(name, email, message);
+    const errors = validateFields(name, email, phone, message);
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
       setTouched({ name: true, email: true, message: true });
@@ -99,7 +107,7 @@ export function ContactForm() {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message, portfolio_topic_confirm }),
+        body: JSON.stringify({ name, email, phone, message, portfolio_topic_confirm }),
       });
       const data = await res.json();
 
@@ -215,6 +223,33 @@ export function ContactForm() {
             <p className="mt-1.5 flex items-center gap-1 text-xs text-destructive">
               <AlertCircle size={12} />
               {fieldErrors.email}
+            </p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="phone" className="text-sm font-medium text-foreground">
+            Phone
+          </label>
+          <input
+            id="phone"
+            name="phone"
+            type="tel"
+            required
+            autoComplete="tel"
+            onBlur={(e) => handleBlur("phone", e.target.value)}
+            onChange={(e) => handleChange("phone", e.target.value)}
+            className={`input-animated mt-2 h-11 w-full rounded-lg border bg-background px-4 text-sm text-foreground placeholder:text-muted-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              fieldErrors.phone && touched.phone
+                ? "border-destructive"
+                : "border-border-strong"
+            }`}
+            placeholder="0300-1234567"
+          />
+          {fieldErrors.phone && touched.phone && (
+            <p className="mt-1.5 flex items-center gap-1 text-xs text-destructive">
+              <AlertCircle size={12} />
+              {fieldErrors.phone}
             </p>
           )}
         </div>

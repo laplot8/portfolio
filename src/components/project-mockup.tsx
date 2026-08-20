@@ -146,7 +146,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
               </div>
 
               {/* Android Sleek Clean Frame (Bezel-less Screen Display) */}
-              <div className="relative mx-auto w-full max-w-[270px] rounded-[28px] border-[5px] border-[#252533] bg-black shadow-2xl overflow-hidden aspect-[9/18]">
+              <div className="relative mx-auto w-full max-w-[270px] rounded-[28px] border-[5px] border-[#252533] bg-black shadow-2xl overflow-hidden aspect-[9/20]">
                 {/* Screenshot Image */}
                 {currentScreenshot && (
                   <div className="relative h-full w-full">
@@ -155,7 +155,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
                       alt={currentScreenshot.title}
                       fill
                       sizes="270px"
-                      className="object-cover"
+                      className="object-contain object-top"
                     />
                   </div>
                 )}
