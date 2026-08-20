@@ -93,7 +93,7 @@ export function CatMascot() {
   const lastSectionRef = useRef<string>("");
   const sectionCooldownRef = useRef<number>(0);
   const cursorReactionCooldownRef = useRef<number>(0);
-  const lastActivityTimeRef = useRef<number>(Date.now());
+  const lastActivityTimeRef = useRef<number>(0);
   const isInteractingRef = useRef<boolean>(false);
 
   // Helper to safely trigger floating particles
@@ -104,6 +104,8 @@ export function CatMascot() {
 
   // --- 1. Cursor & AFK Activity Tracking ---
   useEffect(() => {
+    lastActivityTimeRef.current = Date.now();
+
     const handleActivity = () => {
       lastActivityTimeRef.current = Date.now();
       // Wake up cat if sleeping

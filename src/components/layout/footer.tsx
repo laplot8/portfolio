@@ -1,4 +1,4 @@
-import { ArrowUp, Heart, Sparkles } from "lucide-react";
+import { ArrowUp, Heart } from "lucide-react";
 import { nav, personal } from "@/lib/data";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
 

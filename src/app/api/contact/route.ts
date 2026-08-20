@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { personal } from "@/lib/data";
 
 const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? "laplot8@gmail.com";
 
