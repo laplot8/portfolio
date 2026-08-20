@@ -17,7 +17,7 @@ export function Hero() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden pt-36 pb-24 md:pt-44 md:pb-32"
+      className="relative overflow-hidden pt-28 pb-16 md:pt-36 md:pb-24"
     >
       {/* Subtle Background Glows */}
       <div
@@ -51,13 +51,13 @@ export function Hero() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-8 font-heading text-4xl font-extrabold tracking-tight text-foreground sm:text-6xl lg:text-7xl leading-[1.05]"
+          className="mt-6 font-heading text-4xl font-extrabold tracking-tight text-foreground sm:text-6xl lg:text-7xl leading-[1.05]"
         >
           I BUILD <span className="gradient-text">DIGITAL PRODUCTS</span> THAT PEOPLE ACTUALLY USE.
         </motion.h1>
 
         {/* Subtitle & Portrait Grid */}
-        <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+        <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -69,7 +69,7 @@ export function Hero() {
             </p>
 
             {/* CTAs */}
-            <div className="mt-8 flex flex-wrap gap-4">
+            <div className="mt-6 flex flex-wrap gap-4">
               <Magnetic strength={0.25}>
                 <Button asChild size="lg" className="rounded-full px-8">
                   <a href="#projects">
@@ -90,7 +90,7 @@ export function Hero() {
             </div>
 
             {/* Stat Counters Row */}
-            <div className="mt-12 grid grid-cols-2 gap-6 border-t border-border pt-8 sm:grid-cols-4">
+            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-border pt-6 sm:grid-cols-4">
               {personal.stats.map((stat) => (
                 <div key={stat.label}>
                   <p className="font-heading text-3xl font-extrabold text-primary">
@@ -150,7 +150,7 @@ export function Hero() {
       </div>
 
       {/* Kinetic Marquee */}
-      <div className="marquee-mask relative mt-20 border-y border-border py-4">
+      <div className="marquee-mask relative mt-12 border-y border-border py-4">
         <div className="animate-marquee flex w-max gap-8">
           {[...techStrip, ...techStrip].map((tech, i) => (
             <span

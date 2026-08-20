@@ -6,9 +6,9 @@ import { TiltCard } from "@/components/tilt-card";
 
 export function About() {
   return (
-    <section id="about" className="py-24 md:py-32">
+    <section id="about" className="py-16 md:py-20">
       <div className="section-divider" />
-      <div className="container-px mx-auto max-w-6xl pt-20 md:pt-28">
+      <div className="container-px mx-auto max-w-6xl pt-10 md:pt-14">
         <SectionHeading
           index="02 — NARRATIVE & BACKGROUND"
           title="Education, Internship & Strengths"
@@ -16,11 +16,11 @@ export function About() {
         />
 
         {/* BENTO GRID COMPOSITION */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Card 1: Internship & Work Experience (6 cols) */}
           <Reveal className="lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-3xl">
-              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-7 shadow-xl">
+              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-5 shadow-xl">
                 <div className="flex items-center justify-between">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-primary">
                     <Briefcase size={20} />
@@ -31,11 +31,11 @@ export function About() {
                   </span>
                 </div>
 
-                <div className="mt-6">
+                <div className="mt-4">
                   <span className="font-mono text-xs text-muted-foreground">
                     {experience[0].period} · {experience[0].location}
                   </span>
-                  <h3 className="mt-1 font-heading text-2xl font-bold text-foreground">
+                  <h3 className="mt-0.5 font-heading text-2xl font-bold text-foreground">
                     {experience[0].role}
                   </h3>
                   <p className="font-mono text-sm text-primary">
@@ -43,7 +43,7 @@ export function About() {
                   </p>
                 </div>
 
-                <ul className="mt-6 space-y-3 text-sm text-muted-foreground leading-relaxed">
+                <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground leading-relaxed">
                   {experience[0].points.map((point) => (
                     <li key={point} className="flex items-start gap-2.5">
                       <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
@@ -58,12 +58,12 @@ export function About() {
           {/* Card 2: Degree & CS Education (6 cols) */}
           <Reveal delay={0.1} className="lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-3xl">
-              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-7 shadow-xl">
+              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-5 shadow-xl">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-secondary">
                   <GraduationCap size={20} />
                 </div>
 
-                <div className="mt-6">
+                <div className="mt-4">
                   <span className="font-mono text-xs text-secondary font-medium">
                     ACADEMIC ENROLLMENT
                   </span>
@@ -75,7 +75,7 @@ export function About() {
                   </p>
                 </div>
 
-                <div className="mt-6 rounded-2xl border border-border bg-surface p-4">
+                <div className="mt-4 rounded-2xl border border-border bg-surface p-4">
                   <p className="font-mono text-xs text-primary">
                     {education.period}
                   </p>
@@ -90,12 +90,12 @@ export function About() {
           {/* Card 3: Core Strengths (6 cols) */}
           <Reveal delay={0.2} className="lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-3xl">
-              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-7 shadow-xl">
+              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-5 shadow-xl">
                 <div className="flex items-center gap-2 font-mono text-xs text-primary uppercase tracking-wider">
                   <Sparkles size={14} /> Core Strengths
                 </div>
 
-                <ul className="mt-6 space-y-3">
+                <ul className="mt-4 space-y-2.5">
                   {personal.strengths.map((s) => (
                     <li
                       key={s}
@@ -113,7 +113,7 @@ export function About() {
           {/* Card 4: Verified Certifications (6 cols) */}
           <Reveal delay={0.3} className="lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-3xl">
-              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-7 shadow-xl">
+              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-5 shadow-xl">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 font-mono text-xs text-primary uppercase tracking-wider">
                     <Award size={14} /> Verified Credentials & Training
@@ -123,7 +123,7 @@ export function About() {
                   </span>
                 </div>
 
-                <ul className="mt-6 divide-y divide-border">
+                <ul className="mt-4 divide-y divide-border">
                   {certifications.map((cert) => (
                     <li
                       key={cert.name}

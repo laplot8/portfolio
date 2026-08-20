@@ -22,9 +22,9 @@ const links = [
 
 export function Contact() {
   return (
-    <section id="contact" className="py-24 md:py-32">
+    <section id="contact" className="py-16 md:py-20">
       <div className="section-divider" />
-      <div className="container-px mx-auto max-w-6xl pt-20 md:pt-28">
+      <div className="container-px mx-auto max-w-6xl pt-10 md:pt-14">
         <SectionHeading
           index="05 — INITIATE CONTACT"
           title="Let's Build Something Great"
@@ -33,12 +33,12 @@ export function Contact() {
 
         {/* Large Kinetic Editorial Statement */}
         <Reveal>
-          <h2 className="gradient-text font-heading text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl leading-[1.08] mb-12">
+          <h2 className="gradient-text font-heading text-4xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl leading-[1.08] mb-8">
             HAVE A PRODUCT IN MIND? LET&apos;S TALK.
           </h2>
         </Reveal>
 
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
           {/* Contact Details & Social Links */}
           <Reveal className="lg:col-span-6">
             <div className="space-y-6">

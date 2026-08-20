@@ -9,16 +9,16 @@ export function Education() {
   return (
     <section
       id="education"
-      className="py-20 md:py-28"
+      className="py-16 md:py-20"
     >
       <div className="section-divider" />
-      <div className="container-px mx-auto max-w-6xl pt-20 md:pt-28">
+      <div className="container-px mx-auto max-w-6xl pt-10 md:pt-14">
         <SectionHeading index="06 — Education" title="Education & certifications" />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           <Reveal className="h-full lg:col-span-6">
             <TiltCard maxTilt={5} className="h-full rounded-2xl">
-              <div className="glow-card flex h-full flex-col rounded-2xl border border-border bg-surface p-7">
+              <div className="glow-card flex h-full flex-col rounded-2xl border border-border bg-surface p-5">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border-strong bg-surface-2 text-primary">
                   <GraduationCap size={22} aria-hidden="true" />
                 </div>
@@ -43,7 +43,7 @@ export function Education() {
 
           <Reveal delay={0.1} className="h-full lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-2xl">
-              <div className="glow-card h-full rounded-2xl border border-border bg-surface p-7">
+              <div className="glow-card h-full rounded-2xl border border-border bg-surface p-5">
                 <div className="flex items-center gap-3">
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-border-strong bg-surface-2 text-primary">
                     <ShieldCheck size={22} aria-hidden="true" />
@@ -57,7 +57,7 @@ export function Education() {
                     </p>
                   </div>
                 </div>
-                <ul className="mt-5 space-y-0 divide-y divide-border">
+                <ul className="mt-4 space-y-0 divide-y divide-border">
                   {certifications.map((cert) => (
                     <li
                       key={cert.name}

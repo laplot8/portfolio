@@ -18,9 +18,9 @@ export function Projects() {
   const otherProjects = projects.filter((p) => p.slug !== "smartmart");
 
   return (
-    <section id="projects" className="py-24 md:py-32">
+    <section id="projects" className="py-16 md:py-20">
       <div className="section-divider" />
-      <div className="container-px mx-auto max-w-6xl pt-20 md:pt-28">
+      <div className="container-px mx-auto max-w-6xl pt-10 md:pt-14">
         <SectionHeading
           index="01 — FLAGSHIP SHOWCASE"
           title="Products I've Built & Shipped"
@@ -29,13 +29,13 @@ export function Projects() {
 
         {/* 🏆 FLAGSHIP CASE STUDY: SmartMart */}
         <Reveal>
-          <div className="glow-card overflow-hidden rounded-3xl border border-border-strong bg-[#0c0c10] p-6 sm:p-10 shadow-2xl">
+          <div className="glow-card overflow-hidden rounded-3xl border border-border-strong bg-[#0c0c10] p-5 sm:p-8 shadow-2xl">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
               <div>
                 <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs text-primary font-medium">
                   FLAGSHIP PRODUCT · 2026 RELEASE
                 </span>
-                <h3 className="mt-3 font-heading text-3xl font-bold sm:text-4xl text-foreground">
+                <h3 className="mt-2 font-heading text-3xl font-bold sm:text-4xl text-foreground">
                   SmartMart
                 </h3>
               </div>
@@ -49,14 +49,14 @@ export function Projects() {
             </div>
 
             {/* SmartMart Interactive Device Display */}
-            <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
                 <p className="text-lg leading-relaxed text-muted-foreground">
                   {smartMart.description}
                 </p>
 
                 {/* Problem vs Solution Narrative */}
-                <div className="mt-6 rounded-2xl border border-border bg-surface p-5 space-y-4">
+                <div className="mt-5 rounded-2xl border border-border bg-surface p-4 space-y-3">
                   <div>
                     <span className="font-mono text-xs text-primary tracking-wider uppercase">
                       Why This Approach?
@@ -76,7 +76,7 @@ export function Projects() {
                 </div>
 
                 {/* Core Feature Highlights */}
-                <div className="mt-6">
+                <div className="mt-5">
                   <span className="font-mono text-xs text-muted-foreground uppercase tracking-wider">
                     Key Architectural Accomplishments
                   </span>
@@ -91,7 +91,7 @@ export function Projects() {
                 </div>
 
                 {/* Tech Badges */}
-                <div className="mt-6 flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {smartMart.tech.map((t) => (
                     <Badge key={t} variant="primary">
                       {t}
@@ -109,16 +109,16 @@ export function Projects() {
         </Reveal>
 
         {/* 📦 SECONDARY PROJECTS GRID */}
-        <div className="mt-16">
+        <div className="mt-12">
           <h3 className="font-mono text-xs tracking-wider text-muted-foreground uppercase mb-8">
             Other Notable Works & Case Studies
           </h3>
 
-          <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {otherProjects.map((project, i) => (
               <Reveal key={project.slug} delay={i * 0.1} className="h-full">
                 <TiltCard maxTilt={6} className="h-full rounded-2xl">
-                  <div className="glow-card flex h-full flex-col rounded-2xl border border-border bg-surface p-6 transition-all hover:border-border-strong">
+                  <div className="glow-card flex h-full flex-col rounded-2xl border border-border bg-surface p-5 transition-all hover:border-border-strong">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs text-primary">
                         {project.year}
@@ -128,20 +128,19 @@ export function Projects() {
                       </span>
                     </div>
 
-                    <h4 className="mt-4 font-heading text-xl font-bold text-foreground">
+                    <h4 className="mt-3 font-heading text-xl font-bold text-foreground">
                       {project.name}
                     </h4>
-                    <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
+                    <p className="mt-1.5 text-sm text-muted-foreground leading-relaxed">
                       {project.tagline}
                     </p>
 
-                    <div className="mt-4">
-                      <ProjectMockup slug={project.slug} />
+                    <div className="mt-4">                      <ProjectMockup slug={project.slug} />
                     </div>
 
                     <div className="mt-6 flex-1" />
 
-                    <div className="mt-6 flex items-center justify-between border-t border-border pt-4">
+                    <div className="mt-5 flex items-center justify-between border-t border-border pt-3">
                       <div className="flex flex-wrap gap-1">
                         {project.tech.slice(0, 3).map((t) => (
                           <span

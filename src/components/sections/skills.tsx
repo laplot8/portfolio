@@ -15,9 +15,9 @@ const icons = [Smartphone, Globe, Server, Cpu, ShieldCheck, Wrench];
 
 export function Skills() {
   return (
-    <section id="skills" className="py-24 md:py-32">
+    <section id="skills" className="py-16 md:py-20">
       <div className="section-divider" />
-      <div className="container-px mx-auto max-w-6xl pt-20 md:pt-28">
+      <div className="container-px mx-auto max-w-6xl pt-10 md:pt-14">
         <SectionHeading
           index="03 — ARTISTIC TECH MATRIX"
           title="Technologies & Engineering Tools"
