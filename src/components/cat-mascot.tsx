@@ -1,99 +1,83 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, X, ArrowRight, Volume2 } from "lucide-react";
+import { Sparkles, X, ArrowRight, Heart } from "lucide-react";
 
 const MESSAGES = [
-  { text: "Meow! I'm patrolling Umar's portfolio! 🐾", action: null },
-  { text: "Need a high-performance React Native app?", action: "#contact", label: "Hire Umar" },
-  { text: "Check out the SmartMart 32-screen showcase!", action: "#projects", label: "View SmartMart" },
-  { text: "Umar builds full-stack web & mobile apps!", action: "#skills", label: "Explore Stack" },
-  { text: "Looking for clean architecture & Node.js APIs?", action: "#contact", label: "Get in Touch" },
+  { text: "Meow! I'm Umar's AI pet cat! 🐾", action: null },
+  { text: "Looking for a top React Native app developer?", action: "#contact", label: "Hire Umar" },
+  { text: "Explore the SmartMart 32-screen showcase!", action: "#projects", label: "View Projects" },
+  { text: "Umar specializes in Full-Stack & Mobile apps!", action: "#skills", label: "See Skills" },
+  { text: "Need a fast modern website or API?", action: "#contact", label: "Contact Umar" },
 ];
 
-type CatState = "walk-right" | "walk-left" | "idle" | "sleep" | "scratch";
-
 export function CatMascot() {
-  const [posX, setPosX] = useState(100);
+  const [posX, setPosX] = useState(60);
   const [direction, setDirection] = useState<"left" | "right">("right");
-  const [state, setState] = useState<CatState>("walk-right");
+  const [isWalking, setIsWalking] = useState(true);
   const [walkFrame, setWalkFrame] = useState(0);
   const [msgIndex, setMsgIndex] = useState(0);
   const [isBubbleOpen, setIsBubbleOpen] = useState(true);
   const [isMinimized, setIsMinimized] = useState(false);
-  const [hearts, setHearts] = useState<{ id: number; x: number }[]>([]);
+  const [showHeart, setShowHeart] = useState(false);
 
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  // Main Walking Loop
+  // Walking movement interval across bottom of screen
   useEffect(() => {
     if (isMinimized) return;
 
     const interval = setInterval(() => {
+      if (!isWalking) return;
+
       setPosX((prevX) => {
         const screenWidth = typeof window !== "undefined" ? window.innerWidth : 1200;
-        const minX = 40;
-        const maxX = screenWidth - 140;
+        const minX = 30;
+        const maxX = Math.max(minX + 200, screenWidth - 160);
 
-        // Random state change chance (pause to sit/scratch)
-        if (Math.random() < 0.03 && (state === "walk-right" || state === "walk-left")) {
-          const nextRandom = Math.random();
-          if (nextRandom < 0.4) {
-            setState("idle");
-            setTimeout(() => setState(direction === "right" ? "walk-right" : "walk-left"), 3000);
-          } else if (nextRandom < 0.7) {
-            setState("scratch");
-            setTimeout(() => setState(direction === "right" ? "walk-right" : "walk-left"), 2500);
-          }
+        // Randomly pause walking to sit for a few seconds
+        if (Math.random() < 0.02) {
+          setIsWalking(false);
+          setTimeout(() => setIsWalking(true), 2500);
+          return prevX;
         }
 
-        if (state === "walk-right") {
-          setWalkFrame((f) => (f + 1) % 4);
+        setWalkFrame((f) => (f + 1) % 4);
+
+        if (direction === "right") {
           if (prevX >= maxX) {
             setDirection("left");
-            setState("walk-left");
-            return prevX - 3;
+            return prevX - 4;
           }
-          return prevX + 3;
-        } else if (state === "walk-left") {
-          setWalkFrame((f) => (f + 1) % 4);
+          return prevX + 4;
+        } else {
           if (prevX <= minX) {
             setDirection("right");
-            setState("walk-right");
-            return prevX + 3;
+            return prevX + 4;
           }
-          return prevX - 3;
+          return prevX - 4;
         }
-
-        return prevX;
       });
-    }, 60);
+    }, 50);
 
     return () => clearInterval(interval);
-  }, [state, direction, isMinimized]);
+  }, [direction, isWalking, isMinimized]);
 
-  // Message rotation timer
+  // Message rotation interval
   useEffect(() => {
     const timer = setInterval(() => {
       setMsgIndex((prev) => (prev + 1) % MESSAGES.length);
-    }, 8000);
+    }, 7000);
     return () => clearInterval(timer);
   }, []);
 
   const handleCatClick = () => {
-    // Meow reaction hearts
-    const newId = Date.now();
-    setHearts((prev) => [...prev, { id: newId, x: posX }]);
-    setTimeout(() => {
-      setHearts((prev) => prev.filter((h) => h.id !== newId));
-    }, 1200);
+    setShowHeart(true);
+    setTimeout(() => setShowHeart(false), 1200);
 
-    // Make cat react
-    setState("scratch");
+    setIsWalking(false);
     setMsgIndex((prev) => (prev + 1) % MESSAGES.length);
     if (!isBubbleOpen) setIsBubbleOpen(true);
-    setTimeout(() => setState(direction === "right" ? "walk-right" : "walk-left"), 2000);
+    setTimeout(() => setIsWalking(true), 2000);
   };
 
   const scrollToSection = (id: string) => {
@@ -113,11 +97,11 @@ export function CatMascot() {
         }}
         initial={{ scale: 0 }}
         animate={{ scale: 1 }}
-        whileHover={{ scale: 1.1 }}
-        className="fixed bottom-4 left-4 z-50 flex items-center gap-2 rounded-full border border-primary/40 bg-[#12121a]/95 px-3 py-1.5 text-xs font-mono text-primary shadow-2xl backdrop-blur-md"
+        whileHover={{ scale: 1.15 }}
+        className="fixed bottom-5 left-5 z-[9999] flex items-center gap-2 rounded-full border-2 border-[#f5a524] bg-[#12121a] px-3.5 py-2 font-mono text-xs text-[#f5a524] shadow-2xl backdrop-blur-lg"
       >
-        <span className="text-base">🐱</span>
-        <span>Wake Pet Cat</span>
+        <span className="text-base animate-bounce">🐱</span>
+        <span className="font-bold">Wake Pet Cat</span>
       </motion.button>
     );
   }
@@ -126,22 +110,23 @@ export function CatMascot() {
 
   return (
     <div
-      ref={containerRef}
-      className="fixed bottom-2 z-40 pointer-events-none select-none transition-all duration-75"
-      style={{ transform: `translateX(${posX}px)` }}
+      className="fixed bottom-3 z-[9999] pointer-events-none select-none"
+      style={{ left: `${posX}px` }}
     >
-      {/* Floating hearts on click */}
-      {hearts.map((h) => (
-        <motion.div
-          key={h.id}
-          initial={{ opacity: 1, y: 0, scale: 0.8 }}
-          animate={{ opacity: 0, y: -40, scale: 1.4 }}
-          transition={{ duration: 1 }}
-          className="absolute -top-6 left-6 text-sm font-bold text-destructive pointer-events-none"
-        >
-          ❤️ Meow!
-        </motion.div>
-      ))}
+      {/* Click reaction heart */}
+      <AnimatePresence>
+        {showHeart && (
+          <motion.div
+            initial={{ opacity: 1, y: 0, scale: 0.8 }}
+            animate={{ opacity: 0, y: -45, scale: 1.3 }}
+            exit={{ opacity: 0 }}
+            className="absolute -top-7 left-8 flex items-center gap-1 font-bold text-xs text-[#f5a524] bg-black/90 px-2 py-0.5 rounded-full border border-[#f5a524]/40"
+          >
+            <Heart size={12} className="fill-[#f5a524] text-[#f5a524]" />
+            <span>Purr!</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Speech Bubble */}
       <AnimatePresence mode="wait">
@@ -152,158 +137,124 @@ export function CatMascot() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -5, scale: 0.9 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto absolute -top-24 -left-12 z-50 w-56 rounded-2xl border border-primary/30 bg-[#12121c]/95 p-3 shadow-2xl backdrop-blur-md"
+            className="pointer-events-auto absolute -top-24 -left-10 z-[9999] w-60 rounded-2xl border-2 border-[#f5a524]/60 bg-[#0f0f18] p-3 shadow-[0_10px_30px_rgba(245,165,36,0.25)] backdrop-blur-xl"
           >
             <button
               type="button"
               onClick={() => setIsMinimized(true)}
-              className="absolute top-1.5 right-2 text-muted-foreground hover:text-foreground p-0.5"
+              className="absolute top-1.5 right-2 text-muted-foreground hover:text-white p-1"
               aria-label="Hide pet"
             >
-              <X size={12} />
+              <X size={13} />
             </button>
 
             <div className="flex items-start gap-2">
-              <Sparkles size={13} className="text-primary shrink-0 mt-0.5" />
-              <div className="space-y-1">
-                <p className="text-[11px] font-medium text-foreground leading-relaxed">
+              <Sparkles size={14} className="text-[#f5a524] shrink-0 mt-0.5" />
+              <div className="space-y-1 pr-2">
+                <p className="text-xs font-semibold text-white leading-relaxed">
                   {currentMsg.text}
                 </p>
                 {currentMsg.action && (
                   <button
                     type="button"
                     onClick={() => scrollToSection(currentMsg.action!)}
-                    className="inline-flex items-center gap-1 font-mono text-[10px] text-primary hover:underline font-semibold"
+                    className="inline-flex items-center gap-1 font-mono text-[11px] text-[#f5a524] hover:underline font-bold"
                   >
-                    {currentMsg.label} <ArrowRight size={9} />
+                    {currentMsg.label} <ArrowRight size={10} />
                   </button>
                 )}
               </div>
             </div>
 
-            {/* Pointer tail */}
-            <div className="absolute -bottom-2 left-16 h-2.5 w-2.5 rotate-45 border-r border-b border-primary/30 bg-[#12121c]" />
+            {/* Bubble Tail */}
+            <div className="absolute -bottom-2 left-14 h-3 w-3 rotate-45 border-r-2 border-b-2 border-[#f5a524]/60 bg-[#0f0f18]" />
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* Animated Walking Cat Vector Graphic */}
+      {/* Bright Amber Animated Walking Cat */}
       <div
-        className="pointer-events-auto cursor-pointer relative group"
+        className="pointer-events-auto cursor-pointer relative group transition-transform"
         onClick={handleCatClick}
       >
         <svg
-          width="64"
-          height="48"
-          viewBox="0 0 64 48"
+          width="76"
+          height="54"
+          viewBox="0 0 76 54"
           className={`transition-transform duration-200 ${
             direction === "left" ? "scale-x-[-1]" : "scale-x-1"
           }`}
         >
-          {/* Cat Shadow */}
-          <ellipse cx="32" cy="44" rx="22" ry="3" fill="rgba(0,0,0,0.3)" />
+          {/* Soft Shadow */}
+          <ellipse cx="38" cy="50" rx="26" ry="3.5" fill="rgba(0,0,0,0.5)" />
 
-          {/* Tail with Swaying Animation */}
+          {/* Wagging Tail */}
           <motion.path
-            d="M 12 30 Q 4 18 8 10"
+            d="M 16 34 Q 4 20 10 8"
             fill="none"
             stroke="#f5a524"
-            strokeWidth="4"
+            strokeWidth="5"
             strokeLinecap="round"
             animate={{
               d: [
-                "M 12 30 Q 4 18 8 10",
-                "M 12 30 Q 2 22 6 12",
-                "M 12 30 Q 4 18 8 10",
+                "M 16 34 Q 4 20 10 8",
+                "M 16 34 Q 2 26 6 12",
+                "M 16 34 Q 4 20 10 8",
               ],
             }}
-            transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
+            transition={{ duration: 1, repeat: Infinity, ease: "easeInOut" }}
           />
 
-          {/* Cat Body */}
-          <ellipse cx="28" cy="30" rx="16" ry="11" fill="#1e1e2d" stroke="#f5a524" strokeWidth="2" />
+          {/* Cat Body - Warm Amber Orange */}
+          <ellipse cx="34" cy="34" rx="20" ry="13" fill="#f5a524" stroke="#d97706" strokeWidth="2" />
+          {/* Soft Belly highlight */}
+          <ellipse cx="36" cy="36" rx="13" ry="8" fill="#fbbf24" opacity="0.8" />
 
           {/* Cat Head */}
-          <circle cx="44" cy="22" r="11" fill="#1e1e2d" stroke="#f5a524" strokeWidth="2" />
+          <circle cx="54" cy="24" r="14" fill="#f5a524" stroke="#d97706" strokeWidth="2" />
 
           {/* Ears */}
-          <polygon points="37,14 41,4 45,13" fill="#f5a524" />
-          <polygon points="45,13 50,4 53,15" fill="#f5a524" />
+          <polygon points="44,15 48,2 54,14" fill="#d97706" />
+          <polygon points="46,14 49,5 52,13" fill="#fef3c7" />
 
-          {/* Cat Eyes */}
-          <circle cx="46" cy="20" r="2" fill="#f5a524" />
-          <circle cx="51" cy="20" r="2" fill="#f5a524" />
-          <circle cx="46.5" cy="19.5" r="0.7" fill="#000" />
-          <circle cx="51.5" cy="19.5" r="0.7" fill="#000" />
+          <polygon points="55,14 61,2 65,16" fill="#d97706" />
+          <polygon points="57,14 61,5 63,15" fill="#fef3c7" />
 
-          {/* Cute Nose & Whiskers */}
-          <polygon points="48,22 50,22 49,23.5" fill="#f5a524" />
-          <line x1="52" y1="22" x2="60" y2="20" stroke="#f5a524" strokeWidth="1" opacity="0.6" />
-          <line x1="52" y1="23" x2="60" y2="24" stroke="#f5a524" strokeWidth="1" opacity="0.6" />
-          <line x1="44" y1="22" x2="36" y2="20" stroke="#f5a524" strokeWidth="1" opacity="0.6" />
-          <line x1="44" y1="23" x2="36" y2="24" stroke="#f5a524" strokeWidth="1" opacity="0.6" />
+          {/* Cat Face & Big Cute Eyes */}
+          <circle cx="56" cy="22" r="3.5" fill="#ffffff" />
+          <circle cx="63" cy="22" r="3.5" fill="#ffffff" />
+          <circle cx="57" cy="22" r="2" fill="#0f172a" />
+          <circle cx="64" cy="22" r="2" fill="#0f172a" />
+          {/* Eye Sparkle */}
+          <circle cx="56.5" cy="21" r="0.8" fill="#ffffff" />
+          <circle cx="63.5" cy="21" r="0.8" fill="#ffffff" />
 
-          {/* Animated Walking Legs */}
-          {state.startsWith("walk") ? (
-            <g stroke="#f5a524" strokeWidth="3" strokeLinecap="round">
-              {/* Front Leg 1 */}
-              <line
-                x1="40"
-                y1="38"
-                x2={walkFrame % 2 === 0 ? "44" : "36"}
-                y2="44"
-              />
-              {/* Front Leg 2 */}
-              <line
-                x1="44"
-                y1="38"
-                x2={walkFrame % 2 === 0 ? "36" : "44"}
-                y2="44"
-              />
-              {/* Back Leg 1 */}
-              <line
-                x1="18"
-                y1="38"
-                x2={walkFrame % 2 === 0 ? "22" : "14"}
-                y2="44"
-              />
-              {/* Back Leg 2 */}
-              <line
-                x1="22"
-                y1="38"
-                x2={walkFrame % 2 === 0 ? "14" : "22"}
-                y2="44"
-              />
-            </g>
-          ) : state === "scratch" ? (
-            <g stroke="#f5a524" strokeWidth="3" strokeLinecap="round">
-              <line x1="40" y1="38" x2="40" y2="44" />
-              <line x1="20" y1="38" x2="20" y2="44" />
-              {/* Scratching leg moving up to ear */}
-              <motion.line
-                x1="24"
-                y1="36"
-                x2="38"
-                y2="14"
-                animate={{ x2: [38, 42, 38] }}
-                transition={{ duration: 0.2, repeat: Infinity }}
-              />
+          {/* Cute Pinkish Nose */}
+          <polygon points="59,25 61,25 60,26.5" fill="#ef4444" />
+
+          {/* Whiskers (White for max visibility) */}
+          <line x1="62" y1="25" x2="74" y2="23" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="62" y1="26" x2="74" y2="28" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="54" y1="25" x2="42" y2="23" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
+          <line x1="54" y1="26" x2="42" y2="28" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
+
+          {/* Legs (Animated Walking Movement) */}
+          {isWalking ? (
+            <g stroke="#d97706" strokeWidth="4.5" strokeLinecap="round">
+              <line x1="48" y1="44" x2={walkFrame % 2 === 0 ? "54" : "42"} y2="50" />
+              <line x1="52" y1="44" x2={walkFrame % 2 === 0 ? "42" : "54"} y2="50" />
+              <line x1="22" y1="44" x2={walkFrame % 2 === 0 ? "28" : "16"} y2="50" />
+              <line x1="26" y1="44" x2={walkFrame % 2 === 0 ? "16" : "28"} y2="50" />
             </g>
           ) : (
-            /* Sitting / Stationary Legs */
-            <g stroke="#f5a524" strokeWidth="3" strokeLinecap="round">
-              <line x1="40" y1="38" x2="40" y2="44" />
-              <line x1="44" y1="38" x2="44" y2="44" />
-              <line x1="18" y1="38" x2="18" y2="44" />
-              <line x1="22" y1="38" x2="22" y2="44" />
+            <g stroke="#d97706" strokeWidth="4.5" strokeLinecap="round">
+              <line x1="48" y1="44" x2="48" y2="50" />
+              <line x1="52" y1="44" x2="52" y2="50" />
+              <line x1="22" y1="44" x2="22" y2="50" />
+              <line x1="26" y1="44" x2="26" y2="50" />
             </g>
           )}
         </svg>
-
-        {/* Action Status Tag on Hover */}
-        <div className="absolute -bottom-5 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-black/80 text-[9px] font-mono text-primary px-1.5 py-0.5 rounded backdrop-blur">
-          {state === "idle" ? "sitting 🐾" : state === "scratch" ? "scratching 🐾" : "walking 🐾"}
-        </div>
       </div>
     </div>
   );
