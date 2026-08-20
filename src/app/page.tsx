@@ -8,6 +8,7 @@ import { Services } from "@/components/sections/services";
 import { Contact } from "@/components/sections/contact";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { CustomCursor } from "@/components/custom-cursor";
+import { CatMascot } from "@/components/cat-mascot";
 
 export default function Home() {
   return (
@@ -23,6 +24,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <CatMascot />
       <ScrollToTop />
     </div>
   );
