@@ -154,7 +154,7 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="glass rounded-2xl p-6 sm:p-8"
+      className="rounded-2xl border border-border bg-[#14141e] p-6 sm:p-8"
     >
       <div className="space-y-5">
         <div
