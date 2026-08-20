@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
+import { personal } from "@/lib/data";
 
-const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? "umaarazaam@gmail.com";
+const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? "laplot8@gmail.com";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;
@@ -26,13 +27,16 @@ function buildEmailHtml({
   email,
   message,
   timestamp,
+  phoneNumber,
 }: {
   name: string;
   email: string;
   message: string;
   timestamp: string;
+  phoneNumber: string;
 }) {
-  const replyTo = `mailto:${email}?subject=Re:%20Your%20portfolio%20message&body=Hi%20${encodeURIComponent(name)},%0A%0A`;
+  const replyToEmail = `mailto:${email}?subject=Re:%20Your%20portfolio%20message&body=Hi%20${encodeURIComponent(name)},%0A%0A`;
+  const replyToPhone = `tel:${phoneNumber.replace(/\s/g, "")}`;
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -110,12 +114,26 @@ function buildEmailHtml({
             </td>
           </tr>
 
-          <!-- Reply Button -->
+          <!-- Reply Buttons: Email + Phone -->
           <tr>
-            <td style="padding:0 40px 32px;" align="center">
-              <a href="${replyTo}" target="_blank" style="display:inline-block;padding:14px 40px;background:#f5a524;color:#08080c;font-size:14px;font-weight:700;text-decoration:none;border-radius:50px;letter-spacing:-0.2px;">
-                Reply via Email &rarr;
-              </a>
+            <td style="padding:8px 40px 32px;" align="center">
+              <!-- Two Buttons Side by Side -->
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:440px;margin:0 auto;">
+                <tr>
+                  <td align="center" style="padding-bottom:10px;">
+                    <a href="${replyToEmail}" target="_blank" style="display:inline-block;padding:12px 28px;background:#f5a524;color:#08080c;font-size:14px;font-weight:700;text-decoration:none;border-radius:50px;letter-spacing:-0.2px;min-width:160px;">
+                      &#9993; Reply via Email
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td align="center" style="padding-top:2px;">
+                    <a href="${replyToPhone}" style="display:inline-block;padding:12px 28px;background:#1a1a24;color:#f3f3f6;font-size:14px;font-weight:600;text-decoration:none;border-radius:50px;border:1px solid rgba(255,255,255,0.12);min-width:160px;">
+                      &#9742; Reply via Phone
+                    </a>
+                  </td>
+                </tr>
+              </table>
               <p style="margin:16px 0 0;font-size:12px;color:#9494a3;">
                 Or reply directly to
                 <a href="mailto:${escapeHtml(email)}" style="color:#f5a524;text-decoration:none;">${escapeHtml(email)}</a>
@@ -223,7 +241,7 @@ export async function POST(request: Request) {
       to: TO_EMAIL,
       replyTo: email,
       subject: `\u{1F4AC} New message from ${name} — Portfolio Contact`,
-      html: buildEmailHtml({ name, email, message, timestamp }),
+      html: buildEmailHtml({ name, email, message, timestamp, phoneNumber: personal.phone }),
     });
 
     if (error) {
