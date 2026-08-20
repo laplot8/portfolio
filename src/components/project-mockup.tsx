@@ -145,11 +145,8 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
                 ))}
               </div>
 
-              {/* Android Sleek Frame (No iPhone Notch) */}
+              {/* Android Sleek Clean Frame (Bezel-less Screen Display) */}
               <div className="relative mx-auto w-full max-w-[270px] rounded-[28px] border-[5px] border-[#252533] bg-black shadow-2xl overflow-hidden aspect-[9/18]">
-                {/* Punch Hole Android Camera Dot (Centered minimal circle) */}
-                <div className="absolute top-2.5 left-1/2 -translate-x-1/2 z-20 h-2.5 w-2.5 rounded-full bg-[#111118] border border-white/10" />
-
                 {/* Screenshot Image */}
                 {currentScreenshot && (
                   <div className="relative h-full w-full">
