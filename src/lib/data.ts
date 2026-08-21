@@ -1,4 +1,4 @@
-export const siteUrl = "https://umarazamportfolio.netlify.app";
+export const siteUrl = "https://umarazam.vercel.app";
 
 export const personal = {
   name: "Umar Azam",
