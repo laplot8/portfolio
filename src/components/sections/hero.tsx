@@ -114,7 +114,7 @@ export function Hero() {
             <TiltCard maxTilt={8} className="mx-auto aspect-4/5 w-full max-w-sm rounded-3xl">
               <div className="glow-card relative h-full w-full overflow-hidden rounded-3xl border border-border-strong bg-surface">
                 <Image
-                  src="/profile.png"
+                  src="/profile.jpg"
                   alt={`${personal.name} — Full-Stack & React Native Mobile Developer in Gujranwala, Pakistan`}
                   fill
                   sizes="(min-width: 1024px) 384px, (min-width: 640px) 384px, 90vw"

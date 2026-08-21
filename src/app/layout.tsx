@@ -130,7 +130,7 @@ const jsonLdGraph = {
       telephone: personal.phone,
       description:
         "Umar Azam is a Full-Stack & React Native Mobile Developer building production-grade iOS/Android applications, REST APIs with Node.js, and web platforms.",
-      image: `${siteUrl}/profile.png`,
+      image: `${siteUrl}/profile.jpg`,
       address: {
         "@type": "PostalAddress",
         addressLocality: "Gujranwala",
