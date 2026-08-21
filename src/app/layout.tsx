@@ -106,6 +106,9 @@ export const metadata: Metadata = {
     "geo.position": "32.1603;74.1850",
     "ICBM": "32.1603, 74.1850",
   },
+  verification: {
+    google: "google9a7625836c1a0b23",
+  },
 };
 
 export const viewport: Viewport = {
