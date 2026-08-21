@@ -149,7 +149,7 @@ function buildEmailHtml({
                 <tr>
                   <td>
                     <p style="margin:0;font-size:11px;color:#9494a3;font-family:monospace;">
-                      Sent via umarazam.dev &middot; Portfolio Contact Form
+                      Sent via umarazamportfolio.netlify.app &middot; Portfolio Contact Form
                     </p>
                   </td>
                   <td align="right">
