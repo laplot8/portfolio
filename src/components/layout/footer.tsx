@@ -58,7 +58,7 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-between text-xs font-mono text-muted-foreground">
-          <p>
+          <p suppressHydrationWarning>
             &copy; {new Date().getFullYear()} {personal.name} · Gujranwala, PK
           </p>
           <p className="flex items-center gap-1.5">

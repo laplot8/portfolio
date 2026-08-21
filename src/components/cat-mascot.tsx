@@ -217,10 +217,17 @@ export function CatMascot() {
   const revengeStepRef = useRef(0);
 
   // UI & Dialogue States
-  const [message, setMessage] = useState<SpeechMessage>(() => ({ text: getTimeGreeting() }));
+  const [message, setMessage] = useState<SpeechMessage>(() => ({
+    text: "Welcome to Umar's Portfolio! 🚀",
+  }));
   const [isBubbleOpen, setIsBubbleOpen] = useState(true);
   const [isMinimized, setIsMinimized] = useState(false);
   const [showParticle, setShowParticle] = useState<"heart" | "zap" | "question" | "fish" | "angry" | null>(null);
+
+  // Time greeting after mount to avoid hydration mismatch
+  useEffect(() => {
+    setMessage({ text: getTimeGreeting() });
+  }, []);
 
   // Easter Egg State
   const [clickTimestamps, setClickTimestamps] = useState<number[]>([]);
@@ -964,18 +971,20 @@ export function CatMascot() {
                   <button
                     type="button"
                     onClick={() => setIsMuted(!isMuted)}
-                    className="text-muted-foreground hover:text-white p-0.5"
+                    className="text-muted-foreground hover:text-white p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md hover:bg-white/10 transition-colors"
+                    aria-label={isMuted ? "Unmute Audio" : "Mute Audio"}
                     title={isMuted ? "Unmute Audio" : "Mute Audio"}
                   >
-                    {isMuted ? <VolumeX size={12} /> : <Volume2 size={12} />}
+                    {isMuted ? <VolumeX size={14} /> : <Volume2 size={14} />}
                   </button>
                   <button
                     type="button"
                     onClick={() => setIsMinimized(true)}
-                    className="text-muted-foreground hover:text-white p-0.5"
+                    className="text-muted-foreground hover:text-white p-1.5 min-w-[28px] min-h-[28px] flex items-center justify-center rounded-md hover:bg-white/10 transition-colors"
                     aria-label="Hide pet"
+                    title="Hide pet"
                   >
-                    <X size={12} />
+                    <X size={14} />
                   </button>
                 </div>
               </div>

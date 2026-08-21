@@ -155,7 +155,7 @@ export function Hero() {
           {[...techStrip, ...techStrip].map((tech, i) => (
             <span
               key={`${tech}-${i}`}
-              className="flex items-center gap-8 font-mono text-xs tracking-wider text-muted-foreground/70 uppercase"
+              className="flex items-center gap-8 font-mono text-xs tracking-wider text-muted-foreground uppercase"
             >
               <span>{tech}</span>
               <span className="h-1.5 w-1.5 rounded-full bg-primary/40" />
