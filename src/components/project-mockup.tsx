@@ -154,7 +154,8 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
                       src={currentScreenshot.path}
                       alt={currentScreenshot.title}
                       fill
-                      sizes="270px"
+                      sizes="(max-width: 640px) 270px, 320px"
+                      quality={80}
                       className="object-contain object-top"
                     />
                   </div>

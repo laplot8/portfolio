@@ -1083,7 +1083,7 @@ export function CatMascot() {
                 animate={{
                   d:
                     catState === "sleep"
-                      ? ["M 16 34 Q 10 38 6 36"]
+                      ? ["M 16 34 Q 10 38 6 36", "M 16 34 Q 10 38 6 36", "M 16 34 Q 10 38 6 36"]
                       : [
                           "M 16 34 Q 4 20 10 8",
                           "M 16 34 Q 2 26 6 12",

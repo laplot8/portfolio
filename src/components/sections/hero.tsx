@@ -117,8 +117,9 @@ export function Hero() {
                   src="/profile.png"
                   alt={`${personal.name} — Full-Stack & React Native Mobile Developer in Gujranwala, Pakistan`}
                   fill
-                  sizes="(min-width: 1024px) 24rem, 90vw"
+                  sizes="(min-width: 1024px) 384px, (min-width: 640px) 384px, 90vw"
                   priority
+                  quality={80}
                   className="object-cover"
                 />
                 <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80" />
