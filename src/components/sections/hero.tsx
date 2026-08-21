@@ -115,7 +115,7 @@ export function Hero() {
               <div className="glow-card relative h-full w-full overflow-hidden rounded-3xl border border-border-strong bg-surface">
                 <Image
                   src="/profile.png"
-                  alt={personal.name}
+                  alt={`${personal.name} — Full-Stack & React Native Mobile Developer in Gujranwala, Pakistan`}
                   fill
                   sizes="(min-width: 1024px) 24rem, 90vw"
                   priority
