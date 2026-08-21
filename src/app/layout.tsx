@@ -331,7 +331,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           id="scroll-to-hash-on-load"
           strategy="afterInteractive"
           dangerouslySetInnerHTML={{
-            __html: `if (location.hash) { var el = document.querySelector(location.hash); if (el) { setTimeout(function () { el.scrollIntoView({ behavior: "instant", block: "start" }); }, 0); } }`,
+            __html: `if (location.hash) { try { var el = document.querySelector(location.hash); if (el) { setTimeout(function () { el.scrollIntoView({ behavior: "instant", block: "start" }); }, 0); } } catch(e){} }`,
           }}
         />
         <a
