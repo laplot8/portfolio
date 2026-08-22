@@ -71,7 +71,7 @@ export function Footer() {
             &copy; {new Date().getFullYear()} {personal.name} · Gujranwala, PK
           </p>
           <p className="flex items-center gap-1.5">
-            Crafted with <Heart size={12} className="text-destructive fill-destructive" /> by Umar Azam
+            Crafted with <Heart size={12} className="animate-heartbeat text-destructive fill-destructive" /> by Umar Azam
           </p>
         </div>
       </div>

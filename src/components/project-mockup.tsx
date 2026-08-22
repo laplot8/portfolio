@@ -400,7 +400,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
             Live
           </span>
         </div>
-        <div className="mt-3 flex items-center justify-between rounded-lg bg-surface-2 p-3">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-surface-2 p-3">
           <span className="text-xs text-muted-foreground">
             Role-Based Admin Dashboard (8 Pages)
           </span>
