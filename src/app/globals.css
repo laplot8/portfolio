@@ -1,29 +1,29 @@
 @import "tailwindcss";
 
 :root {
-  --background: #08080c;
-  --foreground: #f3f3f6;
+  --background: #f8fafc;
+  --foreground: #0f172a;
 
-  --surface: #101016;
-  --surface-2: #181822;
-  --muted-foreground: #9494a3;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --muted-foreground: #64748b;
 
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
 
-  --primary: #f5a524;
-  --primary-foreground: #08080c;
-  --primary-hover: #ffb83d;
+  --primary: #d97706;
+  --primary-foreground: #ffffff;
+  --primary-hover: #b45309;
 
-  --secondary: #2dd4bf;
-  --secondary-foreground: #04201c;
+  --secondary: #0d9488;
+  --secondary-foreground: #ffffff;
 
-  --destructive: #f87171;
+  --destructive: #ef4444;
   --destructive-foreground: #ffffff;
 
-  --success: #34d399;
+  --success: #10b981;
 
-  --ring: #f5a524;
+  --ring: #d97706;
 
   --font-heading: var(--font-space-grotesk);
   --font-body: var(--font-inter);
@@ -66,7 +66,9 @@
 
 html {
   scroll-behavior: smooth;
-  color-scheme: dark;
+  color-scheme: light;
+  overflow-x: hidden;
+  width: 100%;
 }
 
 section[id],
@@ -89,7 +91,7 @@ body {
   background: var(--background);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(15, 23, 42, 0.15);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -121,14 +123,14 @@ body {
 }
 
 .container-px {
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
 @media (min-width: 768px) {
   .container-px {
-    padding-left: 3rem;
-    padding-right: 3rem;
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
   }
 }
 
@@ -153,14 +155,29 @@ body {
 .gradient-text {
   background: linear-gradient(
     135deg,
-    #ffffff 0%,
-    #e2e8f0 40%,
+    #0f172a 0%,
+    #334155 40%,
     var(--primary) 75%,
     var(--secondary) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Typewriter Caret */
+@keyframes typeBlink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.type-caret {
+  animation: typeBlink 1s step-end infinite;
 }
 
 /* Kinetic Marquee */
@@ -187,9 +204,9 @@ body {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.12) 30%,
+    rgba(15, 23, 42, 0.08) 30%,
     var(--primary) 50%,
-    rgba(255, 255, 255, 0.12) 70%,
+    rgba(15, 23, 42, 0.08) 70%,
     transparent 100%
   );
 }

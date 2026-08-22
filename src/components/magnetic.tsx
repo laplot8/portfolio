@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode, type MouseEvent } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useIsTouchDevice } from "@/lib/use-touch-device";
 
 export function Magnetic({
   children,
@@ -15,9 +16,12 @@ export function Magnetic({
   const ref = useRef<HTMLDivElement>(null);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const shouldReduceMotion = useReducedMotion();
+  const isTouch = useIsTouchDevice();
+
+  const disabled = shouldReduceMotion || isTouch;
 
   function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    if (shouldReduceMotion) return;
+    if (disabled) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     const middleX = e.clientX - (rect.left + rect.width / 2);

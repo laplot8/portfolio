@@ -6,9 +6,9 @@ import { TiltCard } from "@/components/tilt-card";
 
 export function About() {
   return (
-    <section id="about" className="py-16 md:py-20">
+    <section id="about" className="py-10 md:py-14">
       <div className="section-divider" />
-      <div className="container-px mx-auto max-w-6xl pt-10 md:pt-14">
+      <div className="container-px mx-auto max-w-6xl pt-6 md:pt-9">
         <SectionHeading
           index="02 — NARRATIVE & BACKGROUND"
           title="Education, Internship & Strengths"
@@ -16,11 +16,11 @@ export function About() {
         />
 
         {/* BENTO GRID COMPOSITION */}
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
           {/* Card 1: Internship & Work Experience (6 cols) */}
           <Reveal className="lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-3xl">
-              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-5 shadow-xl">
+              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-surface p-4 sm:p-5 shadow-xl">
                 <div className="flex items-center justify-between">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-primary">
                     <Briefcase size={20} />
@@ -31,7 +31,7 @@ export function About() {
                   </span>
                 </div>
 
-                <div className="mt-4">
+                <div className="mt-3">
                   <span className="font-mono text-xs text-muted-foreground">
                     {experience[0].period} · {experience[0].location}
                   </span>
@@ -58,12 +58,12 @@ export function About() {
           {/* Card 2: Degree & CS Education (6 cols) */}
           <Reveal delay={0.1} className="lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-3xl">
-              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-5 shadow-xl">
+              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-surface p-4 sm:p-5 shadow-xl">
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-secondary">
                   <GraduationCap size={20} />
                 </div>
 
-                <div className="mt-4">
+                <div className="mt-3">
                   <span className="font-mono text-xs text-secondary font-medium">
                     ACADEMIC ENROLLMENT
                   </span>
@@ -90,7 +90,7 @@ export function About() {
           {/* Card 3: Core Strengths (6 cols) */}
           <Reveal delay={0.2} className="lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-3xl">
-              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-5 shadow-xl">
+              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-surface p-4 sm:p-5 shadow-xl">
                 <div className="flex items-center gap-2 font-mono text-xs text-primary uppercase tracking-wider">
                   <Sparkles size={14} /> Core Strengths
                 </div>
@@ -113,7 +113,7 @@ export function About() {
           {/* Card 4: Verified Certifications (6 cols) */}
           <Reveal delay={0.3} className="lg:col-span-6">
             <TiltCard maxTilt={4} className="h-full rounded-3xl">
-              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-5 shadow-xl">
+              <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-surface p-4 sm:p-5 shadow-xl">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2 font-mono text-xs text-primary uppercase tracking-wider">
                     <Award size={14} /> Verified Credentials & Training

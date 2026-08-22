@@ -15,22 +15,22 @@ const icons = [Smartphone, Globe, Server, Cpu, ShieldCheck, Wrench];
 
 export function Skills() {
   return (
-    <section id="skills" className="py-16 md:py-20">
+    <section id="skills" className="py-10 md:py-14">
       <div className="section-divider" />
-      <div className="container-px mx-auto max-w-6xl pt-10 md:pt-14">
+      <div className="container-px mx-auto max-w-6xl pt-6 md:pt-9">
         <SectionHeading
           index="03 — ARTISTIC TECH MATRIX"
           title="Technologies & Engineering Tools"
           description="Categorized by practical implementation in active production builds."
         />
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group, i) => {
             const Icon = icons[i % icons.length];
             return (
               <Reveal key={group.category} delay={i * 0.08} className="h-full">
                 <TiltCard maxTilt={5} className="h-full rounded-3xl">
-                  <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-[#0c0c10] p-6 shadow-xl">
+                  <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-surface p-5 shadow-xl">
                     <div className="flex items-center gap-3">
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-primary">
                         <Icon size={18} />
@@ -40,7 +40,7 @@ export function Skills() {
                       </h3>
                     </div>
 
-                    <ul className="mt-6 space-y-3.5 flex-1">
+                    <ul className="mt-5 space-y-3 flex-1">
                       {group.items.map((skill, idx) => (
                         <li key={skill} className="space-y-1">
                           <div className="flex items-center justify-between text-xs font-mono">
@@ -62,7 +62,7 @@ export function Skills() {
                       ))}
                     </ul>
 
-                    <div className="mt-6 border-t border-border pt-3 text-right">
+                    <div className="mt-5 border-t border-border pt-3 text-right">
                       <span className="font-mono text-[10px] text-muted-foreground uppercase">
                         {group.items.length} Tracked Competencies
                       </span>

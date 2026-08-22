@@ -58,7 +58,7 @@ export function CustomCursor() {
           y: position.y - (isPointer ? 24 : 16),
           width: isPointer ? 48 : 32,
           height: isPointer ? 48 : 32,
-          backgroundColor: isPointer ? "rgba(245, 165, 36, 0.15)" : "transparent",
+          backgroundColor: isPointer ? "rgba(217, 119, 6, 0.15)" : "rgba(217, 119, 6, 0)",
         }}
         transition={{ type: "spring", stiffness: 450, damping: 28, mass: 0.2 }}
       />

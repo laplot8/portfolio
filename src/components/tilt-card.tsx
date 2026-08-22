@@ -11,6 +11,7 @@ import {
 } from "framer-motion";
 
 import { cn } from "@/lib/utils";
+import { useIsTouchDevice } from "@/lib/use-touch-device";
 
 export function TiltCard({
   children,
@@ -25,6 +26,9 @@ export function TiltCard({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const shouldReduceMotion = useReducedMotion();
+  const isTouch = useIsTouchDevice();
+
+  const disabled = shouldReduceMotion || isTouch;
 
   const x = useMotionValue(0.5);
   const y = useMotionValue(0.5);
@@ -42,7 +46,7 @@ export function TiltCard({
   const glareBackground = useMotionTemplate`radial-gradient(circle at ${glareXPercent} ${glareYPercent}, rgba(245,165,36,0.16), transparent 55%)`;
 
   function handleMouseMove(e: MouseEvent<HTMLDivElement>) {
-    if (shouldReduceMotion) return;
+    if (disabled) return;
     const rect = ref.current?.getBoundingClientRect();
     if (!rect) return;
     x.set((e.clientX - rect.left) / rect.width);
@@ -50,7 +54,7 @@ export function TiltCard({
   }
 
   function handleMouseEnter() {
-    if (shouldReduceMotion) return;
+    if (disabled) return;
     opacity.set(1);
   }
 
@@ -66,10 +70,10 @@ export function TiltCard({
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      whileHover={shouldReduceMotion ? undefined : { scale: 1.015 }}
+      whileHover={disabled ? undefined : { scale: 1.015 }}
       transition={{ type: "spring", stiffness: 300, damping: 24 }}
       style={
-        shouldReduceMotion
+        disabled
           ? undefined
           : { rotateX, rotateY, transformPerspective: 900 }
       }
@@ -79,7 +83,7 @@ export function TiltCard({
       )}
     >
       {children}
-      {glare && !shouldReduceMotion ? (
+      {glare && !disabled ? (
         <motion.div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 rounded-[inherit]"

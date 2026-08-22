@@ -67,9 +67,9 @@ export function Navbar() {
 
       <nav
         className={cn(
-          "mx-auto flex h-14 max-w-5xl items-center justify-between rounded-full border px-6 transition-all duration-300",
+          "mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full border px-5 transition-all duration-300 sm:px-6",
           scrolled
-            ? "border-border-strong bg-[#0d0d12]/80 backdrop-blur-xl shadow-2xl shadow-black/50"
+            ? "border-border-strong bg-white/85 backdrop-blur-xl shadow-lg shadow-slate-200/50"
             : "border-transparent bg-transparent"
         )}
       >
@@ -85,7 +85,7 @@ export function Navbar() {
         </Magnetic>
 
         {/* Desktop Nav Links */}
-        <ul className="hidden items-center gap-6 lg:flex">
+        <ul className="hidden flex-1 items-center justify-center gap-7 lg:flex">
           {nav.map((item) => (
             <li key={item.href} className="relative">
               <a
@@ -143,7 +143,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-4 top-20 z-40 rounded-3xl border border-border-strong bg-[#0d0d12]/95 p-6 backdrop-blur-2xl lg:hidden"
+            className="fixed inset-x-4 top-20 z-40 rounded-3xl border border-border-strong bg-white/95 p-6 backdrop-blur-2xl shadow-xl lg:hidden"
           >
             <ul className="flex flex-col gap-3">
               {nav.map((item) => (

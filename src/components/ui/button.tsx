@@ -12,7 +12,7 @@ const buttonVariants = cva(
         primary:
           "bg-primary text-primary-foreground shadow-md shadow-primary/10 hover:bg-primary-hover hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/25",
         outline:
-          "border border-border-strong text-foreground bg-transparent hover:border-primary hover:text-primary hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/20",
+          "border border-border-strong text-foreground bg-transparent hover:border-primary hover:text-primary hover:-translate-y-0.5 hover:shadow-lg hover:shadow-slate-200/50",
         ghost: "text-foreground hover:bg-surface-2",
         link: "text-primary underline-offset-4 hover:underline p-0 h-auto rounded-none",
       },

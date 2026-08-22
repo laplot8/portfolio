@@ -154,9 +154,9 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-border bg-[#14141e] p-6 sm:p-8"
+      className="rounded-2xl border border-border bg-slate-50 p-5 sm:p-6"
     >
-      <div className="space-y-5">
+      <div className="space-y-4">
         <div
           className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0"
           aria-hidden="true"
@@ -193,8 +193,7 @@ export function ContactForm() {
             placeholder="Your name"
           />
           {fieldErrors.name && touched.name && (
-            <p className="mt-1.5 flex items-center gap-1 text-xs text-destructive">
-              <AlertCircle size={12} />
+            <p className="mt-1.5 text-xs text-destructive">
               {fieldErrors.name}
             </p>
           )}
@@ -220,8 +219,7 @@ export function ContactForm() {
             placeholder="you@example.com"
           />
           {fieldErrors.email && touched.email && (
-            <p className="mt-1.5 flex items-center gap-1 text-xs text-destructive">
-              <AlertCircle size={12} />
+            <p className="mt-1.5 text-xs text-destructive">
               {fieldErrors.email}
             </p>
           )}
@@ -247,8 +245,7 @@ export function ContactForm() {
             placeholder="0300-1234567"
           />
           {fieldErrors.phone && touched.phone && (
-            <p className="mt-1.5 flex items-center gap-1 text-xs text-destructive">
-              <AlertCircle size={12} />
+            <p className="mt-1.5 text-xs text-destructive">
               {fieldErrors.phone}
             </p>
           )}
@@ -262,7 +259,7 @@ export function ContactForm() {
             id="message"
             name="message"
             required
-            rows={5}
+            rows={3}
             onBlur={(e) => handleBlur("message", e.target.value)}
             onChange={(e) => handleChange("message", e.target.value)}
             className={`input-animated mt-2 w-full resize-none rounded-lg border bg-background px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
@@ -273,8 +270,7 @@ export function ContactForm() {
             placeholder="What are you looking to build?"
           />
           {fieldErrors.message && touched.message && (
-            <p className="mt-1.5 flex items-center gap-1 text-xs text-destructive">
-              <AlertCircle size={12} />
+            <p className="mt-1.5 text-xs text-destructive">
               {fieldErrors.message}
             </p>
           )}
@@ -284,13 +280,16 @@ export function ContactForm() {
           <div
             role="alert"
             aria-live="polite"
-            className="rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+            className="flex items-start gap-2 rounded-lg border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive"
           >
-            {errorMessage}{" "}
-            <a href={`mailto:${personal.email}`} className="underline">
-              Email me instead
-            </a>
-            .
+            <AlertCircle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+            <span>
+              {errorMessage}{" "}
+              <a href={`mailto:${personal.email}`} className="underline">
+                Email me instead
+              </a>
+              .
+            </span>
           </div>
         ) : null}
 

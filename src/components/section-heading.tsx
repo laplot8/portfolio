@@ -12,7 +12,7 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("mb-8 md:mb-12", className)}>
+    <div className={cn("mb-6 md:mb-8", className)}>
       <div className="flex items-center gap-3">
         <span className="font-mono text-xs tracking-widest text-primary font-semibold uppercase">
           {index}

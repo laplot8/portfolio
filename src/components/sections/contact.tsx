@@ -22,9 +22,9 @@ const links = [
 
 export function Contact() {
   return (
-    <section id="contact" className="py-16 md:py-20">
+    <section id="contact" className="py-10 md:py-14">
       <div className="section-divider" />
-      <div className="container-px mx-auto max-w-6xl pt-10 md:pt-14">
+      <div className="container-px mx-auto max-w-6xl pt-6 md:pt-9">
         <SectionHeading
           index="05 — INITIATE CONTACT"
           title="Let's Build Something Great"
@@ -33,16 +33,16 @@ export function Contact() {
 
         {/* Master Unified Contact Container Box */}
         <Reveal>
-          <div className="mt-8 rounded-3xl border border-border-strong bg-[#0f0f16]/90 p-6 sm:p-10 shadow-2xl backdrop-blur-xl">
+          <div className="mt-6 rounded-3xl border border-border-strong bg-surface p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
             {/* Kinetic Editorial Statement */}
             <h2 className="gradient-text font-heading text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.08] mb-8">
               HAVE A PRODUCT IN MIND? LET&apos;S TALK.
             </h2>
 
-            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 items-start">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
               {/* Left Column: Location & Direct Channels */}
-              <div className="lg:col-span-5 space-y-4">
-                <div className="rounded-2xl border border-border bg-[#14141e] p-5">
+              <div className="lg:col-span-5 space-y-3">
+                <div className="rounded-2xl border border-border bg-slate-50 p-4">
                   <div className="flex items-center gap-2 font-mono text-xs text-primary uppercase">
                     <MapPin size={14} /> Location & Timezone
                   </div>
@@ -64,7 +64,7 @@ export function Contact() {
                       href={href}
                       target={href.startsWith("http") ? "_blank" : undefined}
                       rel={href.startsWith("http") ? "noreferrer" : undefined}
-                      className="group flex items-center justify-between rounded-xl border border-border bg-[#14141e] px-4 py-3.5 text-sm text-foreground/90 transition-all duration-300 hover:border-primary hover:text-primary hover:bg-[#181824]"
+                      className="group flex items-center justify-between rounded-xl border border-border bg-slate-50 px-4 py-3.5 text-sm text-foreground/90 transition-all duration-300 hover:border-primary hover:text-primary hover:bg-slate-100"
                     >
                       <div className="flex items-center gap-3">
                         <Icon size={16} className="text-primary shrink-0" />

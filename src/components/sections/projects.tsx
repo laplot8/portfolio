@@ -18,9 +18,9 @@ export function Projects() {
   const otherProjects = projects.filter((p) => p.slug !== "smartmart");
 
   return (
-    <section id="projects" className="py-16 md:py-20">
+    <section id="projects" className="py-10 md:py-14">
       <div className="section-divider" />
-      <div className="container-px mx-auto max-w-6xl pt-10 md:pt-14">
+      <div className="container-px mx-auto max-w-6xl pt-6 md:pt-9">
         <SectionHeading
           index="01 — FLAGSHIP SHOWCASE"
           title="Products I've Built & Shipped"
@@ -29,8 +29,8 @@ export function Projects() {
 
         {/* 🏆 FLAGSHIP CASE STUDY: SmartMart */}
         <Reveal>
-          <div className="glow-card overflow-hidden rounded-3xl border border-border-strong bg-[#0c0c10] p-5 sm:p-8 shadow-2xl">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
+          <div className="glow-card overflow-hidden rounded-3xl border border-border-strong bg-surface p-5 sm:p-6 shadow-2xl">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
               <div>
                 <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs text-primary font-medium">
                   FLAGSHIP PRODUCT · 2026 RELEASE
@@ -49,7 +49,7 @@ export function Projects() {
             </div>
 
             {/* SmartMart Interactive Device Display */}
-            <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+            <div className="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7">
                 <p className="text-lg leading-relaxed text-muted-foreground">
                   {smartMart.description}
@@ -109,8 +109,8 @@ export function Projects() {
         </Reveal>
 
         {/* 📦 SECONDARY PROJECTS GRID */}
-        <div className="mt-12">
-          <h3 className="font-mono text-xs tracking-wider text-muted-foreground uppercase mb-8">
+        <div className="mt-8">
+          <h3 className="font-mono text-xs tracking-wider text-muted-foreground uppercase mb-6">
             Other Notable Works & Case Studies
           </h3>
 
@@ -118,7 +118,7 @@ export function Projects() {
             {otherProjects.map((project, i) => (
               <Reveal key={project.slug} delay={i * 0.1} className="h-full">
                 <TiltCard maxTilt={6} className="h-full rounded-2xl">
-                  <div className="glow-card flex h-full flex-col rounded-2xl border border-border bg-surface p-5 transition-all hover:border-border-strong">
+                  <div className="glow-card flex h-full flex-col rounded-2xl border border-border bg-surface p-4 transition-all hover:border-border-strong">
                     <div className="flex items-center justify-between">
                       <span className="font-mono text-xs text-primary">
                         {project.year}

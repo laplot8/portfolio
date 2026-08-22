@@ -44,25 +44,25 @@ function buildEmailHtml({
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>New Portfolio Message</title>
 </head>
-<body style="margin:0;padding:0;background:#08080c;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#08080c;padding:40px 20px;">
+<body style="margin:0;padding:0;background:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="background:#f8fafc;padding:40px 20px;">
     <tr>
       <td align="center">
         <!-- Main Card -->
-        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#101016;border-radius:16px;border:1px solid rgba(255,255,255,0.08);overflow:hidden;">
+        <table role="presentation" width="600" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;width:100%;background:#ffffff;border-radius:16px;border:1px solid rgba(15,23,42,0.08);overflow:hidden;">
 
           <!-- Header -->
           <tr>
-            <td style="padding:32px 40px 24px;border-bottom:1px solid rgba(255,255,255,0.08);">
+            <td style="padding:32px 40px 24px;border-bottom:1px solid rgba(15,23,42,0.08);">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td>
-                    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#f5a524;"></span>
-                    <span style="font-size:16px;font-weight:700;color:#f3f3f6;margin-left:8px;letter-spacing:-0.5px;">Umar Azam</span>
-                    <span style="font-size:12px;color:#9494a3;margin-left:4px;">&middot; Portfolio</span>
+                    <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#d97706;"></span>
+                    <span style="font-size:16px;font-weight:700;color:#0f172a;margin-left:8px;letter-spacing:-0.5px;">Umar Azam</span>
+                    <span style="font-size:12px;color:#64748b;margin-left:4px;">&middot; Portfolio</span>
                   </td>
                   <td align="right">
-                    <span style="display:inline-block;padding:4px 12px;border-radius:20px;background:rgba(245,165,36,0.1);border:1px solid rgba(245,165,36,0.3);font-size:11px;color:#f5a524;font-weight:600;">NEW MESSAGE</span>
+                    <span style="display:inline-block;padding:4px 12px;border-radius:20px;background:rgba(217,119,6,0.1);border:1px solid rgba(217,119,6,0.3);font-size:11px;color:#d97706;font-weight:600;">NEW MESSAGE</span>
                   </td>
                 </tr>
               </table>
@@ -76,22 +76,22 @@ function buildEmailHtml({
                 <tr>
                   <!-- Avatar -->
                   <td width="56" valign="top">
-                    <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#f5a524,#2dd4bf);display:flex;align-items:center;justify-content:center;">
-                      <span style="font-size:20px;font-weight:700;color:#08080c;line-height:48px;text-align:center;width:48px;">${name.charAt(0).toUpperCase()}</span>
+                    <div style="width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,#d97706,#0d9488);display:flex;align-items:center;justify-content:center;">
+                      <span style="font-size:20px;font-weight:700;color:#ffffff;line-height:48px;text-align:center;width:48px;">${name.charAt(0).toUpperCase()}</span>
                     </div>
                   </td>
                   <!-- Name & Email -->
                   <td valign="top" style="padding-left:16px;">
-                    <p style="margin:0;font-size:18px;font-weight:700;color:#f3f3f6;letter-spacing:-0.3px;">${escapeHtml(name)}</p>
-                    <p style="margin:4px 0 0;font-size:13px;color:#9494a3;">
-                      <a href="mailto:${escapeHtml(email)}" style="color:#f5a524;text-decoration:none;">${escapeHtml(email)}</a>
-                      <span style="margin:0 6px;color:#9494a3;">&middot;</span>
-                      <a href="tel:${escapeHtml(phone).replace(/\s/g, "")}" style="color:#f5a524;text-decoration:none;">${escapeHtml(phone)}</a>
+                    <p style="margin:0;font-size:18px;font-weight:700;color:#0f172a;letter-spacing:-0.3px;">${escapeHtml(name)}</p>
+                    <p style="margin:4px 0 0;font-size:13px;color:#64748b;">
+                      <a href="mailto:${escapeHtml(email)}" style="color:#d97706;text-decoration:none;">${escapeHtml(email)}</a>
+                      <span style="margin:0 6px;color:#64748b;">&middot;</span>
+                      <a href="tel:${escapeHtml(phone).replace(/\s/g, "")}" style="color:#d97706;text-decoration:none;">${escapeHtml(phone)}</a>
                     </p>
                   </td>
                   <!-- Timestamp -->
                   <td valign="top" align="right">
-                    <p style="margin:0;font-size:11px;color:#9494a3;font-family:monospace;">${timestamp}</p>
+                    <p style="margin:0;font-size:11px;color:#64748b;font-family:monospace;">${timestamp}</p>
                   </td>
                 </tr>
               </table>
@@ -101,16 +101,16 @@ function buildEmailHtml({
           <!-- Divider -->
           <tr>
             <td style="padding:24px 40px 0;">
-              <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12) 30%,rgba(245,165,36,0.4) 50%,rgba(255,255,255,0.12) 70%,transparent);"></div>
+              <div style="height:1px;background:linear-gradient(90deg,transparent,rgba(15,23,42,0.08) 30%,rgba(217,119,6,0.4) 50%,rgba(15,23,42,0.08) 70%,transparent);"></div>
             </td>
           </tr>
 
           <!-- Message -->
           <tr>
             <td style="padding:24px 40px;">
-              <p style="margin:0 0 8px;font-size:11px;color:#f5a524;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;font-family:monospace;">MESSAGE</p>
-              <div style="padding:20px 24px;background:#08080c;border-radius:12px;border:1px solid rgba(255,255,255,0.06);">
-                <p style="margin:0;font-size:15px;color:#f3f3f6;line-height:1.7;white-space:pre-wrap;">${escapeHtml(message)}</p>
+              <p style="margin:0 0 8px;font-size:11px;color:#d97706;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;font-family:monospace;">MESSAGE</p>
+              <div style="padding:20px 24px;background:#f8fafc;border-radius:12px;border:1px solid rgba(15,23,42,0.08);">
+                <p style="margin:0;font-size:15px;color:#0f172a;line-height:1.7;white-space:pre-wrap;">${escapeHtml(message)}</p>
               </div>
             </td>
           </tr>
@@ -122,38 +122,38 @@ function buildEmailHtml({
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:440px;margin:0 auto;">
                 <tr>
                   <td align="center" style="padding-bottom:10px;">
-                    <a href="${replyToEmail}" target="_blank" style="display:inline-block;padding:12px 28px;background:#f5a524;color:#08080c;font-size:14px;font-weight:700;text-decoration:none;border-radius:50px;letter-spacing:-0.2px;min-width:160px;">
+                    <a href="${replyToEmail}" target="_blank" style="display:inline-block;padding:12px 28px;background:#d97706;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;border-radius:50px;letter-spacing:-0.2px;min-width:160px;">
                       Reply via Email
                     </a>
                   </td>
                 </tr>
                 <tr>
                   <td align="center" style="padding-top:2px;">
-                    <a href="${replyToPhone}" style="display:inline-block;padding:12px 28px;background:#1a1a24;color:#f3f3f6;font-size:14px;font-weight:600;text-decoration:none;border-radius:50px;border:1px solid rgba(255,255,255,0.12);min-width:160px;">
+                    <a href="${replyToPhone}" style="display:inline-block;padding:12px 28px;background:#ffffff;color:#0f172a;font-size:14px;font-weight:600;text-decoration:none;border-radius:50px;border:1px solid rgba(15,23,42,0.14);min-width:160px;">
                       Reply via Phone
                     </a>
                   </td>
                 </tr>
               </table>
-              <p style="margin:16px 0 0;font-size:12px;color:#9494a3;">
+              <p style="margin:16px 0 0;font-size:12px;color:#64748b;">
                 Or reply directly to
-                <a href="mailto:${escapeHtml(email)}" style="color:#f5a524;text-decoration:none;">${escapeHtml(email)}</a>
+                <a href="mailto:${escapeHtml(email)}" style="color:#d97706;text-decoration:none;">${escapeHtml(email)}</a>
               </p>
             </td>
           </tr>
 
           <!-- Footer -->
           <tr>
-            <td style="padding:20px 40px;border-top:1px solid rgba(255,255,255,0.08);background:#0c0c10;">
+            <td style="padding:20px 40px;border-top:1px solid rgba(15,23,42,0.08);background:#f8fafc;">
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0">
                 <tr>
                   <td>
-                    <p style="margin:0;font-size:11px;color:#9494a3;font-family:monospace;">
+                    <p style="margin:0;font-size:11px;color:#64748b;font-family:monospace;">
                       Sent via umarazam.vercel.app &middot; Portfolio Contact Form
                     </p>
                   </td>
                   <td align="right">
-                    <p style="margin:0;font-size:11px;color:#9494a3;font-family:monospace;">
+                    <p style="margin:0;font-size:11px;color:#64748b;font-family:monospace;">
                       Gujranwala, PK &middot; PKT (UTC+5)
                     </p>
                   </td>

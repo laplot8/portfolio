@@ -4,10 +4,10 @@ import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-border bg-[#08080c]">
-      <div className="container-px mx-auto max-w-6xl py-12">
+    <footer className="relative border-t border-border bg-slate-100/60">
+      <div className="container-px mx-auto max-w-6xl py-10">
         {/* Back to top CTA */}
-        <div className="mb-10 flex justify-center">
+        <div className="mb-8 flex justify-center">
           <a
             href="#top"
             className="group inline-flex items-center gap-2 rounded-full border border-border-strong bg-surface px-6 py-2.5 font-mono text-xs text-muted-foreground transition-all duration-300 hover:border-primary hover:text-primary hover:-translate-y-0.5"
@@ -17,7 +17,7 @@ export function Footer() {
           </a>
         </div>
 
-        <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between border-b border-border pb-8">
+        <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between border-b border-border pb-6">
           <a href="#top" className="font-heading text-xl font-bold text-foreground">
             {personal.name}<span className="text-primary">.</span>
           </a>
@@ -57,7 +57,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-between text-xs font-mono text-muted-foreground">
+        <div className="mt-6 flex flex-col items-center gap-3 sm:flex-row sm:justify-between text-xs font-mono text-muted-foreground">
           <p suppressHydrationWarning>
             &copy; {new Date().getFullYear()} {personal.name} · Gujranwala, PK
           </p>

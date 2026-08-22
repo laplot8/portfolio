@@ -17,9 +17,9 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#0a0a0d",
+          background: "#f8fafc",
           backgroundImage:
-            "linear-gradient(to bottom right, #131318 0%, #0a0a0d 55%, #0a0a0d 100%)",
+            "linear-gradient(to bottom right, #ffffff 0%, #f8fafc 55%, #f1f5f9 100%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -39,7 +39,7 @@ export default function Image() {
               background: "#22c55e",
             }}
           />
-          <div style={{ fontSize: 22, color: "#9b9ba5", letterSpacing: 1 }}>
+          <div style={{ fontSize: 22, color: "#64748b", letterSpacing: 1 }}>
             {personal.availability}
           </div>
         </div>
@@ -49,12 +49,12 @@ export default function Image() {
             display: "flex",
             fontSize: 96,
             fontWeight: 700,
-            color: "#f5f5f1",
+            color: "#0f172a",
             lineHeight: 1.05,
           }}
         >
           {personal.name}
-          <span style={{ color: "#f5a524" }}>.</span>
+          <span style={{ color: "#d97706" }}>.</span>
         </div>
 
         <div
@@ -62,7 +62,7 @@ export default function Image() {
             display: "flex",
             marginTop: 20,
             fontSize: 38,
-            color: "#f5a524",
+            color: "#d97706",
           }}
         >
           {personal.role}
@@ -73,7 +73,7 @@ export default function Image() {
             display: "flex",
             marginTop: 28,
             fontSize: 24,
-            color: "#9b9ba5",
+            color: "#64748b",
             maxWidth: 900,
           }}
         >

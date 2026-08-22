@@ -49,7 +49,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
-            className="relative z-10 max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-border-strong bg-[#0d0d12] p-6 shadow-2xl sm:p-10"
+            className="relative z-10 max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-3xl border border-border-strong bg-white p-5 shadow-2xl sm:p-8"
           >
             {/* Close Button */}
             <button
@@ -80,13 +80,13 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </p>
 
             {/* Interactive Mockup Component */}
-            <div className="mt-8">
+            <div className="mt-6">
               <ProjectMockup slug={project.slug} />
             </div>
 
             {/* App Screenshots Grid (if present) */}
             {project.screenshots && project.screenshots.length > 0 && (
-              <div className="mt-8">
+              <div className="mt-6">
                 <h3 className="flex items-center gap-2 font-mono text-xs tracking-wider text-primary uppercase mb-4">
                   <Layers size={14} /> Application Screenshots & Workflows ({project.screenshots.length})
                 </h3>
@@ -96,14 +96,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       key={s.path}
                       type="button"
                       onClick={() => setSelectedImage(s)}
-                      className="group relative aspect-[9/20] overflow-hidden rounded-xl border border-border bg-surface shadow-md transition-all hover:border-primary hover:scale-105"
+                      className="group relative aspect-[720/1522] overflow-hidden rounded-xl border border-border bg-surface shadow-md transition-all hover:border-primary hover:scale-105"
                     >
                       <Image
                         src={s.path}
                         alt={s.title}
                         fill
                         sizes="160px"
-                        className="object-contain object-top"
+                        className="object-cover object-top"
                       />
                       <div className="absolute inset-0 bg-black/60 opacity-0 transition-opacity group-hover:opacity-100 flex flex-col items-center justify-center p-2 text-center text-[10px] font-mono text-white">
                         <span className="font-semibold text-primary">{s.category}</span>
@@ -116,7 +116,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             )}
 
             {/* Detailed Content */}
-            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-12">
+            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-12">
               <div className="space-y-6 md:col-span-7">
                 <div>
                   <h3 className="font-mono text-xs tracking-wider text-primary uppercase">
@@ -251,7 +251,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
           {/* Fullscreen Image Preview Zoom Lightbox */}
           {selectedImage && (
-            <div className="fixed inset-0 z-60 flex flex-col items-center justify-center bg-black/90 p-4" onClick={() => setSelectedImage(null)}>
+            <div className="fixed inset-0 z-[60] flex flex-col items-center justify-center bg-black/90 p-4" onClick={() => setSelectedImage(null)}>
               <div className="relative h-full max-h-[80vh] w-full max-w-sm">
                 <Image
                   src={selectedImage.path}

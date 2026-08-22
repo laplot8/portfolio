@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import {
   ShieldCheck,
@@ -27,7 +27,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
     "screens" | "rbac" | "analytics" | "cicd"
   >("screens");
   const [categoryFilter, setCategoryFilter] = useState<
-    "All" | "Customer" | "Seller" | "Admin" | "Email & Auth"
+    "All" | "Customer" | "Admin" | "Email & Auth"
   >("All");
   const [activeImageIndex, setActiveImageIndex] = useState(0);
 
@@ -53,11 +53,23 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
     );
   };
 
+  useEffect(() => {
+    if (smartMartTab !== "screens" || filteredScreenshots.length <= 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const id = setInterval(() => {
+      setActiveImageIndex((prev) =>
+        prev === filteredScreenshots.length - 1 ? 0 : prev + 1
+      );
+    }, 3000);
+    return () => clearInterval(id);
+  }, [smartMartTab, categoryFilter, filteredScreenshots.length]);
+
   if (slug === "smartmart") {
     return (
-      <div className={`relative w-full overflow-hidden rounded-2xl border border-border-strong bg-[#0f0f14] shadow-2xl ${className}`}>
+      <div className={`relative w-full overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl ${className}`}>
         {/* Device Header Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-[#16161f] px-4 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-slate-100/70 px-3 py-2">
           <div className="flex items-center gap-2">
             <span className="h-2.5 w-2.5 rounded-full bg-destructive/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-primary/80" />
@@ -121,12 +133,12 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
         </div>
 
         {/* Dynamic Display Area */}
-        <div className="min-h-[400px] p-4 sm:p-6 flex flex-col justify-center">
+        <div className="min-h-[360px] p-3 sm:p-5 flex flex-col justify-center">
           {smartMartTab === "screens" && (
             <div className="space-y-4">
               {/* Category Filter Pills */}
               <div className="flex flex-wrap items-center justify-center gap-1.5 pb-1">
-                {(["All", "Customer", "Seller", "Admin", "Email & Auth"] as const).map((cat) => (
+                {(["All", "Customer", "Admin", "Email & Auth"] as const).map((cat) => (
                   <button
                     key={cat}
                     type="button"
@@ -146,7 +158,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
               </div>
 
               {/* Android Sleek Clean Frame (Bezel-less Screen Display) */}
-              <div className="relative mx-auto w-full max-w-[270px] rounded-[28px] border-[5px] border-[#252533] bg-black shadow-2xl overflow-hidden aspect-[9/20]">
+              <div className="relative mx-auto w-full max-w-[270px] rounded-[28px] border-[5px] border-[#252533] bg-black shadow-2xl overflow-hidden aspect-[720/1522]">
                 {/* Screenshot Image */}
                 {currentScreenshot && (
                   <div className="relative h-full w-full">
@@ -156,7 +168,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
                       fill
                       sizes="(max-width: 640px) 270px, 320px"
                       quality={80}
-                      className="object-contain object-top"
+                      className="object-cover object-top"
                     />
                   </div>
                 )}
@@ -298,25 +310,25 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
           )}
 
           {smartMartTab === "cicd" && (
-            <div className="rounded-xl border border-border bg-[#09090c] p-4 font-mono text-xs text-foreground">
-              <div className="flex items-center gap-2 border-b border-border pb-2 text-muted-foreground">
+            <div className="rounded-xl border border-border bg-slate-900 p-4 font-mono text-xs text-slate-100">
+              <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-slate-400">
                 <Terminal size={14} className="text-primary" />
                 <span>GitHub Actions · Android Release Build Log</span>
               </div>
-              <div className="mt-3 space-y-1.5 text-muted-foreground text-[11px]">
-                <p className="text-success">
+              <div className="mt-3 space-y-1.5 text-slate-300 text-[11px]">
+                <p className="text-emerald-400">
                   ✓ [1/5] Checkout repository (main@master)
                 </p>
-                <p className="text-success">
+                <p className="text-emerald-400">
                   ✓ [2/5] Setup Node.js 22 & React Native bare CLI 0.86
                 </p>
-                <p className="text-success">
+                <p className="text-emerald-400">
                   ✓ [3/5] Execute Jest & Supertest suites (76 backend + 34 frontend passed)
                 </p>
-                <p className="text-success">
+                <p className="text-emerald-400">
                   ✓ [4/5] Gradle assembleRelease & keystore sign (upload-keystore.jks)
                 </p>
-                <p className="text-primary font-bold">
+                <p className="text-amber-400 font-bold">
                   ➔ [5/5] Artifact generated: SmartMart-v1.0.4-release.apk (Production Signed)
                 </p>
               </div>
@@ -329,7 +341,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
 
   if (slug === "pharmacy-pos") {
     return (
-      <div className={`overflow-hidden rounded-2xl border border-border-strong bg-[#0f0f14] p-4 shadow-xl ${className}`}>
+      <div className={`overflow-hidden rounded-2xl border border-border-strong bg-surface p-4 shadow-xl ${className}`}>
         <div className="flex items-center justify-between border-b border-border pb-3">
           <div className="flex items-center gap-2">
             <Server size={16} className="text-primary" />
@@ -361,7 +373,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
 
   if (slug === "aps-school-college") {
     return (
-      <div className={`overflow-hidden rounded-2xl border border-border-strong bg-[#0f0f14] p-4 shadow-xl ${className}`}>
+      <div className={`overflow-hidden rounded-2xl border border-border-strong bg-surface p-4 shadow-xl ${className}`}>
         <div className="flex items-center justify-between border-b border-border pb-3">
           <span className="font-mono text-xs font-semibold text-foreground">
             APS School & College Kharian Portal
@@ -382,7 +394,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
 
   if (slug === "foodonroute") {
     return (
-      <div className={`overflow-hidden rounded-2xl border border-border-strong bg-[#0f0f14] p-4 shadow-xl ${className}`}>
+      <div className={`overflow-hidden rounded-2xl border border-border-strong bg-surface p-4 shadow-xl ${className}`}>
         <div className="flex items-center justify-between border-b border-border pb-3">
           <div className="flex items-center gap-2">
             <MapPin size={16} className="text-secondary" />

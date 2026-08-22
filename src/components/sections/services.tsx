@@ -7,22 +7,22 @@ const serviceIcons = [Smartphone, Globe, Server, Bot];
 
 export function Services() {
   return (
-    <section id="services" className="py-16 md:py-20">
+    <section id="services" className="py-10 md:py-14">
       <div className="section-divider" />
-      <div className="container-px mx-auto max-w-6xl pt-10 md:pt-14">
+      <div className="container-px mx-auto max-w-6xl pt-6 md:pt-9">
         <SectionHeading
           index="04 — WHAT I BUILD"
           title="Services & Capabilities"
           description="Tailored engineering services for startups, agencies, and contract projects."
         />
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {services.map((service, i) => {
             const Icon = serviceIcons[i % serviceIcons.length];
             return (
               <Reveal key={service.title} delay={i * 0.08}>
-                <div className="group relative overflow-hidden rounded-3xl border border-border bg-[#0c0c10] p-5 sm:p-6 transition-all duration-300 hover:border-primary hover:bg-[#12121a]">
-                  <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="group relative overflow-hidden rounded-3xl border border-border bg-surface p-4 sm:p-5 transition-all duration-300 hover:border-primary hover:bg-slate-100/80 shadow-md">
+                  <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-start gap-4 sm:items-center">
                       <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-border bg-surface text-primary transition-colors group-hover:border-primary group-hover:bg-primary/10">
                         <Icon size={22} />
