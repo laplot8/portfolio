@@ -1,6 +1,6 @@
 import { ArrowUp, Heart } from "lucide-react";
 import { nav, personal } from "@/lib/data";
-import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
+import { GithubIcon, LinkedinIcon, FacebookIcon } from "@/components/icons/brand-icons";
 
 export function Footer() {
   return (
@@ -53,6 +53,15 @@ export function Footer() {
               className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
             >
               <LinkedinIcon size={17} />
+            </a>
+            <a
+              href={personal.facebook}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary"
+            >
+              <FacebookIcon size={17} />
             </a>
           </div>
         </div>

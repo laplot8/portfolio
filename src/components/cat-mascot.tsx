@@ -581,6 +581,10 @@ export function CatMascot() {
 
   // --- 6. Pointer Pick-Up / Drag & Drop Handler ---
   const handlePointerDown = (e: React.PointerEvent) => {
+    const isTouchDevice =
+      typeof window !== "undefined" &&
+      ("ontouchstart" in window || navigator.maxTouchPoints > 0);
+    if (isTouchDevice) return;
     e.preventDefault();
     if (isMinimized) return;
 

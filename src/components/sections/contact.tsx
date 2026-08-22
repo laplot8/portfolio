@@ -3,15 +3,20 @@ import { personal } from "@/lib/data";
 import { SectionHeading } from "@/components/section-heading";
 import { Reveal } from "@/components/reveal";
 import { ContactForm } from "@/components/contact-form";
-import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
+import { GithubIcon, LinkedinIcon, FacebookIcon } from "@/components/icons/brand-icons";
 
 const links = [
   { label: personal.email, href: `mailto:${personal.email}`, icon: Mail },
   { label: personal.phone, href: `tel:${personal.phone}`, icon: Phone },
   {
-    label: "linkedin.com/in/umar-azam",
+    label: "linkedin.com/in/umarazamdev",
     href: personal.linkedin,
     icon: LinkedinIcon,
+  },
+  {
+    label: "facebook.com/umarazamdev",
+    href: personal.facebook,
+    icon: FacebookIcon,
   },
   {
     label: `github.com/${personal.githubUsername}`,

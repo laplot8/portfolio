@@ -161,7 +161,7 @@ const jsonLdGraph = {
         "@type": "Organization",
         name: "Technic Mentors",
       },
-      sameAs: [personal.linkedin, personal.github],
+      sameAs: [personal.linkedin, personal.github, personal.facebook],
       areaServed: [
         { "@type": "City", name: "Gujranwala" },
         { "@type": "AdministrativeArea", name: "Punjab" },
@@ -356,7 +356,7 @@ const jsonLdGraph = {
       ],
       founder: { "@id": `${siteUrl}/#person` },
       employee: { "@id": `${siteUrl}/#person` },
-      sameAs: [personal.linkedin, personal.github],
+      sameAs: [personal.linkedin, personal.github, personal.facebook],
       makesOffer: { "@id": `${siteUrl}/#services` },
     },
     {
