@@ -238,9 +238,14 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                       </Button>
                     )}
                     {project.repoPrivate && (
-                      <div className="flex items-center justify-center gap-2 rounded-full border border-border bg-surface-2 py-2 text-xs font-mono text-muted-foreground">
-                        <Lock size={13} />
-                        Source Private — Available on Request
+                      <div className="flex items-center justify-center gap-2 rounded-xl border border-border bg-surface-2 px-4 py-2.5 text-xs font-mono text-muted-foreground">
+                        <Lock size={13} className="shrink-0 text-muted-foreground" />
+                        <span className="text-center leading-tight">
+                          <span className="block font-semibold text-foreground">
+                            Source Private
+                          </span>
+                          <span className="block text-[10px]">Available on Request</span>
+                        </span>
                       </div>
                     )}
                   </div>
