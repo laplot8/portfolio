@@ -1,3 +1,5 @@
+"use client";
+
 import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
 import { personal } from "@/lib/data";
 import { SectionHeading } from "@/components/section-heading";
@@ -26,6 +28,16 @@ const links = [
 ];
 
 export function Contact() {
+  const handleTalkClick = () => {
+    const nameField = document.getElementById(
+      "name"
+    ) as HTMLInputElement | null;
+    if (nameField) {
+      nameField.scrollIntoView({ behavior: "smooth", block: "center" });
+      window.setTimeout(() => nameField.focus({ preventScroll: true }), 600);
+    }
+  };
+
   return (
     <section id="contact" className="py-10 md:py-14">
       <div className="section-divider" />
@@ -40,7 +52,18 @@ export function Contact() {
         <Reveal>
           <div className="mt-6 rounded-3xl border border-border-strong bg-surface p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
             {/* Kinetic Editorial Statement */}
-            <h2 className="gradient-text font-heading text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl leading-[1.08] mb-8">
+            <h2
+              role="button"
+              tabIndex={0}
+              onClick={handleTalkClick}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleTalkClick();
+                }
+              }}
+              className="gradient-text cursor-pointer font-heading text-3xl font-extrabold tracking-tight transition-opacity hover:opacity-80 sm:text-5xl lg:text-6xl leading-[1.08] mb-8"
+            >
               HAVE A PRODUCT IN MIND? LET&apos;S TALK.
             </h2>
 
