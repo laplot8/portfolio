@@ -92,7 +92,7 @@ export function Hero() {
           initial={{ opacity: 0, y: 25 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-5 font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-7xl leading-[1.05]"
+          className="mt-5 font-heading text-2xl font-extrabold tracking-tight text-foreground whitespace-nowrap sm:text-5xl lg:text-7xl leading-[1.05]"
         >
           <span className="gradient-text">{headlineText}</span>
           <span
@@ -115,8 +115,8 @@ export function Hero() {
 
             {/* CTAs */}
             <div className="mt-4 flex flex-wrap gap-4">
-              <Magnetic strength={0.25}>
-                <Button asChild size="lg" className="rounded-full px-8">
+              <Magnetic strength={0.25} className="flex-1">
+                <Button asChild size="lg" className="w-full justify-center rounded-full px-8">
                   <a href="#projects">
                     View Flagship Projects
                     <ArrowUpRight size={18} />
@@ -124,8 +124,8 @@ export function Hero() {
                 </Button>
               </Magnetic>
 
-              <Magnetic strength={0.25}>
-                <Button asChild size="lg" variant="outline" className="rounded-full px-8">
+              <Magnetic strength={0.25} className="flex-1">
+                <Button asChild size="lg" variant="outline" className="w-full justify-center rounded-full px-8">
                   <a href={personal.resumeUrl} download>
                     Download Resume
                     <Download size={18} />

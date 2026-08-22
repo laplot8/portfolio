@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: currentDate,
       changeFrequency: "weekly",
       priority: 1.0,
+      images: [`${siteUrl}/profile.jpg`, `${siteUrl}/opengraph-image`],
     },
     {
       url: `${siteUrl}/#projects`,

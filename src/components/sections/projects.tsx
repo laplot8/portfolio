@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { ArrowUpRight, Eye, CheckCircle2 } from "lucide-react";
 import { projects, type Project } from "@/lib/data";
 import { SectionHeading } from "@/components/section-heading";
@@ -17,6 +17,10 @@ export function Projects() {
   const smartMart = projects.find((p) => p.slug === "smartmart")!;
   const otherProjects = projects.filter((p) => p.slug !== "smartmart");
 
+  useEffect(() => {
+    window.dispatchEvent(new Event(selectedProject ? "cat:hide" : "cat:show"));
+  }, [selectedProject]);
+
   return (
     <section id="projects" className="py-10 md:py-14">
       <div className="section-divider" />
@@ -30,9 +34,9 @@ export function Projects() {
         {/* 🏆 FLAGSHIP CASE STUDY: SmartMart */}
         <Reveal>
           <div className="glow-card overflow-hidden rounded-3xl border border-border-strong bg-surface p-5 sm:p-6 shadow-2xl">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-5">
-              <div>
-                <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs text-primary font-medium">
+            <div className="flex flex-col items-start justify-between gap-4 border-b border-border pb-5 sm:flex-row sm:items-center">
+              <div className="min-w-0">
+                <span className="inline-block max-w-full rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs text-primary font-medium">
                   FLAGSHIP PRODUCT · 2026 RELEASE
                 </span>
                 <h3 className="mt-2 font-heading text-3xl font-bold sm:text-4xl text-foreground">
@@ -42,7 +46,7 @@ export function Projects() {
               <Button
                 type="button"
                 onClick={() => setSelectedProject(smartMart)}
-                className="rounded-full font-mono text-xs"
+                className="w-full rounded-full font-mono text-xs sm:w-auto"
               >
                 Inspect Case Study <Eye size={14} />
               </Button>

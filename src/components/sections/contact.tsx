@@ -66,7 +66,7 @@ export function Contact() {
                       rel={href.startsWith("http") ? "noreferrer" : undefined}
                       className="group flex items-center justify-between rounded-xl border border-border bg-slate-50 px-4 py-3.5 text-sm text-foreground/90 transition-all duration-300 hover:border-primary hover:text-primary hover:bg-slate-100"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <Icon size={16} className="text-primary shrink-0" />
                         <span className="font-mono text-xs sm:text-sm truncate">{label}</span>
                       </div>

@@ -267,6 +267,18 @@ export function CatMascot() {
   }));
   const [isBubbleOpen, setIsBubbleOpen] = useState(true);
   const [isMinimized, setIsMinimized] = useState(false);
+  const [isHiddenByModal, setIsHiddenByModal] = useState(false);
+
+  useEffect(() => {
+    const hide = () => setIsHiddenByModal(true);
+    const show = () => setIsHiddenByModal(false);
+    window.addEventListener("cat:hide", hide);
+    window.addEventListener("cat:show", show);
+    return () => {
+      window.removeEventListener("cat:hide", hide);
+      window.removeEventListener("cat:show", show);
+    };
+  }, []);
   const [showParticle, setShowParticle] = useState<"heart" | "zap" | "angry" | null>(null);
 
   // Cycle & Corner Sleep Tracking Refs
@@ -940,6 +952,8 @@ export function CatMascot() {
     }
   };
 
+  if (isHiddenByModal) return null;
+
   if (isMinimized) {
     return (
       <motion.button
@@ -1065,7 +1079,7 @@ export function CatMascot() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -4, scale: 0.92 }}
               transition={{ duration: 0.2 }}
-              className={`pointer-events-auto absolute bottom-full mb-1.5 z-[9999] max-w-[calc(100vw-28px)] w-36 sm:w-44 rounded-xl border border-[#d97706]/40 bg-white/95 p-1.5 shadow-[0_8px_24px_rgba(217,119,6,0.15)] backdrop-blur-md ${bubblePosClass}`}
+              className={`pointer-events-auto absolute bottom-full mb-1.5 z-[9999] max-w-[calc(100vw-28px)] w-auto rounded-xl border border-[#d97706]/40 bg-white/95 p-1.5 shadow-[0_8px_24px_rgba(217,119,6,0.15)] backdrop-blur-md ${bubblePosClass}`}
             >
               <div className="flex items-center gap-1.5 py-0.5 min-h-[20px]">
                 <Sparkles size={13} className="text-[#d97706] shrink-0" />
@@ -1080,7 +1094,7 @@ export function CatMascot() {
                       <span>Play Yarn Ball!</span>
                     </button>
                   ) : (
-                    <p className="text-[11px] font-semibold text-slate-900 leading-snug">
+                    <p className="text-[10px] font-semibold text-slate-900 leading-snug sm:text-[11px]">
                       {message.text}
                     </p>
                   )}

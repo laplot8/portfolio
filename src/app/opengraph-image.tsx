@@ -79,6 +79,18 @@ export default function Image() {
         >
           {personal.tagline}
         </div>
+
+        <div
+          style={{
+            display: "flex",
+            marginTop: 18,
+            fontSize: 22,
+            color: "#94a3b8",
+            maxWidth: 900,
+          }}
+        >
+          {personal.location} · React Native · Node.js · Next.js
+        </div>
       </div>
     ),
     { ...size }

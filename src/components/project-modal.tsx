@@ -62,7 +62,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             </button>
 
             {/* Header Badge & Year */}
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 pr-12 sm:gap-3">
               <span className="rounded-full border border-primary/40 bg-primary/10 px-3 py-1 font-mono text-xs text-primary font-semibold">
                 CASE STUDY · {project.year}
               </span>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import {
   ShieldCheck,
@@ -30,6 +30,23 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
     "All" | "Customer" | "Admin" | "Email & Auth"
   >("All");
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const [isInView, setIsInView] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      setIsInView(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsInView(entry.isIntersecting),
+      { threshold: 0.25 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const smartMart = projects.find((p) => p.slug === "smartmart");
   const screenshots = smartMart?.screenshots ?? [];
@@ -54,6 +71,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
   };
 
   useEffect(() => {
+    if (!isInView) return;
     if (smartMartTab !== "screens" || filteredScreenshots.length <= 1) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -63,11 +81,11 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
       );
     }, 3000);
     return () => clearInterval(id);
-  }, [smartMartTab, categoryFilter, filteredScreenshots.length]);
+  }, [isInView, smartMartTab, categoryFilter, filteredScreenshots.length]);
 
   if (slug === "smartmart") {
     return (
-      <div className={`relative w-full overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl ${className}`}>
+      <div ref={rootRef} className={`relative w-full overflow-hidden rounded-2xl border border-border-strong bg-surface shadow-2xl ${className}`}>
         {/* Device Header Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-slate-100/70 px-3 py-2">
           <div className="flex items-center gap-2">
@@ -206,40 +224,40 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
           {smartMartTab === "rbac" && (
             <div className="space-y-4">
               <div className="rounded-xl border border-border bg-surface p-4">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                   <span className="font-mono text-xs text-primary font-semibold">
                     ROLE BASED ACCESS CONTROL (RBAC) ARCHITECTURE
                   </span>
-                  <span className="rounded-full bg-success/10 px-2 py-0.5 font-mono text-[10px] text-success">
+                  <span className="block max-w-full rounded-full bg-success/10 px-2 py-0.5 text-center font-mono text-[10px] leading-tight text-success">
                     JWT Validated (15m Access / 7d Refresh)
                   </span>
                 </div>
-                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-                  <div className="rounded-lg border border-border bg-surface-2 p-3">
+                <div className="mt-4 grid grid-cols-1 items-stretch gap-3 sm:grid-cols-3">
+                  <div className="flex h-full flex-col rounded-lg border border-border bg-surface-2 p-3">
                     <span className="font-mono text-xs text-secondary font-bold">
                       CUSTOMER ROLE
                     </span>
-                    <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+                    <ul className="mt-2 space-y-1 break-words text-xs text-muted-foreground">
                       <li>• Browse & Search Marketplace</li>
                       <li>• Cart, Coupons & Checkout</li>
                       <li>• Order Tracking & Refunds</li>
                     </ul>
                   </div>
-                  <div className="rounded-lg border border-border bg-surface-2 p-3">
+                  <div className="flex h-full flex-col rounded-lg border border-border bg-surface-2 p-3">
                     <span className="font-mono text-xs text-primary font-bold">
                       SELLER ROLE
                     </span>
-                    <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+                    <ul className="mt-2 space-y-1 break-words text-xs text-muted-foreground">
                       <li>• Per-color Variant Inventory</li>
                       <li>• Order Fulfillment</li>
                       <li>• Withdrawal & Held Balances</li>
                     </ul>
                   </div>
-                  <div className="rounded-lg border border-border bg-surface-2 p-3">
+                  <div className="flex h-full flex-col rounded-lg border border-border bg-surface-2 p-3">
                     <span className="font-mono text-xs text-destructive font-bold">
                       ADMIN ROLE
                     </span>
-                    <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+                    <ul className="mt-2 space-y-1 break-words text-xs text-muted-foreground">
                       <li>• Platform Moderation</li>
                       <li>• Approve Refunds/Withdrawals</li>
                       <li>• Report Resolution & Broadcasts</li>
@@ -252,7 +270,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
 
           {smartMartTab === "analytics" && (
             <div className="space-y-4">
-              <div className="grid grid-cols-3 gap-3">
+              <div className="hidden gap-3 sm:grid sm:grid-cols-3">
                 <div className="rounded-xl border border-border bg-surface p-3">
                   <p className="text-[11px] text-muted-foreground">
                     Total Revenue Tracked
@@ -290,7 +308,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
 
               {/* Chart Bar */}
               <div className="rounded-xl border border-border bg-surface p-4">
-                <div className="flex items-center justify-between text-xs text-muted-foreground mb-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground mb-3">
                   <span>MongoDB Atomic Operations & Sales Stream</span>
                   <span className="font-mono text-primary">Node.js 22 Engine</span>
                 </div>
