@@ -52,19 +52,14 @@ export function Contact() {
         <Reveal>
           <div className="mt-6 rounded-3xl border border-border-strong bg-surface p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
             {/* Kinetic Editorial Statement */}
-            <h2
-              role="button"
-              tabIndex={0}
-              onClick={handleTalkClick}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  handleTalkClick();
-                }
-              }}
-              className="gradient-text cursor-pointer font-heading text-3xl font-extrabold tracking-tight transition-opacity hover:opacity-80 sm:text-5xl lg:text-6xl leading-[1.08] mb-8"
-            >
-              HAVE A PRODUCT IN MIND? LET&apos;S TALK.
+            <h2 className="mb-8">
+              <button
+                type="button"
+                onClick={handleTalkClick}
+                className="gradient-text block w-full cursor-pointer text-left font-heading text-3xl font-extrabold tracking-tight transition-opacity hover:opacity-80 sm:text-5xl lg:text-6xl leading-[1.08]"
+              >
+                HAVE A PRODUCT IN MIND? LET&apos;S TALK.
+              </button>
             </h2>
 
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
