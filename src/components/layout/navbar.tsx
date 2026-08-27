@@ -52,6 +52,7 @@ export function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    window.dispatchEvent(new CustomEvent(open ? "cat:hide" : "cat:show"));
     return () => {
       document.body.style.overflow = "";
     };

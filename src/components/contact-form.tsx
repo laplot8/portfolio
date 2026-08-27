@@ -95,7 +95,7 @@ export function ContactForm() {
     const errors = validateFields(name, email, phone, message);
     if (Object.keys(errors).length > 0) {
       setFieldErrors(errors);
-      setTouched({ name: true, email: true, message: true });
+      setTouched({ name: true, email: true, phone: true, message: true });
       return;
     }
 

@@ -92,7 +92,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
             <span className="h-2.5 w-2.5 rounded-full bg-destructive/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-primary/80" />
             <span className="h-2.5 w-2.5 rounded-full bg-success/80" />
-            <span className="font-mono text-xs text-muted-foreground">
+            <span className="min-w-0 break-words font-mono text-xs text-muted-foreground">
               SmartMart v1.0.4 · Android Release APK
             </span>
           </div>
@@ -213,7 +213,7 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
               {/* Screenshot Title Banner */}
               {currentScreenshot && (
                 <div className="text-center pt-1">
-                  <span className="rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-primary font-medium">
+                  <span className="inline-block max-w-full break-words rounded-full border border-border bg-surface px-3 py-1 font-mono text-xs text-primary font-medium">
                     {currentScreenshot.title} ({activeImageIndex + 1}/{filteredScreenshots.length})
                   </span>
                 </div>
@@ -330,10 +330,10 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
           {smartMartTab === "cicd" && (
             <div className="rounded-xl border border-border bg-slate-900 p-4 font-mono text-xs text-slate-100">
               <div className="flex items-center gap-2 border-b border-slate-800 pb-2 text-slate-400">
-                <Terminal size={14} className="text-primary" />
-                <span>GitHub Actions · Android Release Build Log</span>
+                <Terminal size={14} className="shrink-0 text-primary" />
+                <span className="min-w-0 break-words">GitHub Actions · Android Release Build Log</span>
               </div>
-              <div className="mt-3 space-y-1.5 text-slate-300 text-[11px]">
+              <div className="mt-3 space-y-1.5 break-words text-slate-300 text-[11px]">
                 <p className="text-emerald-400">
                   ✓ [1/5] Checkout repository (main@master)
                 </p>
@@ -359,28 +359,28 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
 
   if (slug === "pharmacy-pos") {
     return (
-      <div className={`overflow-hidden rounded-2xl border border-border-strong bg-surface p-4 shadow-xl ${className}`}>
-        <div className="flex items-center justify-between border-b border-border pb-3">
-          <div className="flex items-center gap-2">
-            <Server size={16} className="text-primary" />
-            <span className="font-mono text-xs font-semibold text-foreground">
-              Pharmacy POS & Inventory System
+      <div className={`@container overflow-hidden rounded-2xl border border-border-strong bg-surface p-4 shadow-xl ${className}`}>
+        <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <Server size={16} className="shrink-0 text-primary" />
+            <span className="min-w-0 break-words font-mono text-xs font-semibold text-foreground">
+              Pharmacy POS &amp; Inventory System
             </span>
           </div>
-          <span className="rounded-full bg-secondary/10 px-2.5 py-0.5 font-mono text-[10px] text-secondary">
+          <span className="shrink-0 rounded-full bg-secondary/10 px-2.5 py-0.5 font-mono text-[10px] text-secondary">
             In Progress
           </span>
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-3">
-          <div className="rounded-lg border border-border bg-surface p-3">
-            <p className="text-[10px] text-muted-foreground">Medicine Stock</p>
-            <p className="mt-1 font-mono text-base font-bold text-foreground">
+        <div className="mt-4 grid grid-cols-1 gap-3 @2xs:grid-cols-2">
+          <div className="min-w-0 rounded-lg border border-border bg-surface p-3">
+            <p className="break-words text-[10px] text-muted-foreground">Medicine Stock</p>
+            <p className="mt-1 break-words font-mono text-base font-bold text-foreground">
               12,450 Units
             </p>
           </div>
-          <div className="rounded-lg border border-border bg-surface p-3">
-            <p className="text-[10px] text-muted-foreground">Daily Counter Checkout</p>
-            <p className="mt-1 font-mono text-base font-bold text-primary">
+          <div className="min-w-0 rounded-lg border border-border bg-surface p-3">
+            <p className="break-words text-[10px] text-muted-foreground">Daily Counter Checkout</p>
+            <p className="mt-1 break-words font-mono text-base font-bold text-primary">
               $3,840.00
             </p>
           </div>
@@ -392,11 +392,11 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
   if (slug === "aps-school-college") {
     return (
       <div className={`overflow-hidden rounded-2xl border border-border-strong bg-surface p-4 shadow-xl ${className}`}>
-        <div className="flex items-center justify-between border-b border-border pb-3">
-          <span className="font-mono text-xs font-semibold text-foreground">
-            APS School & College Kharian Portal
+        <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
+          <span className="min-w-0 break-words font-mono text-xs font-semibold text-foreground">
+            APS School &amp; College Kharian Portal
           </span>
-          <span className="rounded-full bg-success/10 px-2.5 py-0.5 font-mono text-[10px] text-success">
+          <span className="shrink-0 rounded-full bg-success/10 px-2.5 py-0.5 font-mono text-[10px] text-success">
             Live
           </span>
         </div>
@@ -413,14 +413,14 @@ export function ProjectMockup({ slug, className = "" }: ProjectMockupProps) {
   if (slug === "foodonroute") {
     return (
       <div className={`overflow-hidden rounded-2xl border border-border-strong bg-surface p-4 shadow-xl ${className}`}>
-        <div className="flex items-center justify-between border-b border-border pb-3">
-          <div className="flex items-center gap-2">
-            <MapPin size={16} className="text-secondary" />
-            <span className="font-mono text-xs font-semibold text-foreground">
+        <div className="flex items-center justify-between gap-2 border-b border-border pb-3">
+          <div className="flex min-w-0 items-center gap-2">
+            <MapPin size={16} className="shrink-0 text-secondary" />
+            <span className="min-w-0 break-words font-mono text-xs font-semibold text-foreground">
               FoodOnRoute · GPS Delivery
             </span>
           </div>
-          <span className="rounded-full bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] text-primary">
+          <span className="shrink-0 rounded-full bg-primary/10 px-2.5 py-0.5 font-mono text-[10px] text-primary">
             Shipped Concept
           </span>
         </div>
