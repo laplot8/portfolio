@@ -72,11 +72,8 @@ export function Hero() {
 
       <div className="container-px mx-auto flex w-full max-w-6xl flex-1 flex-col justify-start pt-2">
         {/* Availability / Status Bar */}
-        <motion.div
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-surface px-3.5 py-1"
+        <div
+          className="hero-fade-up inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-surface px-3.5 py-1"
         >
           <span className="relative flex h-2.5 w-2.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-success opacity-75" />
@@ -85,7 +82,7 @@ export function Hero() {
           <span className="font-mono text-xs text-muted-foreground">
             {personal.availability}
           </span>
-        </motion.div>
+        </div>
 
         {/* Main Kinetic Headline */}
         <motion.h1
@@ -103,12 +100,7 @@ export function Hero() {
 
         {/* Subtitle & Portrait Grid */}
         <div className="mt-4 grid flex-1 grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="lg:col-span-7"
-          >
+          <div className="hero-fade-up hero-fade-up-delay lg:col-span-7">
             <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
               {personal.subtagline}
             </p>
@@ -147,15 +139,10 @@ export function Hero() {
                 </div>
               ))}
             </div>
-          </motion.div>
+          </div>
 
           {/* Profile Photo Presentation */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.3 }}
-            className="lg:col-span-5 lg:-mt-6"
-          >
+          <div className="hero-reveal lg:col-span-5 lg:-mt-6">
             <TiltCard maxTilt={8} className="mx-auto aspect-4/5 w-full max-w-[340px] rounded-3xl lg:ml-auto lg:mr-0">
               <div className="glow-card relative h-full w-full overflow-hidden rounded-3xl border border-border-strong bg-surface">
                 <Image
@@ -163,7 +150,8 @@ export function Hero() {
                   alt={`${personal.name} — Full-Stack & React Native Mobile Developer in Gujranwala, Pakistan`}
                   fill
                   sizes="(min-width: 1024px) 384px, (min-width: 640px) 384px, 90vw"
-                  priority
+                  preload
+                  fetchPriority="high"
                   quality={80}
                   className="object-cover"
                 />
@@ -172,7 +160,7 @@ export function Hero() {
                 {/* Floating Info Badges */}
               </div>
             </TiltCard>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

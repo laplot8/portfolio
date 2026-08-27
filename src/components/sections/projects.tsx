@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
 import { ArrowUpRight, Eye, CheckCircle2 } from "lucide-react";
 import { projects, type Project } from "@/lib/data";
 import { SectionHeading } from "@/components/section-heading";
@@ -8,8 +9,12 @@ import { Reveal } from "@/components/reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ProjectMockup } from "@/components/project-mockup";
-import { ProjectModal } from "@/components/project-modal";
 import { TiltCard } from "@/components/tilt-card";
+
+const ProjectModal = dynamic(
+  () => import("@/components/project-modal").then((m) => m.ProjectModal),
+  { ssr: false }
+);
 
 export function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -172,11 +177,13 @@ export function Projects() {
         </div>
       </div>
 
-      {/* Case Study Deep-Dive Drawer Modal */}
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-      />
+      {/* Case Study Deep-Dive Drawer Modal — chunk loads only on first open */}
+      {selectedProject && (
+        <ProjectModal
+          project={selectedProject}
+          onClose={() => setSelectedProject(null)}
+        />
+      )}
     </section>
   );
 }
