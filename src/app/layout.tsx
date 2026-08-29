@@ -131,8 +131,8 @@ export const metadata: Metadata = {
     title: "Umar Azam — Full-Stack & React Native Mobile App Developer in Gujranwala, Pakistan",
     description:
       "Full-stack digital products end to end — mobile apps (React Native), web platforms, and REST microservices. Based in Gujranwala, Pakistan.",
-    creator: "@laplot8",
-    site: "@laplot8",
+    creator: "@umarazamdev",
+    site: "@umarazamdev",
     images: [`${siteUrl}/opengraph-image`],
   },
   other: {

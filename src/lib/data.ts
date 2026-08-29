@@ -12,8 +12,8 @@ export const personal = {
   phone: "+92-300-2693693",
   linkedin: "https://www.linkedin.com/in/umarazamdev",
   facebook: "https://www.facebook.com/umarazamdev",
-  github: "https://github.com/laplot8",
-  githubUsername: "laplot8",
+  github: "https://github.com/umarazamdev",
+  githubUsername: "umarazamdev",
   resumeUrl: "/resume.pdf",
   availability: "Available for Junior Full-Time Roles & High-Impact Contracts",
   about: [

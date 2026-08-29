@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? "laplot8@gmail.com";
+const TO_EMAIL = process.env.CONTACT_TO_EMAIL ?? "umaarazaam@gmail.com";
 
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT_MAX = 5;

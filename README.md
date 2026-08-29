@@ -1,6 +1,6 @@
 # Umar Azam — Portfolio
 
-Personal developer portfolio for [Umar Azam](https://github.com/laplot8) — Full-Stack & Mobile Developer. A single-page site covering background, skills, projects, experience, services, education, and a working contact form.
+Personal developer portfolio for [Umar Azam](https://github.com/umarazamdev) — Full-Stack & Mobile Developer. A single-page site covering background, skills, projects, experience, services, education, and a working contact form.
 
 Built with Next.js 16 (App Router, Turbopack), TypeScript, Tailwind CSS v4, and Framer Motion.
 
