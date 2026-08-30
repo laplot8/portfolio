@@ -387,7 +387,7 @@ const jsonLdGraph = {
           name: "Who is Umar Azam?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Umar Azam is a Full-Stack and React Native Mobile App Developer based in Gujranwala, Pakistan. He is a Computer Science student and mobile development intern who builds complete, production-grade digital products.",
+            text: "Umar Azam is a Full-Stack and React Native Mobile App Developer based in Gujranwala, Pakistan. He is a Computer Science student who has completed a mobile app development internship and builds complete, production-grade digital products.",
           },
         },
         {

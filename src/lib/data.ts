@@ -17,7 +17,7 @@ export const personal = {
   resumeUrl: "/resume.pdf",
   availability: "Available for Junior Full-Time Roles & High-Impact Contracts",
   about: [
-    "I'm a BS Computer Science student (5th semester, University of the Punjab) and a mobile app development intern at Technic Mentors in Gujranwala.",
+    "I'm a BS Computer Science student (5th semester, University of the Punjab) who completed a mobile app development internship at Technic Mentors in Gujranwala.",
     "I don't just write isolated code snippets — I build complete, end-to-end digital products. My flagship project, SmartMart, went from raw React Native & Express architecture through automated test suites to a signed Android APK.",
     "I specialize in mobile app engineering, RESTful microservices, role-based access systems, and AI-native developer tooling (Claude Code, MCP, LLM APIs).",
   ],
@@ -285,8 +285,8 @@ export const experience: ExperienceItem[] = [
     role: "Mobile App Developer — Intern",
     org: "Technic Mentors",
     location: "Gujranwala, Pakistan",
-    period: "Jun 2026 — Present",
-    current: true,
+    period: "Jun 2026 — Sep 2026",
+    current: false,
     points: [
       "Architect and maintain production-ready React Native applications under active software house sprints.",
       "Implement REST API integrations, responsive mobile layouts, state management, and strict code reviews.",
