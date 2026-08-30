@@ -25,10 +25,17 @@ export function About() {
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-primary">
                     <Briefcase size={20} />
                   </div>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 font-mono text-xs text-success">
-                    <span className="h-1.5 w-1.5 rounded-full bg-success animate-ping" />
-                    ACTIVE INTERNSHIP
-                  </span>
+                  {experience[0].current ? (
+                    <span className="inline-flex items-center gap-2 rounded-full border border-success/30 bg-success/10 px-3 py-1 font-mono text-xs text-success">
+                      <span className="h-1.5 w-1.5 rounded-full bg-success animate-ping" />
+                      ACTIVE INTERNSHIP
+                    </span>
+                  ) : (
+                    <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-2 px-3 py-1 font-mono text-xs text-muted-foreground">
+                      <CheckCircle2 size={12} />
+                      INTERNSHIP COMPLETED
+                    </span>
+                  )}
                 </div>
 
                 <div className="mt-3">
