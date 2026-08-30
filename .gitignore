@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI assistant working notes (local only, not project source)
+CLAUDE.md
+memory.md
