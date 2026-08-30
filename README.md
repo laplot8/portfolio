@@ -61,13 +61,13 @@ All copy — skills, projects, experience, services, and profile info — lives 
 
 ## Deployment
 
-Configured for [Netlify](https://netlify.com) via [`netlify.toml`](netlify.toml) using `@netlify/plugin-nextjs`. To deploy:
+Deployed on [Vercel](https://vercel.com) via its native GitHub integration. To deploy:
 
-1. Import this repository into Netlify (Add new site → Import an existing project).
-2. Netlify auto-detects the build settings from `netlify.toml`.
-3. Add `RESEND_API_KEY` and `CONTACT_TO_EMAIL` under Site settings → Environment variables.
+1. Import this repository into Vercel (Add New → Project → Import Git Repository).
+2. Vercel auto-detects the Next.js build settings.
+3. Add `RESEND_API_KEY` and `CONTACT_TO_EMAIL` under Project Settings → Environment Variables.
 
-Every push to `master` triggers a new deployment automatically once the site is linked.
+Every push to `master` triggers a new deployment automatically once the project is linked.
 
 ## Stack
 
