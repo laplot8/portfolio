@@ -1,78 +1,39 @@
+import { skillGroups } from "@/lib/data";
+import { SectionHeading } from "../section-heading";
 import {
   Smartphone,
-  Globe,
-  Server,
-  Cpu,
-  ShieldCheck,
-  Wrench,
+  CodeXml,
+  Database,
+  Terminal,
+  BrainCircuit,
+  Workflow,
 } from "lucide-react";
-import { skillGroups } from "@/lib/data";
-import { SectionHeading } from "@/components/section-heading";
-import { Reveal } from "@/components/reveal";
-import { TiltCard } from "@/components/tilt-card";
-
-const icons = [Smartphone, Globe, Server, Cpu, ShieldCheck, Wrench];
-
+const icons = [Smartphone, CodeXml, Database, Terminal, BrainCircuit, Workflow];
 export function Skills() {
   return (
-    <section id="skills" className="py-10 md:py-14">
-      <div className="section-divider" />
-      <div className="container-px mx-auto max-w-6xl pt-6 md:pt-9">
-        <SectionHeading
-          index="03 — ARTISTIC TECH MATRIX"
-          title="Technologies & Engineering Tools"
-          description="Categorized by practical implementation in active production builds."
-        />
-
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {skillGroups.map((group, i) => {
-            const Icon = icons[i % icons.length];
-            return (
-              <Reveal key={group.category} delay={i * 0.08} className="h-full">
-                <TiltCard maxTilt={5} className="h-full rounded-3xl">
-                  <div className="glow-card flex h-full flex-col rounded-3xl border border-border-strong bg-surface p-5 shadow-xl">
-                    <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-primary">
-                        <Icon size={18} />
-                      </div>
-                      <h3 className="font-heading text-base font-bold text-foreground">
-                        {group.category}
-                      </h3>
-                    </div>
-
-                    <ul className="mt-5 space-y-3 flex-1">
-                      {group.items.map((skill, idx) => (
-                        <li key={skill} className="space-y-1">
-                          <div className="flex items-center justify-between text-xs font-mono">
-                            <span className="text-foreground/90 font-medium">
-                              {skill}
-                            </span>
-                            <span className="text-muted-foreground">
-                              {idx % 2 === 0 ? "Production" : "Advanced"}
-                            </span>
-                          </div>
-                          {/* Visual Indicator Meter */}
-                          <div className="h-1 w-full rounded-full bg-surface-2 overflow-hidden">
-                            <div
-                              className="h-full rounded-full bg-gradient-to-r from-primary to-secondary"
-                              style={{ width: `${85 - idx * 8}%` }}
-                            />
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <div className="mt-5 border-t border-border pt-3 text-right">
-                      <span className="font-mono text-[10px] text-muted-foreground uppercase">
-                        {group.items.length} Tracked Competencies
-                      </span>
-                    </div>
-                  </div>
-                </TiltCard>
-              </Reveal>
-            );
-          })}
-        </div>
+    <section id="skills" className="band">
+      <SectionHeading
+        index="04 / Technology"
+        title="Engineering stack"
+        description="I use React Native for mobile and React, Next.js and Node.js for the web. I work with CLI agents and language models to research technical decisions, prototype features, debug code and write tests."
+      />
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {skillGroups.map((group, i) => {
+          const Icon = icons[i];
+          return (
+            <div key={group.category} className="panel">
+              <Icon className="mb-4 text-primary" />
+              <h3 className="font-heading text-xl font-bold">
+                {group.category}
+              </h3>
+              <ul className="chips mt-4">
+                {group.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

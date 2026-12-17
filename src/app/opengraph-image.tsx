@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 
 import { personal } from "@/lib/data";
 
-export const alt = `${personal.name} — ${personal.role}`;
+export const alt = `${personal.name} — ${personal.role} at ${personal.company}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -17,9 +17,9 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#f8fafc",
+          background: "#faf9f5",
           backgroundImage:
-            "linear-gradient(to bottom right, #ffffff 0%, #f8fafc 55%, #f1f5f9 100%)",
+            "linear-gradient(to bottom right, #ffffff 0%, #faf9f5 55%, #f8ebdb 100%)",
           fontFamily: "sans-serif",
         }}
       >
@@ -39,7 +39,7 @@ export default function Image() {
               background: "#22c55e",
             }}
           />
-          <div style={{ fontSize: 22, color: "#64748b", letterSpacing: 1 }}>
+          <div style={{ fontSize: 22, color: "#515b56", letterSpacing: 1 }}>
             {personal.availability}
           </div>
         </div>
@@ -49,12 +49,12 @@ export default function Image() {
             display: "flex",
             fontSize: 96,
             fontWeight: 700,
-            color: "#0f172a",
+            color: "#19241f",
             lineHeight: 1.05,
           }}
         >
           {personal.name}
-          <span style={{ color: "#d97706" }}>.</span>
+          <span style={{ color: "#a84013" }}>.</span>
         </div>
 
         <div
@@ -62,10 +62,10 @@ export default function Image() {
             display: "flex",
             marginTop: 20,
             fontSize: 38,
-            color: "#d97706",
+            color: "#a84013",
           }}
         >
-          {personal.role}
+          {personal.role} at {personal.company}
         </div>
 
         <div
@@ -73,7 +73,7 @@ export default function Image() {
             display: "flex",
             marginTop: 28,
             fontSize: 24,
-            color: "#64748b",
+            color: "#515b56",
             maxWidth: 900,
           }}
         >
@@ -85,7 +85,7 @@ export default function Image() {
             display: "flex",
             marginTop: 18,
             fontSize: 22,
-            color: "#94a3b8",
+            color: "#515b56",
             maxWidth: 900,
           }}
         >
@@ -93,6 +93,6 @@ export default function Image() {
         </div>
       </div>
     ),
-    { ...size }
+    { ...size },
   );
 }

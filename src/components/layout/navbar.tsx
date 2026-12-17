@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 
 import { nav, personal } from "@/lib/data";
@@ -14,40 +14,30 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [activeHref, setActiveHref] = useState<string>(nav[0]?.href ?? "");
 
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 200,
-    damping: 50,
-    restDelta: 0.001,
-  });
-
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const sections = nav
-      .map((item) => document.querySelector(item.href))
-      .filter((el): el is Element => el !== null);
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-
-        if (visible[0]) {
-          setActiveHref(`#${visible[0].target.id}`);
-        }
-      },
-      { rootMargin: "-40% 0px -50% 0px", threshold: 0 }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const sections = nav.map(({ href }) => document.querySelector(href));
+    const update = () => {
+      setScrolled(window.scrollY > 20);
+      let current = nav[0].href;
+      sections.forEach((section, index) => {
+        if (
+          section &&
+          section.getBoundingClientRect().top <= window.innerHeight * 0.36
+        )
+          current = nav[index].href;
+      });
+      const atEnd =
+        window.scrollY + window.innerHeight >=
+        document.documentElement.scrollHeight - 2;
+      setActiveHref(atEnd ? nav[nav.length - 1].href : current);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   useEffect(() => {
@@ -58,29 +48,67 @@ export function Navbar() {
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        document.getElementById("menu-toggle")?.focus();
+      }
+    };
+    const desktop = window.matchMedia("(min-width:1024px)");
+    const close = () => setOpen(false);
+    desktop.addEventListener("change", close);
+    window.addEventListener("keydown", escape);
+    return () => {
+      desktop.removeEventListener("change", close);
+      window.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
   return (
     <header className="fixed inset-x-0 top-0 z-50 pt-4 px-4 sm:px-6">
-      {/* Top Scroll Progress Line */}
-      <motion.div
-        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-primary via-secondary to-primary origin-left z-50"
-        style={{ scaleX }}
-      />
-
+      <nav
+        aria-label="Section shortcuts"
+        className="fixed right-2 top-1/2 hidden -translate-y-1/2 min-[1240px]:grid"
+      >
+        {nav.map(({ href, label }) => (
+          <a
+            href={href}
+            key={href}
+            aria-label={label}
+            aria-current={activeHref === href ? "location" : undefined}
+            className="group relative grid size-9 place-items-center"
+          >
+            <span className="size-2 rounded-full bg-primary/40 transition-transform group-aria-[current=location]:scale-150 group-aria-[current=location]:bg-primary group-hover:scale-150" />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-full rounded-full border bg-white px-3 py-1 text-xs font-medium opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+            >
+              {label}
+            </span>
+          </a>
+        ))}
+      </nav>
       <nav
         className={cn(
           "mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 rounded-full border px-5 transition-all duration-300 sm:px-6",
           scrolled
-            ? "border-border-strong bg-white/85 backdrop-blur-xl shadow-lg shadow-slate-200/50"
-            : "border-transparent bg-transparent"
+            ? "border-border-strong bg-white/90 backdrop-blur-xl shadow-sm"
+            : "border-transparent bg-transparent",
         )}
       >
         {/* Brand / Logo */}
         <Magnetic strength={0.2}>
           <a
             href="#top"
+            onClick={() => setOpen(false)}
             className="flex items-center gap-2 font-heading text-base font-bold tracking-tight text-foreground"
           >
-            <span className="flex h-2 w-2 rounded-full bg-primary" />
+            <span
+              className="h-2.5 w-2.5 rounded-full bg-primary"
+              aria-hidden="true"
+            />
             Umar Azam
           </a>
         </Magnetic>
@@ -93,10 +121,10 @@ export function Navbar() {
                 href={item.href}
                 aria-current={activeHref === item.href ? "location" : undefined}
                 className={cn(
-                  "font-mono text-xs transition-colors hover:text-foreground",
+                  "text-sm font-medium transition-colors hover:text-foreground",
                   activeHref === item.href
                     ? "text-primary font-medium"
-                    : "text-muted-foreground"
+                    : "text-muted-foreground",
                 )}
               >
                 {item.label}
@@ -115,9 +143,9 @@ export function Navbar() {
         {/* CTA Button */}
         <div className="hidden lg:block">
           <Magnetic strength={0.3}>
-            <Button asChild size="sm" className="rounded-full font-mono text-xs">
+            <Button asChild size="sm" className="rounded-full px-5 text-sm">
               <a href={`mailto:${personal.email}`}>
-                Let&apos;s Talk
+                Let’s talk
                 <ArrowUpRight size={14} />
               </a>
             </Button>
@@ -128,9 +156,10 @@ export function Navbar() {
         <button
           type="button"
           aria-label={open ? "Close menu" : "Open menu"}
+          id="menu-toggle"
           aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-foreground lg:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-surface text-foreground lg:hidden"
         >
           {open ? <X size={18} /> : <Menu size={18} />}
         </button>
@@ -144,7 +173,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-x-4 top-20 z-40 rounded-3xl border border-border-strong bg-white/95 p-6 backdrop-blur-2xl shadow-xl lg:hidden"
+            className="fixed inset-x-4 top-20 z-40 rounded-3xl border border-border-strong bg-surface p-6 backdrop-blur-2xl shadow-xl lg:hidden"
           >
             <ul className="flex flex-col gap-3">
               {nav.map((item) => (

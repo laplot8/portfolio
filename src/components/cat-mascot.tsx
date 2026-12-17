@@ -7,6 +7,11 @@ import {
   Heart,
   Zap,
   Flame,
+  PawPrint,
+  Moon,
+  Volume2,
+  VolumeX,
+  CircleDot,
 } from "lucide-react";
 
 // --- Types & Interfaces ---
@@ -46,23 +51,6 @@ interface SpeechMessage {
 }
 
 // --- Dynamic Dialogue Banks ---
-const WELCOME_MESSAGES = [
-  "Meow! 👋 Welcome!",
-  "Looking for a dev? 😼",
-  "Hey! I'm Umar's cat! 🐾",
-  "Welcome to the site! 😸",
-  "Hi! Glad you're here! 🐱✨",
-];
-
-const ACTIVE_MESSAGES = [
-  "Umar builds web & mobile apps! 🚀",
-  "Wanna play yarn ball? 🧶",
-  "Next.js & React Native expert ⚡",
-  "Need a Full-Stack Dev? 💼",
-  "Umar achieved an 8.61 CGPA! 🎓",
-  "Hire Umar today! 😉",
-];
-
 const WAKEUP_MESSAGES = [
   "Still here? Let's explore! 😼",
   "Oh! You're still here! 🐾",
@@ -86,7 +74,9 @@ const CURSOR_MESSAGES_MOBILE = [
 ];
 
 function getCursorMessage(): string {
-  const isTouch = typeof window !== "undefined" && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+  const isTouch =
+    typeof window !== "undefined" &&
+    ("ontouchstart" in window || navigator.maxTouchPoints > 0);
   const list = isTouch ? CURSOR_MESSAGES_MOBILE : CURSOR_MESSAGES_DESKTOP;
   return list[Math.floor(Math.random() * list.length)];
 }
@@ -101,9 +91,9 @@ const BALL_MESSAGES = [
 
 const SECTION_MESSAGES: Record<string, string> = {
   projects: "Check out Umar's apps! 🚀",
-  skills: "That's a stacked tech stack! ⚡",
+  skills: "Tools of the trade!",
   about: "Want to know more about Umar? 👤",
-  contact: "Ready to hire Umar? 💼",
+  contact: "Got a project in mind?",
 };
 
 // --- Web Audio Synthesizer (Shared AudioContext + Autoplay Unlock) ---
@@ -112,7 +102,10 @@ let sharedAudioCtx: AudioContext | null = null;
 function getAudioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
   if (!sharedAudioCtx) {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext })
+        .webkitAudioContext;
     if (AudioCtx) {
       sharedAudioCtx = new AudioCtx();
     }
@@ -123,7 +116,10 @@ function getAudioContext(): AudioContext | null {
   return sharedAudioCtx;
 }
 
-function playWebAudioSound(type: "meow" | "bounce" | "turbo" | "angry", isMuted: boolean) {
+function playWebAudioSound(
+  type: "meow" | "bounce" | "turbo" | "angry",
+  isMuted: boolean,
+) {
   if (isMuted) return;
   try {
     const ctx = getAudioContext();
@@ -215,11 +211,12 @@ function playWebAudioSound(type: "meow" | "bounce" | "turbo" | "angry", isMuted:
 function getTimeGreeting(): string {
   const hour = new Date().getHours();
   if (hour < 12) return "Good morning! Ready to explore Umar's work? ☀️";
-  if (hour < 18) return "Good afternoon! Looking for React Native & Web expertise? 🚀";
-  return "Late night coding session? Umar's available for hire! 🌙";
+  if (hour < 18)
+    return "Good afternoon! Looking for React Native & Web expertise? 🚀";
+  return "Night shift. Mind the paws!";
 }
 
-export function CatMascot() {
+export function CatMascot({ onRest }: { onRest: () => void }) {
   // --- Cat Physics & Motion ---
   const [posX, setPosX] = useState(80);
   const [posY, setPosY] = useState(0);
@@ -240,19 +237,13 @@ export function CatMascot() {
   const [ballRotation, setBallRotation] = useState(0);
   const [ballKicks, setBallKicks] = useState(0);
 
-  // --- Fish Treat State ---
-  const [fish, setFish] = useState<{ active: boolean; x: number }>({
-    active: false,
-    x: 0,
-  });
-
   // --- Drag & Drop State ---
   const [isDragging, setIsDragging] = useState(false);
   const [isRevengeMode, setIsRevengeMode] = useState(false);
 
   // --- Petting & Friendship Stats ---
   const [petCount, setPetCount] = useState(0);
-  const [isMuted, setIsMuted] = useState(false);
+  const [isMuted, setIsMuted] = useState(true);
 
   // Physics Velocity & Position Vectors
   const ballPhysicsRef = useRef({ vx: 0, vy: 0, x: 0, y: 0, rotation: 0 });
@@ -262,57 +253,18 @@ export function CatMascot() {
 
   // UI & Dialogue States
   const [message, setMessage] = useState<SpeechMessage>(() => ({
-    text: "Meow! 👋 Welcome to Umar's site!",
-    showBallOption: true,
+    text: getTimeGreeting(),
+    showBallOption: false,
   }));
   const [isBubbleOpen, setIsBubbleOpen] = useState(true);
-  const [isMinimized, setIsMinimized] = useState(false);
-  const [isHiddenByModal, setIsHiddenByModal] = useState(false);
-
-  useEffect(() => {
-    const hide = () => setIsHiddenByModal(true);
-    const show = () => setIsHiddenByModal(false);
-    window.addEventListener("cat:hide", hide);
-    window.addEventListener("cat:show", show);
-    return () => {
-      window.removeEventListener("cat:hide", hide);
-      window.removeEventListener("cat:show", show);
-    };
-  }, []);
-  const [showParticle, setShowParticle] = useState<"heart" | "zap" | "angry" | null>(null);
+  const [showParticle, setShowParticle] = useState<
+    "heart" | "zap" | "angry" | null
+  >(null);
 
   // Cycle & Corner Sleep Tracking Refs
-  const activeMsgCountRef = useRef(0);
+
   const isSleepingCycleRef = useRef(false);
   const cornerTargetRef = useRef<number | null>(null);
-
-  // Global Audio Autoplay Unlock Effect
-  useEffect(() => {
-    const unlockAudio = () => {
-      getAudioContext();
-    };
-    window.addEventListener("pointerdown", unlockAudio, { once: true });
-    window.addEventListener("mousemove", unlockAudio, { once: true });
-    window.addEventListener("click", unlockAudio, { once: true });
-    window.addEventListener("keydown", unlockAudio, { once: true });
-    window.addEventListener("touchstart", unlockAudio, { once: true });
-    return () => {
-      window.removeEventListener("pointerdown", unlockAudio);
-      window.removeEventListener("mousemove", unlockAudio);
-      window.removeEventListener("click", unlockAudio);
-      window.removeEventListener("keydown", unlockAudio);
-      window.removeEventListener("touchstart", unlockAudio);
-    };
-  }, []);
-
-  // Pick random initial greeting after mount (deferred to avoid an SSR/client text mismatch)
-  useEffect(() => {
-    const id = setTimeout(() => {
-      const randomWelcome = WELCOME_MESSAGES[Math.floor(Math.random() * WELCOME_MESSAGES.length)];
-      setMessage({ text: randomWelcome, showBallOption: Math.random() < 0.4 });
-    }, 0);
-    return () => clearTimeout(id);
-  }, []);
 
   // Easter Egg State
   const [clickTimestamps, setClickTimestamps] = useState<number[]>([]);
@@ -348,7 +300,9 @@ export function CatMascot() {
     setCatState("revenge");
     triggerParticle("angry");
     playWebAudioSound("angry", isMuted);
-    const isTouch = typeof window !== "undefined" && ('ontouchstart' in window || navigator.maxTouchPoints > 0);
+    const isTouch =
+      typeof window !== "undefined" &&
+      ("ontouchstart" in window || navigator.maxTouchPoints > 0);
     setMessage({
       text: isTouch
         ? "Hey! You dropped me! 😾 Catch me if you can!"
@@ -375,8 +329,13 @@ export function CatMascot() {
         cornerTargetRef.current = null;
         isSleepingCycleRef.current = false;
         setCatState("stretch");
-        const randomWakeup = WAKEUP_MESSAGES[Math.floor(Math.random() * WAKEUP_MESSAGES.length)];
-        setMessage({ text: randomWakeup, action: null, showBallOption: Math.random() < 0.4 });
+        const randomWakeup =
+          WAKEUP_MESSAGES[Math.floor(Math.random() * WAKEUP_MESSAGES.length)];
+        setMessage({
+          text: randomWakeup,
+          action: null,
+          showBallOption: Math.random() < 0.4,
+        });
         triggerParticle("heart");
         setTimeout(() => setCatState("walk"), 1800);
       }
@@ -439,7 +398,14 @@ export function CatMascot() {
       window.removeEventListener("scroll", handleActivity);
       window.removeEventListener("keydown", handleActivity);
     };
-  }, [catState, ballState, isDragging, isRevengeMode, isMuted, triggerParticle]);
+  }, [
+    catState,
+    ballState,
+    isDragging,
+    isRevengeMode,
+    isMuted,
+    triggerParticle,
+  ]);
 
   // --- 2. Section Scroll Observer ---
   useEffect(() => {
@@ -485,99 +451,81 @@ export function CatMascot() {
     return () => observer.disconnect();
   }, [catState, ballState, isRevengeMode, triggerParticle]);
 
-  // --- 2b. Guaranteed 5-Second Message Rotation & Nap Cycle ---
-  useEffect(() => {
-    if (isMinimized) return;
+  // --- 3. Physics Impulse Launcher for Yarn Ball ---
+  const launchYarnBall = useCallback(
+    (targetX?: number, impulseX?: number, impulseY?: number) => {
+      const screenWidth =
+        typeof window !== "undefined" ? window.innerWidth : 1000;
+      const minX = 40;
+      const maxX = Math.max(minX + 200, screenWidth - 140);
 
-    const intervalId = setInterval(() => {
-      if (isDragging || isRevengeMode || isMinimized || isSleepingCycleRef.current) {
-        return;
+      const currentCatX = catPhysicsRef.current.x;
+
+      let finalTargetX = targetX;
+      if (finalTargetX === undefined) {
+        const offset = direction === "right" ? 220 : -220;
+        finalTargetX = Math.min(Math.max(currentCatX + offset, minX), maxX);
       }
 
-      activeMsgCountRef.current += 1;
+      const initVx = impulseX ?? (finalTargetX > currentCatX ? 8 : -8);
+      const initVy = impulseY ?? Math.random() * 4 + 10;
 
-      // Rotate message every 5 seconds; bubble always stays open.
-      const randomMsg = ACTIVE_MESSAGES[Math.floor(Math.random() * ACTIVE_MESSAGES.length)];
-      setMessage({ text: randomMsg, showBallOption: Math.random() < 0.35 });
+      ballPhysicsRef.current = {
+        x: finalTargetX,
+        y: 15,
+        vx: initVx,
+        vy: initVy,
+        rotation: 0,
+      };
+
+      setBallX(finalTargetX);
+      setBallY(15);
+      setBallState("bouncing");
+      setBallKicks(0);
+
+      setCatState("surprised");
+      playWebAudioSound("bounce", isMuted);
+      setMessage({ text: BALL_MESSAGES[0] });
       setIsBubbleOpen(true);
-      playWebAudioSound("meow", isMuted);
-    }, 5000);
 
-    return () => clearInterval(intervalId);
-  }, [isDragging, isRevengeMode, isMinimized, isMuted]);
-
-  // --- 2b. Periodic single sound every 20 seconds ---
-  useEffect(() => {
-    const soundTimer = setInterval(() => {
-      playWebAudioSound("meow", isMuted);
-    }, 20000);
-    return () => clearInterval(soundTimer);
-  }, [isMuted]);
-
-  // --- 3. Physics Impulse Launcher for Yarn Ball ---
-  const launchYarnBall = useCallback((targetX?: number, impulseX?: number, impulseY?: number) => {
-    const screenWidth = typeof window !== "undefined" ? window.innerWidth : 1000;
-    const minX = 40;
-    const maxX = Math.max(minX + 200, screenWidth - 140);
-
-    const currentCatX = catPhysicsRef.current.x;
-
-    let finalTargetX = targetX;
-    if (finalTargetX === undefined) {
-      const offset = direction === "right" ? 220 : -220;
-      finalTargetX = Math.min(Math.max(currentCatX + offset, minX), maxX);
-    }
-
-    const initVx = impulseX ?? (finalTargetX > currentCatX ? 8 : -8);
-    const initVy = impulseY ?? (Math.random() * 4 + 10);
-
-    ballPhysicsRef.current = {
-      x: finalTargetX,
-      y: 15,
-      vx: initVx,
-      vy: initVy,
-      rotation: 0,
-    };
-
-    setBallX(finalTargetX);
-    setBallY(15);
-    setBallState("bouncing");
-    setBallKicks(0);
-
-    setCatState("surprised");
-    playWebAudioSound("bounce", isMuted);
-    setMessage({ text: BALL_MESSAGES[0] });
-    setIsBubbleOpen(true);
-
-    setTimeout(() => {
-      const newDir = finalTargetX! > currentCatX ? "right" : "left";
-      setDirection(newDir);
-      setCatState("run");
-    }, 450);
-  }, [direction, isMuted, triggerParticle]);
+      setTimeout(() => {
+        const newDir = finalTargetX! > currentCatX ? "right" : "left";
+        setDirection(newDir);
+        setCatState("run");
+      }, 450);
+    },
+    [direction, isMuted],
+  );
 
   // Random autonomous ball spawn
   useEffect(() => {
-    if (isMinimized || isDragging || isRevengeMode) return;
+    if (isDragging || isRevengeMode) return;
     const timer = setInterval(() => {
-      if (ballState === "hidden" && catState === "walk" && Math.random() < 0.35) {
+      if (
+        ballState === "hidden" &&
+        catState === "walk" &&
+        Math.random() < 0.35
+      ) {
         launchYarnBall();
       }
     }, 35000);
     return () => clearInterval(timer);
-  }, [ballState, catState, isDragging, isRevengeMode, isMinimized, launchYarnBall]);
+  }, [ballState, catState, isDragging, isRevengeMode, launchYarnBall]);
 
   // Trigger Cat Jump Physics
-  const triggerCatJump = useCallback((jumpHeight = 12) => {
-    catPhysicsRef.current.vy = jumpHeight;
-    if (!isRevengeMode) setCatState("jump");
-    setCatScaleX(0.85);
-    setCatScaleY(1.2);
-    setTimeout(() => {
-      setCatScaleX(1);
-      setCatScaleY(1);
-    }, 200);
-  }, [isRevengeMode]);
+  const triggerCatJump = useCallback(
+    (jumpHeight = 12) => {
+      catPhysicsRef.current.vy = jumpHeight;
+      if (!isRevengeMode) setCatState("jump");
+      setCatScaleX(0.85);
+      setCatScaleY(1.2);
+      setTimeout(() => {
+        setCatScaleX(1);
+        setCatScaleY(1);
+      }, 200);
+    },
+    [isRevengeMode],
+  );
 
   // --- 6. Pointer Pick-Up / Drag & Drop Handler ---
   const handlePointerDown = (e: React.PointerEvent) => {
@@ -586,7 +534,6 @@ export function CatMascot() {
       ("ontouchstart" in window || navigator.maxTouchPoints > 0);
     if (isTouchDevice) return;
     e.preventDefault();
-    if (isMinimized) return;
 
     setIsDragging(true);
     isInteractingRef.current = true;
@@ -604,7 +551,8 @@ export function CatMascot() {
       const deltaX = moveEvent.clientX - startPointerX;
       const deltaY = startPointerY - moveEvent.clientY; // Invert Y as screen Y goes downwards
 
-      const screenWidth = typeof window !== "undefined" ? window.innerWidth : 1200;
+      const screenWidth =
+        typeof window !== "undefined" ? window.innerWidth : 1200;
       const minX = 20;
       const maxX = Math.max(minX + 200, screenWidth - 140);
 
@@ -643,11 +591,12 @@ export function CatMascot() {
 
   // --- 7. Real-Time 30ms Physics Engine Loop ---
   useEffect(() => {
-    if (isMinimized || isDragging) return;
+    if (isDragging) return;
 
     const physicsInterval = setInterval(() => {
       const now = Date.now();
-      const screenWidth = typeof window !== "undefined" ? window.innerWidth : 1200;
+      const screenWidth =
+        typeof window !== "undefined" ? window.innerWidth : 1200;
       const minX = 30;
       const maxX = Math.max(minX + 200, screenWidth - 140);
 
@@ -756,7 +705,10 @@ export function CatMascot() {
           setTimeout(() => {
             if (!isDragging && !isRevengeMode) {
               setCatState("stretch");
-              const randomWakeup = WAKEUP_MESSAGES[Math.floor(Math.random() * WAKEUP_MESSAGES.length)];
+              const randomWakeup =
+                WAKEUP_MESSAGES[
+                  Math.floor(Math.random() * WAKEUP_MESSAGES.length)
+                ];
               setMessage({ text: randomWakeup });
               setIsBubbleOpen(true);
               triggerParticle("heart");
@@ -819,7 +771,11 @@ export function CatMascot() {
             triggerCatJump(10);
             triggerParticle(isTurboMode ? "zap" : "heart");
             playWebAudioSound("bounce", isMuted);
-            setMessage({ text: BALL_MESSAGES[Math.min(ballKicks + 1, BALL_MESSAGES.length - 1)] });
+            setMessage({
+              text: BALL_MESSAGES[
+                Math.min(ballKicks + 1, BALL_MESSAGES.length - 1)
+              ],
+            });
 
             setTimeout(() => {
               setDirection(bRef.x > cRef.x ? "right" : "left");
@@ -910,7 +866,19 @@ export function CatMascot() {
     }, 35);
 
     return () => clearInterval(physicsInterval);
-  }, [direction, catState, ballState, ballKicks, fish.active, fish.x, isDragging, isRevengeMode, isTurboMode, isMinimized, isMuted, triggerParticle, triggerCatJump, launchYarnBall]);
+  }, [
+    direction,
+    catState,
+    ballState,
+    ballKicks,
+    isDragging,
+    isRevengeMode,
+    isTurboMode,
+    isMuted,
+    triggerParticle,
+    triggerCatJump,
+    launchYarnBall,
+  ]);
 
   // Easter Egg & Click Handler
   const handleCatClick = () => {
@@ -925,7 +893,10 @@ export function CatMascot() {
     setPetCount((p) => p + 1);
     playWebAudioSound("meow", isMuted);
 
-    const updatedClicks = [...clickTimestamps.filter((t) => now - t < 2500), now];
+    const updatedClicks = [
+      ...clickTimestamps.filter((t) => now - t < 2500),
+      now,
+    ];
     setClickTimestamps(updatedClicks);
 
     if (updatedClicks.length >= 5 && !isTurboMode) {
@@ -943,7 +914,7 @@ export function CatMascot() {
       return;
     }
 
-    if (ballState === "hidden" && !fish.active && !isRevengeMode) {
+    if (ballState === "hidden" && !isRevengeMode) {
       launchYarnBall();
     } else {
       triggerParticle("heart");
@@ -956,32 +927,28 @@ export function CatMascot() {
     }
   };
 
-  if (isHiddenByModal) return null;
-
-  if (isMinimized) {
-    return (
-      <motion.button
-        type="button"
-        onClick={() => {
-          setIsMinimized(false);
-          setIsBubbleOpen(true);
-          setCatState("walk");
-        }}
-        initial={{ scale: 0 }}
-        animate={{ scale: 1 }}
-        whileHover={{ scale: 1.15 }}
-        className="fixed bottom-5 left-5 z-[9999] flex items-center gap-2 rounded-full border-2 border-[#d97706] bg-white px-3.5 py-2 font-mono text-xs text-[#d97706] shadow-2xl backdrop-blur-lg"
-      >
-        <span className="text-base animate-bounce">🐱</span>
-        <span className="font-bold">Wake Pet Cat</span>
-      </motion.button>
-    );
-  }
-
-  const isMoving = catState === "walk" || catState === "run" || catState === "turbo" || catState === "revenge";
-  const legFrequency = isRevengeMode ? 10 : catState === "turbo" ? 9 : catState === "run" ? 7 : 5;
-  const leg1Offset = isMoving ? (walkStep % 2 === 0 ? legFrequency : -legFrequency) : 0;
-  const leg2Offset = isMoving ? (walkStep % 2 === 0 ? -legFrequency : legFrequency) : 0;
+  const isMoving =
+    catState === "walk" ||
+    catState === "run" ||
+    catState === "turbo" ||
+    catState === "revenge";
+  const legFrequency = isRevengeMode
+    ? 10
+    : catState === "turbo"
+      ? 9
+      : catState === "run"
+        ? 7
+        : 5;
+  const leg1Offset = isMoving
+    ? walkStep % 2 === 0
+      ? legFrequency
+      : -legFrequency
+    : 0;
+  const leg2Offset = isMoving
+    ? walkStep % 2 === 0
+      ? -legFrequency
+      : legFrequency
+    : 0;
 
   // Responsive Edge Clamping for Mobile & Desktop
   const screenWidth = typeof window !== "undefined" ? window.innerWidth : 400;
@@ -991,24 +958,74 @@ export function CatMascot() {
   const bubblePosClass = isNearRightEdge
     ? "right-0 left-auto"
     : isNearLeftEdge
-    ? "left-0 right-auto"
-    : "left-1/2 -translate-x-1/2";
+      ? "left-0 right-auto"
+      : "left-1/2 -translate-x-1/2";
 
   const tailPosClass = isNearRightEdge
     ? "right-8 left-auto"
     : isNearLeftEdge
-    ? "left-8 right-auto"
-    : "left-1/2 -translate-x-1/2";
+      ? "left-8 right-auto"
+      : "left-1/2 -translate-x-1/2";
 
   return (
     <>
-      {/* Dynamic Physics-Driven Yarn Ball */}
+      <button
+        className="cat-tool fixed bottom-36 left-4 z-[10001]"
+        popoverTarget="cat-tools"
+        title="Cat controls"
+        aria-label="Cat controls"
+      >
+        <PawPrint size={19} />
+      </button>
+      <div
+        id="cat-tools"
+        popover="auto"
+        className="fixed inset-auto bottom-48 left-4 m-0 overflow-visible bg-transparent text-foreground"
+      >
+        <button
+          className="cat-tool"
+          aria-label="Throw yarn"
+          title="Throw yarn"
+          onClick={(e) => {
+            e.currentTarget.parentElement?.hidePopover();
+            launchYarnBall();
+          }}
+        >
+          <CircleDot size={19} />
+        </button>
+        <button
+          className="cat-tool"
+          aria-label="Cat sounds"
+          title={isMuted ? "Enable sounds" : "Mute sounds"}
+          aria-pressed={!isMuted}
+          onClick={() => {
+            if (isMuted) getAudioContext();
+            setIsMuted(!isMuted);
+          }}
+        >
+          {isMuted ? <VolumeX size={19} /> : <Volume2 size={19} />}
+        </button>
+        <button
+          className="cat-tool"
+          title="Let the cat rest"
+          aria-label="Let the cat rest"
+          onClick={onRest}
+        >
+          <Moon size={19} />
+        </button>
+      </div>
       <AnimatePresence>
         {ballState !== "hidden" && (
           <div
             className="fixed bottom-4 z-[9998] flex items-center justify-center cursor-pointer pointer-events-auto transition-transform duration-75"
             style={{ transform: `translate(${ballX}px, ${-ballY}px)` }}
-            onClick={() => launchYarnBall(ballX + (direction === "right" ? 160 : -160), direction === "right" ? 10 : -10, 10)}
+            onClick={() =>
+              launchYarnBall(
+                ballX + (direction === "right" ? 160 : -160),
+                direction === "right" ? 10 : -10,
+                10,
+              )
+            }
             title="Click to kick ball!"
           >
             <div
@@ -1060,15 +1077,21 @@ export function CatMascot() {
               exit={{ opacity: 0 }}
               className="absolute -top-7 left-6 flex items-center gap-1 font-bold text-xs text-[#f5a524] bg-black/90 px-2.5 py-0.5 rounded-full border border-[#f5a524]/60 shadow-lg backdrop-blur"
             >
-              {showParticle === "heart" && <Heart size={12} className="fill-[#f5a524] text-[#f5a524]" />}
-              {showParticle === "zap" && <Zap size={12} className="fill-[#f5a524] text-[#f5a524]" />}
-              {showParticle === "angry" && <Flame size={12} className="text-red-500 animate-bounce" />}
+              {showParticle === "heart" && (
+                <Heart size={12} className="fill-[#f5a524] text-[#f5a524]" />
+              )}
+              {showParticle === "zap" && (
+                <Zap size={12} className="fill-[#f5a524] text-[#f5a524]" />
+              )}
+              {showParticle === "angry" && (
+                <Flame size={12} className="text-red-500 animate-bounce" />
+              )}
               <span>
                 {showParticle === "heart"
                   ? "Purr! 🐾"
                   : showParticle === "zap"
-                  ? "TURBO ⚡"
-                  : "REVENGE! 😾"}
+                    ? "TURBO ⚡"
+                    : "REVENGE! 😾"}
               </span>
             </motion.div>
           )}
@@ -1106,13 +1129,24 @@ export function CatMascot() {
               </div>
 
               {/* Dynamic Pointer Tail */}
-              <div className={`absolute -bottom-1 h-2 w-2 rotate-45 border-r border-b border-[#d97706]/40 bg-white ${tailPosClass}`} />
+              <div
+                className={`absolute -bottom-1 h-2 w-2 rotate-45 border-r border-b border-[#d97706]/40 bg-white ${tailPosClass}`}
+              />
             </motion.div>
           )}
         </AnimatePresence>
 
         {/* Cat SVG Vector Artwork with Drag / Drop Pointer Handler */}
         <motion.div
+          role="button"
+          tabIndex={0}
+          aria-label="Pet the cat"
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              handleCatClick();
+            }
+          }}
           onPointerDown={handlePointerDown}
           className={`pointer-events-auto cursor-grab active:cursor-grabbing relative group ${
             isDragging ? "cursor-grabbing scale-110" : ""
@@ -1175,7 +1209,14 @@ export function CatMascot() {
                 stroke="#d97706"
                 strokeWidth="2"
               />
-              <ellipse cx="36" cy="36" rx="13" ry="8" fill="#fbbf24" opacity="0.8" />
+              <ellipse
+                cx="36"
+                cy="36"
+                rx="13"
+                ry="8"
+                fill="#fbbf24"
+                opacity="0.8"
+              />
 
               {/* Cat Head */}
               <circle
@@ -1205,13 +1246,25 @@ export function CatMascot() {
                   <line x1="54" y1="22" x2="58" y2="22" />
                   <line x1="61" y1="22" x2="65" y2="22" />
                 </g>
-              ) : catState === "held" || catState === "surprised" || isRevengeMode ? (
+              ) : catState === "held" ||
+                catState === "surprised" ||
+                isRevengeMode ? (
                 /* Wide Surprised / Fierce Eyes */
                 <g>
                   <circle cx="56" cy="22" r="4.5" fill="#ffffff" />
                   <circle cx="63" cy="22" r="4.5" fill="#ffffff" />
-                  <circle cx="57" cy="22" r="2.2" fill={isRevengeMode ? "#dc2626" : "#0f172a"} />
-                  <circle cx="64" cy="22" r="2.2" fill={isRevengeMode ? "#dc2626" : "#0f172a"} />
+                  <circle
+                    cx="57"
+                    cy="22"
+                    r="2.2"
+                    fill={isRevengeMode ? "#dc2626" : "#0f172a"}
+                  />
+                  <circle
+                    cx="64"
+                    cy="22"
+                    r="2.2"
+                    fill={isRevengeMode ? "#dc2626" : "#0f172a"}
+                  />
                   <circle cx="56.5" cy="21" r="0.8" fill="#ffffff" />
                   <circle cx="63.5" cy="21" r="0.8" fill="#ffffff" />
                 </g>
@@ -1220,10 +1273,30 @@ export function CatMascot() {
                 <g>
                   <circle cx="56" cy="22" r="3.5" fill="#ffffff" />
                   <circle cx="63" cy="22" r="3.5" fill="#ffffff" />
-                  <circle cx={57 + pupilOffset.x} cy={22 + pupilOffset.y} r="2" fill="#0f172a" />
-                  <circle cx={64 + pupilOffset.x} cy={22 + pupilOffset.y} r="2" fill="#0f172a" />
-                  <circle cx={56.5 + pupilOffset.x} cy={21 + pupilOffset.y} r="0.8" fill="#ffffff" />
-                  <circle cx={63.5 + pupilOffset.x} cy={21 + pupilOffset.y} r="0.8" fill="#ffffff" />
+                  <circle
+                    cx={57 + pupilOffset.x}
+                    cy={22 + pupilOffset.y}
+                    r="2"
+                    fill="#0f172a"
+                  />
+                  <circle
+                    cx={64 + pupilOffset.x}
+                    cy={22 + pupilOffset.y}
+                    r="2"
+                    fill="#0f172a"
+                  />
+                  <circle
+                    cx={56.5 + pupilOffset.x}
+                    cy={21 + pupilOffset.y}
+                    r="0.8"
+                    fill="#ffffff"
+                  />
+                  <circle
+                    cx={63.5 + pupilOffset.x}
+                    cy={21 + pupilOffset.y}
+                    r="0.8"
+                    fill="#ffffff"
+                  />
                 </g>
               )}
 
@@ -1231,10 +1304,42 @@ export function CatMascot() {
               <polygon points="59,25 61,25 60,26.5" fill="#ef4444" />
 
               {/* White Whiskers */}
-              <line x1="62" y1="25" x2="74" y2="23" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
-              <line x1="62" y1="26" x2="74" y2="28" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
-              <line x1="54" y1="25" x2="42" y2="23" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
-              <line x1="54" y1="26" x2="42" y2="28" stroke="#ffffff" strokeWidth="1.5" strokeLinecap="round" />
+              <line
+                x1="62"
+                y1="25"
+                x2="74"
+                y2="23"
+                stroke="#ffffff"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+              <line
+                x1="62"
+                y1="26"
+                x2="74"
+                y2="28"
+                stroke="#ffffff"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+              <line
+                x1="54"
+                y1="25"
+                x2="42"
+                y2="23"
+                stroke="#ffffff"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
+              <line
+                x1="54"
+                y1="26"
+                x2="42"
+                y2="28"
+                stroke="#ffffff"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+              />
 
               {/* Legs */}
               {catState === "held" ? (

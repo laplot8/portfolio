@@ -78,7 +78,7 @@ export function TiltCard({
           : { rotateX, rotateY, transformPerspective: 900 }
       }
       className={cn(
-        "relative [transform-style:preserve-3d] transition-shadow duration-300 hover:shadow-2xl hover:shadow-black/40",
+        "relative [transform-style:preserve-3d] transition-shadow duration-300 ",
         className
       )}
     >

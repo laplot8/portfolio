@@ -1,112 +1,91 @@
-"use client";
-
-import { Mail, MapPin, Phone, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpRight, Mail, MapPin } from "lucide-react";
+import {
+  GithubIcon,
+  LinkedinIcon,
+  InstagramIcon,
+  FacebookIcon,
+} from "../icons/brand-icons";
 import { personal } from "@/lib/data";
-import { SectionHeading } from "@/components/section-heading";
-import { Reveal } from "@/components/reveal";
-import { ContactForm } from "@/components/contact-form";
-import { GithubIcon, LinkedinIcon, FacebookIcon } from "@/components/icons/brand-icons";
+import { ContactForm } from "../contact-form";
+import { SectionHeading } from "../section-heading";
 
-const links = [
-  { label: personal.email, href: `mailto:${personal.email}`, icon: Mail },
-  { label: personal.phone, href: `tel:${personal.phone}`, icon: Phone },
+const profiles = [
   {
-    label: "linkedin.com/in/umarazamdev",
     href: personal.linkedin,
     icon: LinkedinIcon,
+    tone: "text-[#0966ae] bg-[#e9f4ff]",
   },
   {
-    label: "facebook.com/umarazamdev",
     href: personal.facebook,
     icon: FacebookIcon,
+    tone: "text-[#1666df] bg-[#ecf2ff]",
   },
   {
-    label: `github.com/${personal.githubUsername}`,
     href: personal.github,
     icon: GithubIcon,
+    tone: "text-[#20252b] bg-[#f0f1f2]",
   },
+  {
+    href: personal.instagram,
+    icon: InstagramIcon,
+    tone: "text-[#bb2863] bg-[#fff0f5]",
+  },
+  { href: personal.companyUrl, icon: null, tone: "bg-[#eef6ff]" },
 ];
 
 export function Contact() {
-  const handleTalkClick = () => {
-    const nameField = document.getElementById(
-      "name"
-    ) as HTMLInputElement | null;
-    if (nameField) {
-      nameField.scrollIntoView({ behavior: "smooth", block: "center" });
-      window.setTimeout(() => nameField.focus({ preventScroll: true }), 600);
-    }
-  };
-
   return (
-    <section id="contact" className="py-10 md:py-14">
-      <div className="section-divider" />
-      <div className="container-px mx-auto max-w-6xl pt-6 md:pt-9">
+    <section id="contact" className="band grid gap-8 md:grid-cols-2">
+      <div>
         <SectionHeading
-          index="05 — INITIATE CONTACT"
-          title="Let's Build Something Great"
-          description="Available for junior full-time positions, contract builds, and mobile engineering consulting."
+          index="05 / Contact"
+          title="What are you building?"
+          description="I’m open to product collaborations, technical discussions and engineering opportunities. Tell me what you’re working on."
         />
-
-        {/* Master Unified Contact Container Box */}
-        <Reveal>
-          <div className="mt-6 rounded-3xl border border-border-strong bg-surface p-5 sm:p-8 shadow-2xl backdrop-blur-xl">
-            {/* Kinetic Editorial Statement */}
-            <h2 className="mb-8">
-              <button
-                type="button"
-                onClick={handleTalkClick}
-                className="gradient-text block w-full cursor-pointer text-left font-heading text-3xl font-extrabold tracking-tight transition-opacity hover:opacity-80 sm:text-5xl lg:text-6xl leading-[1.08]"
+        <a
+          className="text-link text-lg sm:text-xl font-bold text-primary"
+          href={`mailto:${personal.email}`}
+        >
+          <Mail size={21} aria-hidden="true" />
+          {personal.email}
+        </a>
+        <p className="mt-3 flex items-center gap-2 text-sm text-muted-foreground">
+          <MapPin size={16} aria-hidden="true" />
+          {personal.location} · {personal.timezone}
+        </p>
+        <ul className="mt-6 max-w-md divide-y rounded-2xl border bg-white shadow-sm">
+          {profiles.map(({ href, icon: Icon, tone }) => (
+            <li key={href}>
+              <a
+                className="group flex min-h-14 items-center gap-2 px-3 py-2 text-sm font-semibold transition-colors hover:bg-orange-50 focus-visible:bg-orange-50 sm:gap-3 sm:px-4 sm:text-[15px] rounded-xl"
+                href={href}
+                rel="me"
               >
-                HAVE A PRODUCT IN MIND? LET&apos;S TALK.
-              </button>
-            </h2>
-
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
-              {/* Left Column: Location & Direct Channels */}
-              <div className="lg:col-span-5 space-y-3">
-                <div className="rounded-2xl border border-border bg-slate-50 p-4">
-                  <div className="flex items-center gap-2 font-mono text-xs text-primary uppercase">
-                    <MapPin size={14} /> Location & Timezone
-                  </div>
-                  <p className="mt-2 text-base font-semibold text-foreground">
-                    {personal.location}
-                  </p>
-                  <p className="text-xs text-muted-foreground font-mono mt-1">
-                    Current Timezone: {personal.timezone}
-                  </p>
-                </div>
-
-                <div className="space-y-2.5">
-                  <p className="font-mono text-xs tracking-wider text-muted-foreground uppercase px-1">
-                    Direct Contact Channels
-                  </p>
-                  {links.map(({ label, href, icon: Icon }) => (
-                    <a
-                      key={label}
-                      href={href}
-                      target={href.startsWith("http") ? "_blank" : undefined}
-                      rel={href.startsWith("http") ? "noreferrer" : undefined}
-                      className="group flex items-center justify-between rounded-xl border border-border bg-slate-50 px-4 py-3.5 text-sm text-foreground/90 transition-all duration-300 hover:border-primary hover:text-primary hover:bg-slate-100"
-                    >
-                      <div className="flex min-w-0 items-center gap-3">
-                        <Icon size={16} className="text-primary shrink-0" />
-                        <span className="font-mono text-xs sm:text-sm truncate">{label}</span>
-                      </div>
-                      <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
-                    </a>
-                  ))}
-                </div>
-              </div>
-
-              {/* Right Column: Contact Form */}
-              <div className="lg:col-span-7">
-                <ContactForm />
-              </div>
-            </div>
-          </div>
-        </Reveal>
+                <span
+                  aria-hidden="true"
+                  className={`grid size-9 shrink-0 place-items-center rounded-xl ${tone}`}
+                >
+                  {Icon ? (
+                    <Icon size={20} />
+                  ) : (
+                    <Image src="/hantalyze.png" alt="" width={24} height={24} />
+                  )}
+                </span>
+                <span className="min-w-0 [overflow-wrap:anywhere]">
+                  {href.replace("https://", "").replace(/^www\./, "")}
+                </span>
+                <ArrowUpRight
+                  aria-hidden="true"
+                  size={17}
+                  className="ml-auto shrink-0 text-muted-foreground transition-transform group-hover:text-primary motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                />
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
+      <ContactForm />
     </section>
   );
 }

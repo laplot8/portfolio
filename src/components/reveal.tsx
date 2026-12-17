@@ -17,11 +17,11 @@ export function Reveal({
   const variants: Variants = shouldReduceMotion
     ? { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0 } }
     : {
-        hidden: { opacity: 0, y: 20 },
+        hidden: { opacity: 0.75, y: 20 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: { duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] },
+          transition: { duration: 0.62, delay, ease: [0.16, 1, 0.3, 1] },
         },
       };
 

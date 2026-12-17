@@ -4,16 +4,16 @@ import { personal } from "@/lib/data";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${personal.name} — Full-Stack & React Native Mobile Developer in Gujranwala, Pakistan`,
+    name: `${personal.name} — ${personal.role} at ${personal.company}`,
     short_name: personal.name,
-    description: `${personal.name} is a Full-Stack & React Native Mobile App Developer building production-grade iOS/Android apps, web platforms, and REST microservices.`,
+    description: personal.tagline,
     lang: "en-US",
     dir: "ltr",
     start_url: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#f8fafc",
-    theme_color: "#d97706",
+    background_color: "#faf9f5",
+    theme_color: "#a84013",
     categories: ["portfolio", "technology", "developer", "software", "business", "productivity"],
     icons: [
       { src: "/icon", sizes: "32x32", type: "image/png", purpose: "any" },

@@ -2,40 +2,26 @@ export const siteUrl = "https://umarazam.vercel.app";
 
 export const personal = {
   name: "Umar Azam",
-  role: "Mobile App & Full-Stack Developer",
-  tagline: "I BUILD DIGITAL PRODUCTS THAT PEOPLE ACTUALLY USE.",
-  subtagline:
-    "Mobile apps, web platforms, and backend systems — built with React Native (bare CLI), Node.js, and AI-native development workflows.",
+  role: "Co-Founder & Product Lead",
+  company: "Hantalyze",
+  companyUrl: "https://hantalyze.com",
+  tagline: "Mobile App & Full-Stack Developer",
+  motto: "Build. Automate. Analyze. Grow.",
+  availability: "Hantalyze · Product and engineering",
   location: "Gujranwala, Pakistan",
   timezone: "PKT (UTC+5)",
-  email: "umaarazaam@gmail.com",
-  phone: "+92-300-2693693",
+  email: "umar@hantalyze.com",
   linkedin: "https://www.linkedin.com/in/umarazamdev",
   facebook: "https://www.facebook.com/umarazamdev",
   github: "https://github.com/umarazamdev",
+  instagram: "https://www.instagram.com/umarazamdev",
   githubUsername: "umarazamdev",
   resumeUrl: "/resume.pdf",
-  availability: "Available for Junior Full-Time Roles & High-Impact Contracts",
-  about: [
-    "I'm a BS Computer Science student (5th semester, University of the Punjab) who completed a mobile app development internship at Technic Mentors in Gujranwala.",
-    "I don't just write isolated code snippets — I build complete, end-to-end digital products. My flagship project, SmartMart, went from raw React Native & Express architecture through automated test suites to a signed Android APK.",
-    "I specialize in mobile app engineering, RESTful microservices, role-based access systems, and AI-native developer tooling (Claude Code, MCP, LLM APIs).",
-  ],
   strengths: [
-    "End-to-End Product Shipping",
-    "Bare CLI React Native Expertise",
-    "Production Automated Testing (Jest/Supertest)",
-    "AI-Native Engineering Workflows",
-  ],
-  languages: [
-    { name: "Urdu", level: "Native" },
-    { name: "English", level: "Professional Working" },
-  ],
-  stats: [
-    { value: "04", label: "Production Products Shipped" },
-    { value: "01+", label: "Year Software House Experience" },
-    { value: "30+", label: "Mastered Tech & Tools" },
-    { value: "100%", label: "Focus on Code & Product Quality" },
+    "Product strategy",
+    "Mobile engineering",
+    "Web platforms",
+    "API design",
   ],
 };
 
@@ -46,68 +32,106 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    category: "Mobile App Engineering",
+    category: "Mobile engineering",
     items: [
-      "React Native 0.86 (bare CLI)",
-      "React Navigation v7",
-      "Reanimated 3",
-      "Firebase FCM Push Notifications",
-      "Notifee Local Display",
+      "React Native",
+      "React Navigation",
+      "Reanimated",
+      "Firebase FCM",
+      "Notifee",
+      "Android tooling",
     ],
   },
   {
-    category: "Frontend Web & Architecture",
-    items: ["React 19", "TypeScript 5", "Tailwind CSS v4", "shadcn/ui", "Next.js 16"],
-  },
-  {
-    category: "Backend & Microservices",
+    category: "Frontend & web",
     items: [
-      "Node.js 22",
-      "Express.js 4",
-      "MongoDB 7 / Mongoose 8",
-      "Zod 4 Schema Validation",
-      "RBAC Security Middleware",
-      "JWT (15m/7d) + bcrypt",
+      "React",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Vite",
+      "Framer Motion",
+      "Zustand",
     ],
   },
   {
-    category: "AI & Modern Workflows",
+    category: "Backend, databases & APIs",
     items: [
-      "Model Context Protocol (MCP)",
+      "Node.js",
+      "Express.js",
+      "REST APIs",
+      "MongoDB",
+      "Mongoose",
+      "Supabase",
+      "JWT",
+      "RBAC",
+      "Zod",
+    ],
+  },
+  {
+    category: "AI tools & agents",
+    items: [
       "Claude Code CLI",
-      "NVIDIA NIM & LLM APIs",
-      "OpenRouter Integrations",
-      "Prompt Engineering",
+      "Codex CLI",
+      "Gemini CLI",
+      "OpenCode CLI",
+      "Cursor",
+      "Windsurf",
+      "Replit",
+      "Lovable",
+      "v0",
+      "Bolt.new",
+      "MCP",
+      "Prompt engineering",
     ],
   },
   {
-    category: "Testing & DevOps",
+    category: "Models I’ve explored",
     items: [
-      "Jest Unit Testing",
-      "Supertest API Tests",
-      "mongodb-memory-server",
-      "GitHub Actions CI/CD",
-      "Docker & Docker Compose",
-      "Netlify Deployment",
+      "Anthropic Claude",
+      "OpenAI GPT",
+      "Google Gemini",
+      "DeepSeek",
+      "Mistral AI",
+      "Qwen",
+      "GLM (Z.ai)",
+      "Kimi (Moonshot AI)",
+      "Grok (xAI)",
     ],
   },
   {
-    category: "Core Tooling",
-    items: ["Git / GitHub", "Cloudinary Media", "Brevo Transactional Email", "C++ Algorithms", "VS Code"],
+    category: "Testing, DevOps & tools",
+    items: [
+      "Jest",
+      "Supertest",
+      "GitHub Actions",
+      "Docker",
+      "Docker Compose",
+      "Vercel",
+      "Git",
+      "GitHub",
+      "Cloudinary",
+      "Brevo",
+      "VS Code",
+    ],
   },
 ];
 
-export type ScreenshotItem = {
-  title: string;
-  category: "Customer" | "Seller" | "Admin" | "Email & Auth";
-  path: string;
-};
-
 export type Project = {
   slug: string;
+  logo?: string;
+  cover?: string;
   name: string;
   year: string;
-  status: "shipped" | "in-progress";
+  status:
+    | "launch-ready"
+    | "demo"
+    | "shipped"
+    | "in-progress"
+    | "production"
+    | "concept";
   tagline: string;
   description: string;
   problem?: string;
@@ -119,37 +143,152 @@ export type Project = {
   repoUrl?: string;
   repoPrivate?: boolean;
   featured: boolean;
-  screenshots?: ScreenshotItem[];
-  architectureDetails?: {
-    frontend?: string;
-    backend?: string;
-    testing?: string;
-    security?: string;
-  };
+  role?: string;
 };
 
 export const projects: Project[] = [
+  {
+    slug: "pharmacy-pos",
+    name: "Pharmacy POS & SaaS Platform",
+    year: "",
+    status: "production",
+    featured: false,
+    tagline:
+      "A pharmacy counter, batch inventory and subscription management in one multi-tenant platform.",
+    description:
+      "I built a pharmacy system that keeps each organization’s staff, stock and sales separate. At checkout it allocates the earliest expiring batch first, so staff can sell stock before it expires.",
+    features: [
+      "Each request checks the workspace against the signed-in user’s organization. Owners, admins, managers, pharmacists and cashiers have distinct permissions.",
+      "Free, Starter, Professional and Business/Enterprise plans use server-side feature and resource limits.",
+      "Atomic first-expiry, first-out (FEFO) stock allocation, an append-only transaction ledger and low-stock and expiry alerts.",
+      "Refresh token rotation, TOTP two-factor sign-in, Keychain storage, biometric locking and Android screen capture protection.",
+      "Idempotency keys prevent duplicate operations. Return checks keep cumulative refunds within the original sale.",
+      "80+ integration and smoke checks with Supertest and mongodb-memory-server cover tenant isolation, permissions, sign-in and financial integrity.",
+    ],
+    tech: [
+      "React Native 0.87 (New Architecture)",
+      "React 19",
+      "TypeScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB Atlas",
+      "Docker",
+      "Render",
+      "Cloudinary",
+      "Firebase FCM",
+    ],
+  },
+  {
+    slug: "dukanlo",
+    name: "Dukanlo",
+    year: "",
+    status: "launch-ready",
+    featured: false,
+    role: "Product engineering & launch readiness",
+    tagline:
+      "I helped prepare an Android point of sale for launch by improving retail workflows, usability and security.",
+    description:
+      "I joined the Dukanlo team to turn everyday tasks at a busy shop counter into a more reliable experience. My work combined new features with corrections to the business rules behind them.",
+    features: [
+      "Added retail features and corrected business logic across the steps shopkeepers use to manage items, prepare bills and complete sales.",
+      "Applied human–computer interaction (HCI) principles to screen layouts, touch controls and feedback so shopkeepers could follow the checkout flow on a handheld device.",
+      "Improved security and addressed gaps in the user experience as part of the team’s preparation for market launch.",
+    ],
+    tech: ["React Native", "Supabase", "TypeScript", "Bluetooth ESC/POS"],
+  },
+  {
+    slug: "pujc",
+    name: "University of the Punjab, Jhelum Campus",
+    cover: "/pujc.jpg",
+    year: "",
+    status: "shipped",
+    role: "CMS development, UX & SEO",
+    tagline:
+      "I built the campus CMS and helped students find academic information, admissions links and results.",
+    description:
+      "My role on the Jhelum Campus team connected two sides of the website. Staff needed a practical way to maintain information, while students needed a clear route to the right university service.",
+    features: [
+      "Built the content management system for campus staff and refined the business rules behind content updates.",
+      "Improved interface layouts, navigation and interaction feedback using human–computer interaction (HCI) principles.",
+      "Worked on security improvements and search engine optimization (SEO) for public campus information.",
+    ],
+    tech: ["CMS", "UI/UX", "HCI", "Business logic", "Security", "SEO"],
+    liveUrl: "https://pujc.edu.pk/",
+    featured: false,
+  },
+  {
+    slug: "pugc",
+    name: "University of the Punjab, Gujranwala Campus",
+    cover: "/pugc.jpg",
+    year: "",
+    status: "shipped",
+    role: "CMS development, UX & SEO",
+    tagline:
+      "I developed the CMS and improved navigation across six departments, degree programs and admissions.",
+    description:
+      "On the Gujranwala Campus project, I focused on how staff maintain academic content and how applicants move between programs, eligibility criteria, fees and merit lists.",
+    features: [
+      "Built the content management system and improved the business logic that connects administrative updates to student-facing information.",
+      "Refined page hierarchy, navigation and interface behavior using human–computer interaction (HCI) principles to make related resources easier to compare.",
+      "Contributed security enhancements and optimized campus pages for search engines so applicants could discover relevant resources directly.",
+    ],
+    tech: ["CMS", "UI/UX", "HCI", "Business logic", "Security", "SEO"],
+    liveUrl: "https://pugc-hantalyze.vercel.app/",
+    featured: false,
+  },
+  {
+    slug: "chick-n-chunks",
+    name: "Chick N Chunks",
+    cover: "/chick-n-chunks.webp",
+    year: "",
+    status: "demo",
+    featured: false,
+    tagline:
+      "A restaurant ordering demo with a searchable menu, custom meals and a cart that stays on your device.",
+    description:
+      "I designed a mobile-first ordering experience for Chick N Chunks in Gujranwala. Customers can explore dishes, save favorites and customize a meal before choosing delivery or takeaway.",
+    features: [
+      "Category filters, dish search and one-tap cart additions",
+      "Browser-saved favorites and cart contents",
+      "A simulated checkout and order tracking flow with an admin dashboard",
+    ],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
+    liveUrl: "https://chicknchunks.vercel.app/",
+  },
+  {
+    slug: "eellaa-studio",
+    name: "EELLAA Studio",
+    year: "",
+    status: "demo",
+    featured: false,
+    tagline:
+      "A children’s fashion storefront with searchable collections and guest checkout.",
+    description:
+      "I built EELLAA Studio to let families browse girls’ clothing by occasion, save a cart and review the full cost of an order without creating an account. The demo simulates orders without taking payment.",
+    features: [
+      "Explore new arrivals, browse categories or search the catalog directly.",
+      "Choose whether to remember the cart for a future visit.",
+      "Review charges and try a cash-on-delivery order through guest checkout.",
+    ],
+    tech: ["E-commerce", "Catalog search", "Cart persistence", "Checkout UX"],
+    liveUrl: "https://eellaa-studio.vercel.app/",
+  },
   {
     slug: "smartmart",
     name: "SmartMart",
     year: "2026",
     status: "shipped",
-    tagline: "Full-stack e-commerce marketplace mobile application, shipped to a production-signed Android APK",
+    tagline: "One marketplace for shoppers, sellers and administrators.",
     description:
-      "SmartMart is a production-grade multi-vendor e-commerce marketplace app built with React Native (bare CLI), Node.js 22, Express, and MongoDB. It implements role-based access control across Customer, Seller, and Admin roles within a single codebase and unified user account system.",
+      "A shopper can compare products and track an order. A seller can manage stock and payouts. Both can use the same account, with permissions that change by role.",
     problem:
-      "Most mobile marketplace projects are superficial CRUD demos. SmartMart was engineered for true operational reality — with multi-method auth (JWT, Google OAuth, OTP), per-color product variants, coupon redemption race-condition guards, seller withdrawal mechanics, automated Jest/Supertest suites, and a GitHub Actions pipeline producing signed release APKs.",
+      "Two customers can try to buy the last item at the same time. I used conditional stock updates and coupon redemption checks to keep checkout consistent.",
     contribution:
-      "Engineered the entire monorepo stack solo: React Native bare CLI client, Express REST API with 14 Mongoose models, Zod validation, Cloudinary magic-byte image upload verification, automated unit/API test suites (76 passing tests), and GitHub Actions keystore signing workflow.",
+      "I built the React Native app, Express API and MongoDB data model, then automated testing and signed Android releases through GitHub Actions.",
     features: [
-      "Unified Role-Based Access Control (Customer, Seller, Admin in 1 account)",
-      "Multi-method Auth: Short-lived JWT (15m), Refresh Tokens (7d), Google OAuth & Email OTP",
-      "Atomic Concurrency Protection: Stock conditional decrements, per-user coupon redemption locks",
-      "Per-color product variants with per-variant pricing, stock, and Cloudinary image uploads",
-      "Seller earnings dashboard, refund approval workflows & held vs available balance tracking",
-      "Unified push notification resolver (@react-native-firebase/messaging + @notifee/react-native)",
-      "Automated test coverage (8 Jest suites / 76 backend tests / 34 frontend tests)",
-      "GitHub Actions CI/CD pipeline building production-signed Android APKs",
+      "Compare prices and availability for each product color.",
+      "Apply coupons at checkout and follow order updates by notification.",
+      "Review refund requests and track funds available for payout.",
     ],
     challenges: [
       "Coordinating 3 distinct role experiences (Customer/Seller/Admin) without permission logic leaking into screens",
@@ -171,61 +310,51 @@ export const projects: Project[] = [
     liveUrl: "https://tinyurl.com/smartmartv1",
     repoPrivate: true,
     featured: true,
-    screenshots: [
-      { title: "App Launch & Splash Screen", category: "Customer", path: "/smartmart/smartmart-splash.jpg" },
-      { title: "Multi-method Auth Login", category: "Email & Auth", path: "/smartmart/smartmart-login.jpg" },
-      { title: "Customer Account Registration", category: "Email & Auth", path: "/smartmart/smartmart-register.jpg" },
-      { title: "Email OTP Verification Code", category: "Email & Auth", path: "/smartmart/smartmart-otp-verify.jpg" },
-      { title: "Forgot Password Request", category: "Email & Auth", path: "/smartmart/smartmart-forgot-password.jpg" },
-      { title: "Brevo Password Reset OTP Email", category: "Email & Auth", path: "/smartmart/smartmart-email-otp-reset.jpg" },
-      { title: "Brevo Account Reactivation Email", category: "Email & Auth", path: "/smartmart/smartmart-email-account-reactivated.jpg" },
-      { title: "Home Feed: Category Browsing", category: "Customer", path: "/smartmart/smartmart-home-categories.jpg" },
-      { title: "Home Feed: Best Selling Products", category: "Customer", path: "/smartmart/smartmart-home-bestsellers.jpg" },
-      { title: "Home Feed: Featured Products Grid", category: "Customer", path: "/smartmart/smartmart-featured-products.jpg" },
-      { title: "Product Search Results", category: "Customer", path: "/smartmart/smartmart-search-results.jpg" },
-      { title: "Search: Recent & Popular Searches", category: "Customer", path: "/smartmart/smartmart-search-home.jpg" },
-      { title: "Product Filters & Brand Selector", category: "Customer", path: "/smartmart/smartmart-search-filters.jpg" },
-      { title: "Category Catalog & Filters", category: "Customer", path: "/smartmart/smartmart-category-electronics.jpg" },
-      { title: "Shopping Cart Item List", category: "Customer", path: "/smartmart/smartmart-cart.jpg" },
-      { title: "Checkout Order Summary", category: "Customer", path: "/smartmart/smartmart-checkout-summary.jpg" },
-      { title: "Checkout: Address, Payment & Coupon", category: "Customer", path: "/smartmart/smartmart-checkout-payment.jpg" },
-      { title: "Order Confirmation Screen", category: "Customer", path: "/smartmart/smartmart-order-confirmed.jpg" },
-      { title: "Order Receipt: Print, Share & Save", category: "Customer", path: "/smartmart/smartmart-order-receipt.jpg" },
-      { title: "FCM & Notifee Push Notification Center", category: "Customer", path: "/smartmart/smartmart-notifications-orders.jpg" },
-      { title: "User Account & Profile Settings", category: "Customer", path: "/smartmart/smartmart-profile.jpg" },
-      { title: "Profile: Security & Support Settings", category: "Customer", path: "/smartmart/smartmart-profile-settings.jpg" },
-      { title: "Platform Admin Control Panel", category: "Admin", path: "/smartmart/smartmart-admin-dashboard.jpg" },
-      { title: "Admin Dashboard: Platform Stats", category: "Admin", path: "/smartmart/smartmart-admin-dashboard-stats.jpg" },
-      { title: "Admin Dashboard: Quick Actions Menu", category: "Admin", path: "/smartmart/smartmart-admin-quick-actions.jpg" },
-      { title: "Admin Control Panel: Catalog & Operations", category: "Admin", path: "/smartmart/smartmart-admin-more-menu.jpg" },
-      { title: "Admin Control Panel: Insights & Communication", category: "Admin", path: "/smartmart/smartmart-admin-insights-menu.jpg" },
-      { title: "Admin & Seller Event Notifications", category: "Admin", path: "/smartmart/smartmart-notifications-admin.jpg" },
-      { title: "Platform Analytics: Revenue & Order Trends", category: "Admin", path: "/smartmart/smartmart-analytics-revenue.jpg" },
-      { title: "Platform Analytics: Orders & Status Distribution", category: "Admin", path: "/smartmart/smartmart-analytics-orders.jpg" },
-      { title: "Platform Analytics: Revenue by Category", category: "Admin", path: "/smartmart/smartmart-analytics-by-category.jpg" },
-      { title: "Platform Analytics: Top & Lowest Performing Products", category: "Admin", path: "/smartmart/smartmart-analytics-top-products.jpg" },
-    ],
-    architectureDetails: {
-      frontend: "React Native 0.86 bare CLI, React Navigation v7, Context API (7 contexts), react-native-keychain, Axios interceptors with offline queueing",
-      backend: "Node.js 22, Express 4, 14 Mongoose schemas with atomic indexes, Zod validation per route, Brevo email API, FCM push notifications",
-      testing: "76 passing backend tests (mongodb-memory-server), 34 passing frontend tests (Jest + React Native Testing Library)",
-      security: "Helmet, express-mongo-sanitize NoSQL injection protection, magic-byte file upload sniffing, timingSafeEqual OTP checks, RBAC authorization gates",
-    },
   },
   {
-    slug: "pharmacy-pos",
-    name: "Pharmacy POS System",
-    year: "2026",
-    status: "in-progress",
-    tagline: "Point-of-sale and real-time inventory management for pharmacies",
+    slug: "humanity",
+    logo: "/humanity.png",
+    name: "Humanity in Natural Hands",
+    year: "",
+    status: "shipped",
+    tagline: "A 24-hour blood donor network for families across Pakistan.",
     description:
-      "A point-of-sale app designed for pharmacy counters — managing rapid medicine billing, batch expiration tracking, and stock inventory.",
+      "I built separate paths for families who need blood and volunteers who want to donate. Visitors can also follow welfare campaigns and see how to help.",
     features: [
-      "Inventory management for medical supplies",
-      "Fast checkout billing counter UI",
-      "Sales report analytics & stock alerts",
+      "Pakistan-wide donor registry by province, district, tehsil and city",
+      "SOS requests ranked by urgency with formatted WhatsApp broadcasts for volunteer coordinators",
+      "Versioned MongoDB content and site-wide emergency alerts",
+      "Campaign funding, volunteer onboarding and Cloudinary media uploads",
     ],
-    tech: ["React Native", "TypeScript", "Node.js", "Express", "MongoDB"],
+    tech: [
+      "Next.js 16",
+      "React",
+      "TypeScript",
+      "Express.js",
+      "MongoDB Atlas",
+      "Tailwind CSS",
+      "Cloudinary",
+    ],
+    liveUrl: "https://humanityinnaturalhands.vercel.app/",
+    featured: false,
+  },
+  {
+    slug: "scott",
+    logo: "/scott.png",
+    name: "The Scott Science College",
+    year: "",
+    status: "shipped",
+    tagline:
+      "A college website that guides students from course research to admissions.",
+    description:
+      "I brought academic programs, faculty profiles and admissions information together so students can compare their options and find the next step.",
+    features: [
+      "Academic programs and faculty directory",
+      "Admissions guidance and searchable FAQs",
+      "Campus news and career opportunities",
+    ],
+    tech: ["Higher education", "Web platform"],
+    liveUrl: "https://the-scott-science-college.vercel.app/",
     featured: false,
   },
   {
@@ -233,7 +362,8 @@ export const projects: Project[] = [
     name: "APS School & College Kharian",
     year: "2026",
     status: "shipped",
-    tagline: "8-page institutional web application with an authenticated admin portal",
+    tagline:
+      "8-page institutional web application with an authenticated admin portal",
     description:
       "An 8-page responsive web portal for APS School & College Kharian, featuring an authenticated admin dashboard, live news ticker, and interactive campus media showcases.",
     features: [
@@ -250,7 +380,7 @@ export const projects: Project[] = [
     slug: "foodonroute",
     name: "FoodOnRoute",
     year: "2025",
-    status: "shipped",
+    status: "concept",
     tagline: "Food delivery app concept with real-time GPS location tracking",
     description:
       "A food delivery concept app enabling orders to current or future GPS destinations with interactive map routing and restaurant discovery.",
@@ -282,15 +412,25 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
+    role: personal.role,
+    org: personal.company,
+    period: "2026 — Present",
+    current: true,
+    location: "Gujranwala, Pakistan / Remote",
+    points: [
+      "I set product roadmaps, plan the software architecture and lead UX decisions. I also write code, review changes and oversee testing and releases across web and mobile.",
+    ],
+  },
+  {
     role: "Mobile App Developer — Intern",
     org: "Technic Mentors",
     location: "Gujranwala, Pakistan",
     period: "Jun 2026 — Sep 2026",
     current: false,
     points: [
-      "Architect and maintain production-ready React Native applications under active software house sprints.",
-      "Implement REST API integrations, responsive mobile layouts, state management, and strict code reviews.",
-      "Collaborate directly with cross-functional teams to resolve mobile app performance bottlenecks.",
+      "Built and maintained React Native features with the engineering team.",
+      "Integrated REST APIs and adapted screens to different device sizes.",
+      "Reviewed changes with teammates and investigated performance issues.",
     ],
   },
 ];
@@ -303,20 +443,29 @@ export type Education = {
 
 export const education: Education = {
   degree: "BS Computer Science (BSCS)",
-  school: "University of the Punjab, Gujranwala",
-  period: "5th Semester (Current Enrollment)",
+  school: "University of the Punjab, Gujranwala Campus",
+  period: "Undergraduate program",
 };
 
 export const certifications = [
-  { name: "Introduction to Mobile Development", issuer: "Coursera", year: "2025" },
   {
-    name: "Effective Presentations & Job Interviewing",
+    name: "Innovatex 2.0 · Computing Quiz Participant",
+    issuer: "Brackets Private Limited × GIFT University, Gujranwala",
+    year: "August 6, 2025",
+  },
+  {
+    name: "Introduction to Mobile Development",
+    issuer: "Coursera",
+    year: "2025",
+  },
+  {
+    name: "Effective Presentations, Resume Writing & Job Interviewing",
     issuer: "HP LIFE",
     year: "2025",
   },
   { name: "Digital Marketing", issuer: "e-Rozgaar", year: "2024" },
   { name: "Virtual Assistant Training", issuer: "Alibaba.com", year: "2025" },
-  { name: "Basic Life Support", issuer: "Rescue 1122", year: "2024" },
+  { name: "Basic Life Support (BLS)", issuer: "Rescue 1122", year: "2024" },
 ];
 
 export type Service = {
@@ -327,36 +476,36 @@ export type Service = {
 
 export const services: Service[] = [
   {
-    title: "Mobile App Engineering",
+    title: "Product planning",
     description:
-      "Cross-platform React Native apps (bare CLI) with clean navigation, push notifications, offline caching, and production APK release packaging.",
-    tags: ["React Native 0.86", "Firebase FCM", "CI/CD APK"],
+      "We map the key user journey, test assumptions and decide what belongs in the first release.",
+    tags: ["Discovery", "Prototyping"],
   },
   {
-    title: "Full-Stack Web Applications",
+    title: "Mobile applications",
     description:
-      "React and Next.js interfaces backed by custom Node.js and Express REST APIs — built, tested, and deployed as cohesive products.",
-    tags: ["React 19", "Next.js 16", "Node.js 22"],
+      "I build React Native apps with account access, notifications and a repeatable Android release process.",
+    tags: ["React Native", "TypeScript"],
   },
   {
-    title: "Backend & API Security",
+    title: "Web platforms",
     description:
-      "Scalable REST APIs with MongoDB data modeling, Zod validation, role-based access control (RBAC), and JWT token management.",
-    tags: ["Express 4", "MongoDB 7", "RBAC Security"],
+      "I build public websites and staff dashboards so visitors can find answers and teams can manage updates.",
+    tags: ["Next.js", "React"],
   },
   {
-    title: "AI-Integrated Workflows",
+    title: "Backend systems",
     description:
-      "Embedding LLM APIs, Model Context Protocol (MCP), and automated developer workflows to ship high-quality products faster.",
-    tags: ["MCP Protocol", "Claude Code", "LLM Integration"],
+      "I design APIs, access rules and automated tests for workflows such as checkout, inventory and account recovery.",
+    tags: ["Node.js", "MongoDB"],
   },
 ];
 
 export const nav = [
-  { label: "Overview", href: "#top" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "About & Story", href: "#about" },
+  { label: "Home", href: "#top" },
+  { label: "Work", href: "#projects" },
+  { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
+  { label: "Stack", href: "#skills" },
   { label: "Contact", href: "#contact" },
 ];
