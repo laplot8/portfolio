@@ -18,4 +18,4 @@ Set `RESEND_API_KEY` in the deployment environment and locally in `.env.local`. 
 
 ## Checks and hosting
 
-Run `npm run lint`, `npx tsc --noEmit` and `npm run build`. GitHub Actions runs these checks for master. Use the Vercel project for deployment, including its server runtime for the contact endpoint. The workflow does not publish a separate Netlify build.
+Run `npm run lint`, `npx next typegen`, `npx tsc --noEmit` and `npm run build`. GitHub Actions runs these checks for master. Use the Vercel project for deployment, including its server runtime for the contact endpoint. The workflow does not publish a separate Netlify build.
