@@ -241,16 +241,16 @@ export const projects: Project[] = [
     name: "Chick N Chunks",
     cover: "/chick-n-chunks.webp",
     year: "",
-    status: "demo",
+    status: "shipped",
     featured: false,
     tagline:
-      "A restaurant ordering demo with a searchable menu, custom meals and a cart that stays on your device.",
+      "A restaurant website with a searchable menu, customizable meals and saved favorites.",
     description:
       "I designed a mobile-first ordering experience for Chick N Chunks in Gujranwala. Customers can explore dishes, save favorites and customize a meal before choosing delivery or takeaway.",
     features: [
       "Category filters, dish search and one-tap cart additions",
       "Browser-saved favorites and cart contents",
-      "A simulated checkout and order tracking flow with an admin dashboard",
+      "Delivery and takeaway options with an order summary at checkout",
     ],
     tech: ["Next.js", "TypeScript", "Tailwind CSS", "Framer Motion"],
     liveUrl: "https://chicknchunks.vercel.app/",
