@@ -259,16 +259,16 @@ export const projects: Project[] = [
     slug: "eellaa-studio",
     name: "EELLAA Studio",
     year: "",
-    status: "demo",
+    status: "shipped",
     featured: false,
     tagline:
-      "A children’s fashion storefront with searchable collections and guest checkout.",
+      "An e-commerce website for children’s fashion with catalog search and guest checkout.",
     description:
-      "I built EELLAA Studio to let families browse girls’ clothing by occasion, save a cart and review the full cost of an order without creating an account. The demo simulates orders without taking payment.",
+      "I built EELLAA Studio so families can shop for girls’ clothing by occasion, save items for later and place orders without creating an account. Shoppers can review the full cost before confirming their order.",
     features: [
       "Explore new arrivals, browse categories or search the catalog directly.",
       "Choose whether to remember the cart for a future visit.",
-      "Review charges and try a cash-on-delivery order through guest checkout.",
+      "Place a cash-on-delivery order using guest checkout.",
     ],
     tech: ["E-commerce", "Catalog search", "Cart persistence", "Checkout UX"],
     liveUrl: "https://eellaa-studio.vercel.app/",
